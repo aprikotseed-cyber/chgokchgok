@@ -8,14 +8,16 @@ import {
 import { goalProgress, weeklyReview } from '../js/goals.js';
 
 test('운동 종류: 애플 운동 앱 이름(한국어·영어)을 차곡차곡 이름으로', () => {
-  assert.equal(normType('실외 달리기'), '러닝');
-  assert.equal(normType('Running'), '러닝');
+  assert.equal(normType('실외 달리기'), '달리기');
+  assert.equal(normType('Running'), '달리기');
+  assert.equal(normType('러닝'), '달리기'); // 예전에 저장한 이름도
   assert.equal(normType('실내 걷기'), '걷기');
   assert.equal(normType('전통적인 근력 강화 운동'), '헬스');
   assert.equal(normType('Functional Strength Training'), '헬스');
   assert.equal(normType('고강도 인터벌 트레이닝'), '인터벌');
   assert.equal(normType('Hiking'), '등산');
-  assert.equal(normType('실외 사이클'), '사이클');
+  assert.equal(normType('실외 사이클'), '자전거');
+  assert.equal(normType('사이클'), '자전거');
   assert.equal(normType('수영장 수영'), '수영');
   assert.equal(normType('배드민턴'), '구기');
   assert.equal(normType(''), '기타');
@@ -49,7 +51,7 @@ test('날짜·시각: 단축어 날짜 형식', () => {
 
 test('단축어 문서 → 운동 기록', () => {
   const w = fromShortcut({ type: '실외 달리기', start: '2026-11-24 06:40', duration: '0:32:10', distance: '5.12 km', kcal: '312 kcal' });
-  assert.deepEqual(w, { date: '2026-11-24', start: '06:40', type: '러닝', minutes: 32, km: 5.12, kcal: 312, source: 'watch', memo: '' });
+  assert.deepEqual(w, { date: '2026-11-24', start: '06:40', type: '달리기', minutes: 32, km: 5.12, kcal: 312, source: 'watch', memo: '' });
   // 저장된 단축어 문서(via)도 같은 모양으로
   const n = normWorkout({ id: 'x', via: 'shortcut', type: 'Yoga', start: '2026-11-24 21:00', minutes: '40', kcal: '120' });
   assert.equal(n.type, '요가');
@@ -74,7 +76,7 @@ test('합계·주간 횟수(하루 여러 번은 1회)', () => {
   assert.equal(w[0].id, '3'); // 최신순
   assert.deepEqual(workoutTotals(w), { count: 3, days: 2, minutes: 110, km: 6.5, kcal: 730 });
   assert.equal(weekCount(LOG, '2026-11-16', '2026-11-22'), 2);
-  assert.equal(workoutLine(LOG[0]), '러닝 · 30분 · 5km · 300kcal');
+  assert.equal(workoutLine({ ...LOG[0], type: normType(LOG[0].type) }), '달리기 · 30분 · 5km · 300kcal');
   assert.equal(workoutLine({ type: '헬스', minutes: 65, km: 0, kcal: 0 }), '헬스 · 1시간 5분');
   assert.equal(minutesLabel(120), '2시간');
 });
@@ -206,7 +208,7 @@ test('운동 시작·끝 표시 → 운동별 기록 (종류는 종류별 단축
     { id: 's3', via: 'mark', kind: 'start', at: '2026-11-29 19:30', type: '하이킹' },    // 아직 안 끝남
   ];
   const r = workoutsFromMarks(marks, now);
-  assert.deepEqual(r.workouts.map((w) => [w.id, w.start, w.type, w.minutes]), [['wm-20261129-1002', '10:02', '러닝', 38], ['wm-20261129-1045', '10:45', '기타', 20]]);
+  assert.deepEqual(r.workouts.map((w) => [w.id, w.start, w.type, w.minutes]), [['wm-20261129-1002', '10:02', '달리기', 38], ['wm-20261129-1045', '10:45', '기타', 20]]);
   assert.deepEqual(r.used.sort(), ['e1', 'e2', 's1a', 's1b', 's2']); // 끝나지 않은 s3는 기다려요
   assert.equal(normWorkout({ id: 'x', via: 'mark' }), null);
 
@@ -214,5 +216,5 @@ test('운동 시작·끝 표시 → 운동별 기록 (종류는 종류별 단축
   const t = (hm) => `2026년 11월 29일 오전 ${hm}`;
   const raw = { via: 'shortcut-day', kt: [t('9:17'), t('10:05'), t('10:30'), t('10:50'), t('11:20')].join('\n'), kv: ['40', '120', '150.4', '90', '30'].join('\n'), dt: [t('10:10'), t('10:35')].join('\n'), dv: ['2.5', '3.1'].join('\n') };
   const filled = fillFromDay(r.workouts, raw, now);
-  assert.deepEqual(filled.map((w) => [w.type, w.kcal, w.km]), [['러닝', 270, 5.6], ['기타', 90, 0]]);
+  assert.deepEqual(filled.map((w) => [w.type, w.kcal, w.km]), [['달리기', 270, 5.6], ['기타', 90, 0]]);
 });

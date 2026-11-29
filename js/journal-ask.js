@@ -1,9 +1,9 @@
 // 비서: 기록(일기 · 독서 · 운동 · 몸무게) 질문에 답해요.
 // data에 함께 넘겨받는 것: books, workouts, weights, diaryLog({날짜: {happy, moved, thanks, worry: true/false}})
 // 고민거리 내용은 비서에게 넘어오지 않아요 (있는지만). 그래서 비서도 고민거리는 절대 보여 줄 수 없어요.
-import { weekOf, goalProgress } from './goals.js?v=20261129c';
-import { normWorkout, workoutsBetween, workoutTotals, weekCount, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightGoal, plannedBetween, normType } from './workouts.js?v=20261129c';
-import { booksReadIn, shelfOrder } from './books.js?v=20261129c';
+import { weekOf, goalProgress } from './goals.js?v=20261129d';
+import { normWorkout, workoutsBetween, workoutTotals, weekCount, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightGoal, plannedBetween, normType } from './workouts.js?v=20261129d';
+import { booksReadIn, shelfOrder } from './books.js?v=20261129d';
 
 const pad = (n) => String(n).padStart(2, '0');
 const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -18,7 +18,7 @@ const 은 = (w) => { const c = String(w).slice(-1).charCodeAt(0) - 0xac00; retur
 const BOOK_RE = /책|(?<!구)독서|완독|읽은|읽었|읽는|읽고있|읽고싶|읽을|인상깊은문장|좋은문장|밑줄|한줄감상|별점/;
 const WEIGHT_RE = /몸무게|체중|bmi|비만|감량|살빠|살쪘|살이빠|살이쪘|몇키로|몇kg/;
 // 운동 '기록'을 묻는 말 (일정을 묻는 '운동 몇 시야', '내일 운동 있어'는 일정 쪽)
-const WORKOUT_RE = /운동(을|은|한|했|기록|일지|량|횟수|시간|얼마|몇번|몇회|몇일|며칠)|몇번운동|몇번했|칼로리|kcal|소모|운동한|운동했|뛰었|달렸|뛴거|달린거|걸은거|러닝(을|은|한|했|몇|얼마)|헬스(한|했|몇번)|등산(한|했|몇번)|수영(한|했|몇번)|마지막운동|최근운동|운동거리|몇km|몇키로뛰|얼마나뛰|얼마나달(렸|린)/;
+const WORKOUT_RE = /운동(을|은|한|했|기록|일지|량|횟수|시간|얼마|몇번|몇회|몇일|며칠)|몇번운동|몇번했|칼로리|kcal|소모|운동한|운동했|뛰었|달렸|뛴거|달린거|걸은거|러닝(을|은|한|했|몇|얼마)|달리기(를|한|했|몇)|자전거(를|탄|탔|몇)|걷기(를|한|했|몇)|헬스(한|했|몇번)|등산(한|했|몇번)|수영(한|했|몇번)|마지막운동|최근운동|운동거리|몇km|몇키로뛰|얼마나뛰|얼마나달(렸|린)/;
 const DIARY_RE = /일기|고민거리/;
 
 /** 기록 질문이면 { via, text, chips } / 아니면 null */
@@ -62,7 +62,7 @@ function period(ctx, fallback = 'week') {
 }
 
 // ───── 운동 ─────
-const TYPE_WORDS = [['러닝', /러닝|달리기|달린|뛴|뛰었|달렸|조깅/], ['걷기', /걷기|걸은|산책/], ['헬스', /헬스|웨이트|근력/], ['등산', /등산|하이킹/], ['수영', /수영/], ['사이클', /자전거|사이클/], ['요가', /요가/], ['필라테스', /필라테스/]];
+const TYPE_WORDS = [['달리기', /러닝|달리기|달린|뛴|뛰었|달렸|조깅/], ['걷기', /걷기|걸은|산책/], ['헬스', /헬스|웨이트|근력/], ['등산', /등산|하이킹/], ['수영', /수영/], ['자전거', /자전거|사이클/], ['요가', /요가/], ['필라테스', /필라테스/]];
 
 function workoutAnswer(ctx) {
   const all = (ctx.data.workouts || []).map((w) => normWorkout(w, ctx.now)).filter(Boolean);
