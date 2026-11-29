@@ -219,9 +219,10 @@ test('운동 시작·끝 표시 → 운동별 기록 (종류는 종류별 단축
   const raw = { via: 'shortcut-day', kt: [t('9:17'), t('10:05'), t('10:30'), t('10:50'), t('11:20')].join('\n'), kv: ['40', '120', '150.4', '90', '30'].join('\n'), dt: [t('10:10'), t('10:35')].join('\n'), dv: ['2.5', '3.1'].join('\n') };
   const filled = fillFromDay(r.workouts, raw, now);
   assert.deepEqual(filled.map((w) => [w.type, w.kcal, w.km]), [['달리기', 270, 5.6], ['기타', 90, 0]]);
-  // 직접 넣은 운동: 칼로리·거리가 비어 있을 때만 채워요
+  // 직접 넣은 운동: 비어 있는 칸만 채워요 (칼로리를 넣어 두었으면 거리만)
   const manual = [{ id: 'm1', date: '2026-11-29', start: '10:00', minutes: 40, type: '등산', km: 0, kcal: 0, source: 'manual' }, { id: 'm2', date: '2026-11-29', start: '10:00', minutes: 40, type: '등산', km: 0, kcal: 500, source: 'manual' }];
-  assert.deepEqual(fillFromDay(manual, raw, now).map((w) => [w.id, w.kcal, w.km]), [['m1', 270, 5.6]]);
+  assert.deepEqual(fillFromDay(manual, raw, now).map((w) => [w.id, w.kcal, w.km]), [['m1', 270, 5.6], ['m2', 500, 5.6]]);
+  assert.equal(fillFromDay([{ ...manual[0], kcal: 300, km: 4 }], raw, now).length, 0); // 둘 다 있으면 그대로
   // 거리의 시각·값 개수가 다르면(짝이 어긋남) 거리는 건드리지 않고 칼로리만 채워요
   const bad = fillFromDay(r.workouts, { ...raw, dt: raw.kt }, now);
   assert.deepEqual(bad.mismatch, ['거리']);
