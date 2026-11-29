@@ -79,6 +79,8 @@ test('합계·주간 횟수(하루 여러 번은 1회)', () => {
   assert.equal(workoutLine({ ...LOG[0], type: normType(LOG[0].type) }), '달리기 · 30분 · 5km · 300kcal');
   assert.equal(workoutLine({ type: '헬스', minutes: 65, km: 0, kcal: 0 }), '헬스 · 1시간 5분');
   assert.equal(minutesLabel(120), '2시간');
+  assert.equal(minutesLabel(32.5), '32분 30초');
+  assert.equal(minutesLabel(61 + 5 / 60), '1시간 1분 5초');
 });
 
 test('몸무게·BMI·목표 체중', () => {
