@@ -39,7 +39,7 @@ export function normType(raw) {
 /** '1,234.5 kcal' → 1234.5 (못 읽으면 0) */
 function readNumber(v) {
   if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
-  const m = String(v || '').replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+  const m = String(v || '').replace(/,/g, '').match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/i);
   return m ? Number(m[0]) : 0;
 }
 
