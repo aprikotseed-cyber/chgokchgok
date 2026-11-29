@@ -14,9 +14,9 @@
   <link rel="icon" href="favicon-48.png?v=2" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/style.css?v=20261129k">
+  <link rel="stylesheet" href="css/style.css?v=20261129l">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
-  <script type="module" src="js/app.js?v=20261129k"></script>
+  <script type="module" src="js/app.js?v=20261129l"></script>
 </head>
 <body>
   <div id="boot" class="boot">불러오는 중</div>
@@ -158,6 +158,13 @@
         <button type="submit" class="btn primary">저장</button>
       </div>
     </form>
+  </dialog>
+  <dialog id="photo-view" class="photo-view" aria-label="일기 사진">
+    <img id="pv-img" alt="">
+    <button type="button" class="pv-nav prev" data-d="-1" aria-label="이전 사진">‹</button>
+    <button type="button" class="pv-nav next" data-d="1" aria-label="다음 사진">›</button>
+    <span id="pv-count" class="pv-count"></span>
+    <button type="button" id="pv-close" class="pv-close" aria-label="닫기">×</button>
   </dialog>
   <dialog id="pw-sheet" class="pw-sheet" aria-labelledby="pw-title" aria-describedby="pw-sub">
     <form id="pw-form" novalidate>

@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261129k';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129k';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129k';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129k';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129k';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129k';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129k';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129k';
-import { estimateMonths } from './estimate.js?v=20261129k';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129k';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129k';
-import { addFeedback, feedbackText } from './feedback.js?v=20261129k';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129k';
-import { createGoogle, freshServerToken } from './google.js?v=20261129k';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129k';
-import { createDemoGoogle } from './google-demo.js?v=20261129k';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129k';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129k';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129k';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129k';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129k';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129k';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129k';
+import { connect, isDemo } from './store.js?v=20261129l';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129l';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129l';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129l';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129l';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129l';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129l';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129l';
+import { estimateMonths } from './estimate.js?v=20261129l';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129l';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129l';
+import { addFeedback, feedbackText } from './feedback.js?v=20261129l';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129l';
+import { createGoogle, freshServerToken } from './google.js?v=20261129l';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129l';
+import { createDemoGoogle } from './google-demo.js?v=20261129l';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129l';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129l';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129l';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129l';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129l';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129l';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129l';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -121,6 +121,7 @@ const FORMS = {
       { key: 'moved', label: '인상 깊었던 일', type: 'textarea', rows: 2, grow: true },
       { key: 'thanks', label: '감사했던 일', type: 'textarea', rows: 2, grow: true },
       { key: 'worry', label: '고민거리', type: 'textarea', rows: 2, grow: true },
+      { key: 'photos', label: '사진', type: 'photos', hint: '3장까지' },
     ],
   },
   workout: {
@@ -437,7 +438,7 @@ const DIARY_PARTS = [['happy', '행복했던 일'], ['moved', '인상 깊었던 
 const OPEN_PARTS = DIARY_PARTS.filter(([k]) => k !== 'worry');
 /** 고민거리가 있는지 (암호문이든, 아직 잠그기 전 글이든) */
 const hasWorry = (e) => !!e && (isSealed(e.worryEnc) || !!String(e.worry || '').trim());
-const diaryHas = (e) => !!e && (OPEN_PARTS.some(([k]) => String(e[k] || '').trim()) || hasWorry(e));
+const diaryHas = (e) => !!e && (OPEN_PARTS.some(([k]) => String(e[k] || '').trim()) || hasWorry(e) || !!e.photos?.length);
 
 // ───── 고민거리 잠금 ─────
 // 비밀번호를 넣으면 이 탭에 있는 동안만 열려요. 탭을 옮기거나 창을 닫으면 다시 잠겨요.
@@ -573,6 +574,76 @@ async function pwSubmit() {
 }
 
 /** 일기 한 장 (일기 목록과 오늘 탭에서 같은 모양). 누르면 고치기 창 */
+// ───── 일기 사진 (3장까지) ─────
+// 일기에는 작은 미리보기(정사각형 160px)만 넣고, 큰 사진(긴 쪽 1600px)은 사진마다 따로 저장해서 볼 때만 받아요.
+const PHOTO_MAX = 3;
+const photosOf = (e) => (Array.isArray(e?.photos) ? e.photos : []).filter((p) => p && p.id && /^data:image\//.test(p.thumb || '')).slice(0, PHOTO_MAX);
+const photoCache = new Map(); // 사진 id → 큰 사진 (이 창에 있는 동안만)
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('사진을 열지 못했어요'));
+    img.src = URL.createObjectURL(file);
+  });
+}
+function drawImage(img, w, h, sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight, q = 0.8) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+  return c.toDataURL('image/jpeg', q);
+}
+async function makePhoto(file, key) {
+  const img = await loadImage(file);
+  try {
+    const W = img.naturalWidth, H = img.naturalHeight, side = Math.min(W, H);
+    const thumb = drawImage(img, 160, 160, (W - side) / 2, (H - side) / 2, side, side, 0.72);
+    let full = '';
+    for (const [max, q] of [[1600, 0.82], [1280, 0.75], [1024, 0.7]]) { // 한 장이 1MB(저장 한도)를 넘지 않게
+      const r = Math.min(1, max / Math.max(W, H));
+      full = drawImage(img, Math.round(W * r), Math.round(H * r), 0, 0, W, H, q);
+      if (full.length < 900_000) break;
+    }
+    return { id: `${key}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, thumb, full };
+  } finally { URL.revokeObjectURL(img.src); }
+}
+function paintPhotos() {
+  const box = $('#f-photos');
+  if (!box) return;
+  const list = editing.photos || [];
+  box.innerHTML = list.map((p, i) => `<div class="ph-tile"><img src="${p.thumb}" alt="사진 ${i + 1}"><button type="button" class="ph-del" data-i="${i}" aria-label="사진 ${i + 1} 빼기">×</button></div>`).join('')
+    + (list.length < PHOTO_MAX ? `<button type="button" class="ph-tile ph-add" id="ph-add" aria-label="사진 넣기">+</button>` : '');
+}
+async function addPhotos(files) {
+  const key = $('#f-date')?.value || today();
+  const room = PHOTO_MAX - (editing.photos || []).length;
+  const pick = [...files].filter((f) => /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name)).slice(0, room);
+  if (files.length > room) toast(`사진은 ${PHOTO_MAX}장까지 넣을 수 있어요.`);
+  for (const f of pick) {
+    try { editing.photos = [...(editing.photos || []), await makePhoto(f, key)]; } catch (e) { toast(e.message); }
+    paintPhotos();
+  }
+}
+let viewing = null; // { key, i }
+async function viewPhoto(key, i) {
+  const list = photosOf(state.diary[key]);
+  if (!list.length) return;
+  viewing = { key, i: (i + list.length) % list.length };
+  const p = list[viewing.i];
+  const dlg = $('#photo-view');
+  const img = $('#pv-img');
+  img.src = photoCache.get(p.id) || p.thumb;
+  img.alt = `${mdw(fromKey(key))} 일기 사진 ${viewing.i + 1}`;
+  dlg.querySelectorAll('.pv-nav').forEach((b) => { b.hidden = list.length < 2; });
+  $('#pv-count').textContent = list.length > 1 ? `${viewing.i + 1} / ${list.length}` : '';
+  if (!dlg.open) dlg.showModal();
+  if (photoCache.has(p.id)) return;
+  try {
+    const full = (await store.getDiaryPhoto(p.id))?.data;
+    if (full && /^data:image\//.test(full)) { photoCache.set(p.id, full); if (viewing?.key === key && list[viewing.i]?.id === p.id) img.src = full; }
+  } catch { /* 큰 사진을 못 받으면 미리보기로 보여요 */ }
+}
+
 function diaryCard(key, e) {
   const d = fromKey(key);
   const rows = OPEN_PARTS.filter(([k]) => String(e[k] || '').trim())
@@ -583,8 +654,9 @@ function diaryCard(key, e) {
       ? `<div class="diary-line worry-line"><span class="diary-label">고민거리 <span class="worry-ic open">${UNLOCK_ICON}</span></span><p class="worry-text">${esc(text).replace(/\n/g, '<br>')}</p></div>`
       : `<button class="worry-lock" data-action="worry-unlock" aria-label="고민거리 열기 (비밀번호)"><span class="worry-ic">${LOCK_ICON}</span><span>고민거리</span></button>`);
   }
+  const thumbs = photosOf(e).map((p, i) => `<button class="diary-thumb" data-action="photo-view" data-key="${key}" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${p.thumb}" alt=""></button>`).join('');
   return `<article class="panel diary-card" id="diary-${key}">
-    <button class="diary-head" data-action="diary-write" data-key="${key}" aria-label="${mdw(d)} 일기 고치기"><b>${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})</b>${d.getFullYear() !== now().getFullYear() ? `<span class="hint">${d.getFullYear()}년</span>` : ''}<span class="hint">고치기</span></button>
+    <div class="diary-top"><button class="diary-head" data-action="diary-write" data-key="${key}" aria-label="${mdw(d)} 일기 고치기"><b>${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})</b>${d.getFullYear() !== now().getFullYear() ? `<span class="hint">${d.getFullYear()}년</span>` : ''}<span class="hint">고치기</span></button>${thumbs ? `<div class="diary-thumbs">${thumbs}</div>` : ''}</div>
     <div class="diary-body">${rows.join('')}</div>
   </article>`;
 }
@@ -615,6 +687,8 @@ function openDiary(key) {
   const locked = hasWorry(e) && !(worryOpen() && worry.plain.has(key));
   openForm('diary', diaryHas(e) ? { id: key, date: key, ...e, worry: locked ? '' : worry.plain.get(key) || '' } : null, { date: key });
   editing.worryLocked = locked;
+  editing.photos = photosOf(e).map((p) => ({ ...p, saved: true }));
+  paintPhotos();
   // 저장되지 않은 채 남은 글이 있으면 되살려요 (서버에 저장된 것보다 새것일 때만)
   const dr = readDraft();
   if (dr && dr.date === key && dr.at > (e?.updatedAt || 0) && OPEN_PARTS.some(([k]) => String(dr[k] || '').trim() && dr[k] !== (e?.[k] || ''))) {
@@ -645,9 +719,12 @@ function saveDiaryForm(vals) {
   const texts = Object.fromEntries(OPEN_PARTS.map(([k]) => [k, String(vals[k] || '').trim()]));
   const worryText = editing.worryLocked ? '' : String(vals.worry || '').trim();
   const keep = editing.worryLocked ? { worryEnc: prev.worryEnc, worry: prev.worry } : {}; // 안 열고 저장하면 고민거리는 그대로
-  const draft = { ...texts, worry: worryText || keep.worry, worryEnc: keep.worryEnc };
+  const photos = (vals.photos || []).slice(0, PHOTO_MAX);
+  const gone = photosOf(prev).filter((p) => !photos.some((x) => x.id === p.id)); // 뺀 사진은 저장소에서도 지워요
+  const draft = { ...texts, worry: worryText || keep.worry, worryEnc: keep.worryEnc, photos };
   if (!diaryHas(draft)) { // 다 비우면 저장하지 않아요 (고치던 일기면 지워요)
     if (old) { store.deleteDiary(old).catch(() => {}); worry.plain.delete(old); }
+    for (const p of gone) store.deleteDiaryPhoto(p.id).catch(() => {});
     return;
   }
   if (key !== old && diaryHas(state.diary[key]) && !confirm(`${mdw(fromKey(key))}에는 이미 일기가 있어요. 새로 쓴 걸로 바꿀까요?`)) return false;
@@ -660,6 +737,10 @@ function saveDiaryForm(vals) {
   const wasLocked = editing.worryLocked;
   (async () => {
     const entry = { ...texts, updatedAt: Date.now() };
+    if (photos.length) entry.photos = photos.map(({ id, thumb }) => ({ id, thumb }));
+    for (const p of photos) if (p.full) photoCache.set(p.id, p.full);
+    // 큰 사진부터 올리고 일기를 저장해요 (일기에 보이는 사진은 늘 열어 볼 수 있게)
+    await Promise.all(photos.filter((p) => p.full && !p.saved).map((p) => store.saveDiaryPhoto(p.id, { date: key, data: p.full })));
     const plain = worryText || (keep.worry ? String(keep.worry).trim() : '');
     if (plain) entry.worryEnc = await sealText(state.vault, plain);
     else if (isSealed(keep.worryEnc)) entry.worryEnc = keep.worryEnc;
@@ -667,6 +748,7 @@ function saveDiaryForm(vals) {
     state.diary = { ...state.diary, [key]: entry };
     render();
     await store.saveDiary(key, entry); // 서버가 받으면 끝나요 (인터넷이 끊겨 있으면 이어지면 올라가요)
+    for (const p of gone) store.deleteDiaryPhoto(p.id).catch(() => {});
     clearDraft(key);
   })().catch((e) => toast(`일기를 저장하지 못했어요. 쓴 글은 이 기기에 남겨 뒀어요. (${e.message})`));
   toast('일기를 저장했어요.');
@@ -2902,6 +2984,8 @@ function openForm(kind, item, preset = {}) {
       input = `<input id="${id}" name="${f.key}" type="month" value="${esc(val)}">`;
     } else if (f.type === 'sigungu') {
       input = `<input id="${id}" name="${f.key}" list="sigungu-list" inputmode="numeric" value="${esc(val)}" placeholder="41135"><datalist id="sigungu-list">${SIGUNGU.map(([c, n]) => `<option value="${c}">${n}</option>`).join('')}</datalist><output class="preview">${SIGUNGU.find(([c]) => c === val)?.[1] || ''}</output>`;
+    } else if (f.type === 'photos') {
+      input = `<div class="ph-row" id="${id}"></div><input type="file" id="${id}-file" accept="image/*" multiple hidden>`;
     } else if (f.type === 'duration') {
       const tot = Math.round((Number(val) || 0) * 60);
       const parts = [['h', '시간', Math.floor(tot / 3600)], ['m', '분', Math.floor((tot % 3600) / 60)], ['s', '초', tot % 60]];
@@ -2989,6 +3073,7 @@ function readForm() {
     else if (f.type === 'money' || f.type === 'won') out[f.key] = readMoney(el);
     else if (f.type === 'cmoney') { out[f.key] = el.value === '' ? '' : parseNum(el.value); out[f.curKey] = $(`#f-${f.curKey}`).value; }
     else if (f.type === 'schedule') out.schedule = editing.schedule || null;
+    else if (f.type === 'photos') out[f.key] = editing.photos || [];
     else if (f.type === 'duration') { const g = (k) => Math.max(0, Number($(`#f-${f.key}-${k}`).value) || 0); out[f.key] = g('h') * 60 + g('m') + g('s') / 60; }
     else if (f.type === 'pct' || f.type === 'number') out[f.key] = el.value === '' ? (f.def ?? 0) : Number(el.value);
     else if (f.type === 'day') out[f.key] = el.value ? Number(el.value) : '';
@@ -3463,6 +3548,7 @@ function bind() {
     if (a === 'coach-toggle') { state.data.settings = { ...(state.data.settings || {}), workoutCoach: state.data.settings?.workoutCoach === false }; commit(); }
     if (a === 'book-filter') { state.bookFilter = b.dataset.key || ''; render(); }
     if (a === 'diary-write') openDiary(b.dataset.key || today());
+    if (a === 'photo-view') viewPhoto(b.dataset.key, Number(b.dataset.i) || 0);
     if (a === 'worry-unlock') askPassword();
     if (a === 'diary-month') { state.diaryMonth = b.dataset.key; render(); }
     if (a === 'diary-go') goDiary(b.dataset.key);
@@ -3713,6 +3799,30 @@ function bind() {
     try { bookRead(); bookEditing.cover = await shrinkCover(file); bookPaint(); } catch (err) { toast(err.message); }
   });
   // 표지 칸을 누르면 사진 고르기 (키보드: 엔터·스페이스)
+  // 일기 사진: 넣기·빼기 (창 안), 크게 보기
+  $('#editor-fields').addEventListener('click', (e) => {
+    if (e.target.closest('#ph-add')) { $('#f-photos-file')?.click(); return; }
+    const del = e.target.closest('.ph-del');
+    if (del) { editing.photos = (editing.photos || []).filter((_, i) => i !== Number(del.dataset.i)); paintPhotos(); }
+  });
+  $('#editor-fields').addEventListener('change', (e) => {
+    if (e.target.id !== 'f-photos-file') return;
+    const files = [...e.target.files];
+    e.target.value = '';
+    if (files.length) addPhotos(files);
+  });
+  const pv = $('#photo-view');
+  pv.addEventListener('click', (e) => {
+    const nav = e.target.closest('.pv-nav');
+    if (nav && viewing) { viewPhoto(viewing.key, viewing.i + Number(nav.dataset.d)); return; }
+    if (e.target === pv || e.target.closest('#pv-close') || e.target.id === 'pv-img') pv.close();
+  });
+  pv.addEventListener('keydown', (e) => {
+    if (!viewing) return;
+    if (e.key === 'ArrowRight') viewPhoto(viewing.key, viewing.i + 1);
+    if (e.key === 'ArrowLeft') viewPhoto(viewing.key, viewing.i - 1);
+  });
+  pv.addEventListener('close', () => { viewing = null; $('#pv-img').removeAttribute('src'); });
   $('#bk-cover').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#bk-file').click(); } });
   $('#bk-cover-clear').addEventListener('click', () => { bookRead(); bookEditing.cover = ''; bookPaint(); });
   $('#bk-status').addEventListener('click', (e) => {
