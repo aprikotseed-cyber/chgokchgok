@@ -225,5 +225,8 @@ test('운동 시작·끝 표시 → 운동별 기록 (종류는 종류별 단축
   // 거리의 시각·값 개수가 다르면(짝이 어긋남) 거리는 건드리지 않고 칼로리만 채워요
   const bad = fillFromDay(r.workouts, { ...raw, dt: raw.kt }, now);
   assert.deepEqual(bad.mismatch, ['거리']);
+  // 아주 작은 값은 단축어가 '8.5e-05'처럼 지수로 보내요 → 8.5km가 아니라 0.000085km
+  const tiny = fillFromDay([manual[0]], { kt: t('10:01'), kv: '100', dt: [t('10:01'), t('10:02'), t('10:03')].join('\n'), dv: ['0.5', '8.5e-05', '1.2E-3'].join('\n') }, now);
+  assert.deepEqual(tiny.map((w) => [w.kcal, w.km]), [[100, 0.5]]);
   assert.deepEqual(bad.map((w) => [w.type, w.kcal, w.km]), [['달리기', 270, 0], ['기타', 90, 0]]);
 });
