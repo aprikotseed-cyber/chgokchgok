@@ -152,9 +152,10 @@ export function plannedBetween(agenda, start, end) {
 
 /** '1시간 5분' / '45분' */
 export function minutesLabel(m) {
-  const n = Math.round(num(m));
-  if (!n) return '';
-  return n >= 60 ? `${Math.floor(n / 60)}시간${n % 60 ? ` ${n % 60}분` : ''}` : `${n}분`;
+  const t = Math.round(num(m) * 60);
+  if (!t) return '';
+  const h = Math.floor(t / 3600), mi = Math.floor((t % 3600) / 60), s = t % 60;
+  return [h && `${h}시간`, mi && `${mi}분`, s && `${s}초`].filter(Boolean).join(' ');
 }
 /** 운동 한 줄: '달리기 · 32분 · 5.1km · 312kcal' */
 export function workoutLine(w) {
