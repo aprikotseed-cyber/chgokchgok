@@ -217,4 +217,7 @@ test('운동 시작·끝 표시 → 운동별 기록 (종류는 종류별 단축
   const raw = { via: 'shortcut-day', kt: [t('9:17'), t('10:05'), t('10:30'), t('10:50'), t('11:20')].join('\n'), kv: ['40', '120', '150.4', '90', '30'].join('\n'), dt: [t('10:10'), t('10:35')].join('\n'), dv: ['2.5', '3.1'].join('\n') };
   const filled = fillFromDay(r.workouts, raw, now);
   assert.deepEqual(filled.map((w) => [w.type, w.kcal, w.km]), [['달리기', 270, 5.6], ['기타', 90, 0]]);
+  // 직접 넣은 운동: 칼로리·거리가 비어 있을 때만 채워요
+  const manual = [{ id: 'm1', date: '2026-11-29', start: '10:00', minutes: 40, type: '등산', km: 0, kcal: 0, source: 'manual' }, { id: 'm2', date: '2026-11-29', start: '10:00', minutes: 40, type: '등산', km: 0, kcal: 500, source: 'manual' }];
+  assert.deepEqual(fillFromDay(manual, raw, now).map((w) => [w.id, w.kcal, w.km]), [['m1', 270, 5.6]]);
 });
