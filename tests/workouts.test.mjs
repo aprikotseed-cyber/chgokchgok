@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   normType, parseMinutes, parseKm, parseKcal, parseWhen, fromShortcut, normWorkout, workoutsBetween, workoutTotals, weekCount,
   workoutLine, minutesLabel, weightList, bmi, bmiLabel, weightSeries, weightGoal, matchWorkouts, coachingDue, cheerText, afterText, briefingLine,
+  tidyWorkouts,
 } from '../js/workouts.js';
 import { goalProgress, weeklyReview } from '../js/goals.js';
 
@@ -162,4 +163,16 @@ test('목표: 운동 일지로 세기 (주 N회·거리·칼로리·체중)', ()
 test('주간 돌아보기: 운동 일지 + 계획', () => {
   const r = weeklyReview({ data: { goals: [{ kind: 'exercise', targetCount: 2, title: '운동' }] }, agenda: AG, tasks: [], today: new Date(2026, 10, 22), workouts: LOG });
   assert.match(r.body, /└ 운동 2회 \(계획 2회 · 1시간 50분 · 730kcal\) · 목표 주 2회 달성/);
+});
+
+test('단축어 기록 정리: 빈 기록과 같은 운동 두 번은 빼요', () => {
+  const list = [
+    { id: 'e', date: '2026-11-29', start: '', type: '운동', minutes: 0, km: 0, kcal: 0, source: 'watch', createdAt: 1 },
+    { id: 'a', date: '2026-11-29', start: '06:40', type: '운동', minutes: 30, km: 3, kcal: 250, source: 'watch', createdAt: 2 },
+    { id: 'b', date: '2026-11-29', start: '06:40', type: '운동', minutes: 65, km: 3, kcal: 520, source: 'watch', createdAt: 3 },
+    { id: 'm', date: '2026-11-29', start: '', type: '헬스', minutes: 0, km: 0, kcal: 0, source: 'manual', createdAt: 4 },
+  ];
+  const r = tidyWorkouts(list);
+  assert.deepEqual(r.keep.map((w) => w.id).sort(), ['b', 'm']);
+  assert.deepEqual(r.drop.sort(), ['a', 'e']);
 });
