@@ -305,3 +305,29 @@ export function briefingLine(agenda, list, today, goal = 0, weekStart = '') {
   if (goal) parts.push(`이번 주 ${done}/${goal}회`);
   return `└ 운동 : ${parts.join(' · ')}`;
 }
+
+/**
+ * 단축어로 들어온 기록 정리: 빈 기록(시간·거리·칼로리 모두 0)과, 같은 운동이 두 번 들어온 것(같은 날·같은 시작 시각)
+ * → { keep: 보여 줄 기록, drop: 지울 문서 id }
+ * 알림을 두 번 누르거나, 아이폰이 잠겨 건강 기록을 못 읽은 채 실행되면 생겨요. 직접 넣은 기록은 건드리지 않아요.
+ */
+export function tidyWorkouts(list) {
+  const keep = [];
+  const drop = [];
+  const seen = new Map();
+  const sorted = [...(list || [])].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  for (const w of sorted) {
+    if (w.source !== 'watch') { keep.push(w); continue; }
+    if (!num(w.minutes) && !num(w.km) && !num(w.kcal)) { drop.push(w.id); continue; }
+    const k = `${w.date} ${w.start}`;
+    if (w.start && seen.has(k)) {
+      // 같은 운동이 또 들어왔으면 값이 더 큰 쪽(나중에 더 많이 모인 쪽)을 남겨요
+      const prev = seen.get(k);
+      if (num(w.minutes) > num(prev.minutes)) { drop.push(prev.id); keep.splice(keep.indexOf(prev), 1, w); seen.set(k, w); } else drop.push(w.id);
+      continue;
+    }
+    seen.set(k, w);
+    keep.push(w);
+  }
+  return { keep, drop };
+}
