@@ -119,7 +119,7 @@ export function fromShortcut(raw, now = new Date()) {
 
 /** 저장해 둔 운동 기록 고르기 (단축어가 넣은 글자 칸이면 바꿔서) */
 export function normWorkout(w, now = new Date()) {
-  if (!w) return null;
+  if (!w || w.via === 'shortcut-day') return null; // 하루치 원자료는 앱이 운동별로 나눈 뒤 지워요 (그대로는 안 보여요)
   if (w.via === 'shortcut' || (typeof w.minutes === 'string' && !w.source)) return { id: w.id, ...fromShortcut(w, now), createdAt: w.createdAt || 0 };
   return { id: w.id, date: w.date || key(now), start: w.start || '', type: normType(w.type), minutes: num(w.minutes), km: num(w.km), kcal: num(w.kcal), source: w.source || 'manual', memo: w.memo || '', createdAt: w.createdAt || 0 };
 }
@@ -330,4 +330,35 @@ export function tidyWorkouts(list) {
     keep.push(w);
   }
   return { keep, drop };
+}
+
+// ───── 하루치 원자료 → 운동별 기록 ─────
+// 단축어가 '오늘' 건강 기록을 통째로 보내요 (시간 범위 필터가 날짜만 비교해서, 시각으로 자를 수 없어요).
+//  ex: 운동하기 시간 기록들의 시작 시각 (한 줄에 하나, 1분에 하나씩)
+//  kt/kv: 활동 에너지 기록들의 시작 시각 / 값(kcal), dt/dv: 걷기+달리기 거리의 시작 시각 / 값(km)
+// 운동하기 시간이 10분 넘게 끊기면 다른 운동으로 나눠요. 10분 미만(잠깐 빨리 걸은 것)은 빼요.
+const lines = (v) => String(v || '').split(/\n|,(?=\s*\d{4})/).map((x) => x.trim()).filter(Boolean);
+const toMin = (hm) => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+const hhmm = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+
+export function sessionsFromDay(raw, now = new Date(), { gap = 10, minMinutes = 10 } = {}) {
+  const stamps = lines(raw.ex).map((s) => parseWhen(s, now)).filter((x) => x.start);
+  if (!stamps.length) return [];
+  const date = raw.date ? parseWhen(raw.date, now).date : stamps[0].date;
+  const mins = [...new Set(stamps.filter((x) => x.date === date).map((x) => toMin(x.start)))].sort((a, b) => a - b);
+  const groups = [];
+  for (const m of mins) {
+    const g = groups.at(-1);
+    if (g && m - g.end <= gap) { g.end = m; g.count++; } else groups.push({ start: m, end: m, count: 1 });
+  }
+  const pairs = (t, v) => { const ts = lines(t).map((s) => parseWhen(s, now)); const vs = lines(v).map(readNumber); return ts.map((x, i) => ({ date: x.date, m: x.start ? toMin(x.start) : -1, v: vs[i] || 0 })); };
+  const kc = pairs(raw.kt, raw.kv);
+  const ds = pairs(raw.dt, raw.dv);
+  const sumIn = (list, g) => list.filter((x) => x.date === date && x.m >= g.start && x.m <= g.end + 1).reduce((a, x) => a + x.v, 0);
+  return groups.filter((g) => g.count >= minMinutes).map((g) => ({
+    id: `wd-${date.replace(/-/g, '')}-${hhmm(g.start).replace(':', '')}`,
+    date, start: hhmm(g.start), type: '운동', minutes: g.count,
+    km: Math.round(sumIn(ds, g) * 100) / 100, kcal: Math.round(sumIn(kc, g)),
+    source: 'watch', memo: '', createdAt: Date.now(),
+  }));
 }

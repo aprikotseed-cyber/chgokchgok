@@ -78,7 +78,7 @@ for (const main of mains) {
 
   // 일요일 저녁 8시가 지나면 주간 돌아보기를 한 번 (설정에서 끄지 않았으면)
   const kst = new Date(NOW); // 워크플로가 TZ=Asia/Seoul
-  const workouts = (await userRef.collection('workouts').get()).docs.map((d) => normWorkout({ id: d.id, ...d.data() }, kst));
+  const workouts = (await userRef.collection('workouts').get()).docs.map((d) => normWorkout({ id: d.id, ...d.data() }, kst)).filter(Boolean);
   if (kst.getDay() === 0 && kst.getHours() >= 20 && data.settings?.weekly !== false) {
     const market = (await dataRef.doc('market').get()).data() || {};
     const books = (await userRef.collection('books').get()).docs.map((d) => d.data());

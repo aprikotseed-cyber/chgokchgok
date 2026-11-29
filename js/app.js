@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261129a';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129a';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129a';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129a';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129a';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129a';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129a';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129a';
-import { estimateMonths } from './estimate.js?v=20261129a';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129a';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129a';
-import { addFeedback, feedbackText } from './feedback.js?v=20261129a';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129a';
-import { createGoogle, freshServerToken } from './google.js?v=20261129a';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129a';
-import { createDemoGoogle } from './google-demo.js?v=20261129a';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129a';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129a';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129a';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129a';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129a';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129a';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129a';
+import { connect, isDemo } from './store.js?v=20261129b';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129b';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129b';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129b';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129b';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129b';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129b';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129b';
+import { estimateMonths } from './estimate.js?v=20261129b';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129b';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129b';
+import { addFeedback, feedbackText } from './feedback.js?v=20261129b';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129b';
+import { createGoogle, freshServerToken } from './google.js?v=20261129b';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129b';
+import { createDemoGoogle } from './google-demo.js?v=20261129b';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129b';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129b';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129b';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129b';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, sessionsFromDay, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129b';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129b';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129b';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -2259,22 +2259,18 @@ function workoutShortcutPanel() {
   return `<div class="pad">
       <p class="hint">애플워치로 운동을 끝내면 아이폰 단축어가 운동 종류·시간·거리·칼로리를 덕준님만 읽는 운동 일지에 바로 넣어요. 앱을 열지 않아도 돼요.</p>
       <ol class="steps">
-        <li><b>자동화</b> → <b>+</b> → <b>Apple Watch 운동</b> → <b>종료될 때</b>(운동 종류 모두). <b>즉시 실행은 끄기</b>: 아이폰이 잠겨 있으면 건강 기록을 읽을 수 없어서, 운동이 끝나면 알림이 오고 나중에 잠금을 풀고 누르면 그때 보내요.</li>
-        <li><b>날짜</b>(현재 날짜) → <b>날짜 조정</b>: 3시간 빼기</li>
-        <li><b>건강 샘플 찾기</b>: 유형 <b>운동하기 시간</b>, 시작일이 <b>다음 범위 사이에 있음</b>(조정된 날짜 ~ 현재 날짜), 시작일 오래된 항목 순</li>
-        <li><b>개수 세기</b> → 운동한 분. <b>만약</b> 개수가 <b>0</b>이면 <b>단축어 중단</b></li>
-        <li><b>목록에서 항목 가져오기</b>(첫 번째) → <b>세부사항 가져오기: 시작일</b> → <b>날짜 형식 지정</b> <code>yyyy-MM-dd HH:mm</code></li>
-        <li><b>건강 샘플 찾기</b>: <b>활동 에너지</b>(단위 kcal), 시작일이 그 시작일 ~ 현재 날짜 → <b>통계 계산: 합계</b>. <b>걷기 + 달리기 거리</b>(km)도 똑같이</li>
-        <li><b>URL의 콘텐츠 가져오기</b> ①, POST, 양식: <code>grant_type</code>=<code>refresh_token</code>, <code>refresh_token</code>=② → <b>사전 값 가져오기</b> 두 번: <code>id_token</code>, <code>user_id</code> (둘 다 이 결과에서)</li>
-        <li><b>URL의 콘텐츠 가져오기</b> ③(<code>[user_id]</code> 자리에 user_id), POST, 헤더 <code>Authorization</code> = <code>Bearer </code>+id_token, 본문 JSON <code>fields</code> 안에 사전 6개, 각각 <code>stringValue</code>:
-          <br><code>via</code>=<code>shortcut</code> · <code>type</code>=<code>운동</code> · <code>start</code>=형식 지정한 날짜 · <code>duration</code>=개수 · <code>kcal</code>=칼로리 합계 · <code>distance</code>=거리 합계</li>
+        <li><b>자동화</b>: 모두 운동이 종료될 때 · 자동화 켜기 · <b>실행 전에 확인</b> 켜기 (아이폰이 잠겨 있으면 건강 기록을 읽을 수 없어서, 운동 후 알림을 눌러 실행해요)</li>
+        <li><b>건강 샘플 찾기</b> 세 번, 모두 시작일 <b>오늘임</b>: Exercise Time(시작일 오래된 항목 순) · Active Calories(단위 kcal) · Walking + Running Distance(단위 km). ‘다음 범위 사이에 있음’은 날짜만 비교해서 쓰지 않아요</li>
+        <li>각 결과에서 <b>시작일 가져오기</b>, Active Calories·거리는 <b>값 가져오기</b>도 → 이름을 운동시각 · 칼로리시각 · 칼로리값 · 거리시각 · 거리값으로</li>
+        <li>①로 <b>로그인 열쇠</b>(id_token, user_id) 받기 → ③으로 POST, 헤더 <code>Authorization</code> = <code>Bearer </code>+id_token</li>
+        <li>본문 JSON <code>fields</code> 안에 사전 6개, 각각 <code>stringValue</code>: <code>via</code>=<code>shortcut-day</code> · <code>ex</code>=운동시각 · <code>kt</code>=칼로리시각 · <code>kv</code>=칼로리값 · <code>dt</code>=거리시각 · <code>dv</code>=거리값</li>
       </ol>
       <div class="sc-codes">
         ${code('①', `https://securetoken.googleapis.com/v1/token?key=${store.apiKey}`, 'token-url')}
         ${code('②', '단축어 키 (일정·할일 단축어와 같아요)', 'key')}
         ${code('③', 'https://firestore.googleapis.com/v1/projects/chgokchgok/databases/(default)/documents/users/[user_id]/workouts', 'wk-url')}
       </div>
-      <p class="hint">운동 종류는 ‘운동’으로 들어와요. 운동 탭에서 눌러 바꿀 수 있어요. 빈 기록(시간·거리·칼로리 모두 0)이나, 알림을 두 번 눌러 같은 운동이 또 들어온 건 차곡차곡이 저절로 지워요. 알림은 운동이 끝나고 3시간 안에 눌러 주세요.</p>
+      <p class="hint">단축어는 오늘 하루 기록을 통째로 보내고, 차곡차곡이 운동하기 시간이 10분 넘게 끊긴 곳에서 운동을 나눠요(10분 미만은 빼요). 몇 번을 실행해도 같은 운동은 한 번만 들어가요. 운동 종류는 ‘운동’으로 들어오니 운동 탭에서 눌러 바꿔 주세요. 알림은 그날 안에만 누르면 돼요.</p>
     </div>`;
 }
 
@@ -3933,6 +3929,16 @@ async function main() {
     onSync: (s) => { state.sync = s; if (state.user) renderSync(); },
     onMemos: (list) => { state.memos = list || []; if (state.tab === 'memo') render(); },
     onWorkouts: (list) => {
+      // 단축어가 보낸 '오늘 하루치' 원자료 → 운동별 기록으로 나눠 저장하고, 원자료는 지워요
+      for (const raw of (list || []).filter((w) => w.via === 'shortcut-day')) {
+        for (const w of sessionsFromDay(raw, now())) {
+          const old = (list || []).find((x) => x.id === w.id);
+          // 이미 있으면 운동 이름·메모는 그대로 두고, 시간·칼로리·거리만 더 큰 값으로 (워치 기록이 늦게 넘어오는 경우)
+          if (!old) store.saveWorkout(w).catch(() => {});
+          else if (Number(w.minutes) > Number(old.minutes) || Number(w.kcal) > Number(old.kcal) || Number(w.km) > Number(old.km)) store.saveWorkout({ ...old, minutes: Math.max(w.minutes, Number(old.minutes) || 0), kcal: Math.max(w.kcal, Number(old.kcal) || 0), km: Math.max(w.km, Number(old.km) || 0), updatedAt: Date.now() }).catch(() => {});
+        }
+        store.deleteWorkout(raw.id).catch(() => {});
+      }
       // 단축어가 보낸 빈 기록·같은 운동 두 번은 빼고 지워요 (직접 넣은 기록은 그대로)
       const { keep, drop } = tidyWorkouts((list || []).map((w) => normWorkout(w, now())).filter(Boolean));
       state.workouts = keep;
