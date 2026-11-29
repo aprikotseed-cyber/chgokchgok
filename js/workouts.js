@@ -413,7 +413,9 @@ export function fillFromDay(workouts, raw, now = new Date()) {
   const day = kc[0]?.date || ds[0]?.date || (raw.date ? parseWhen(raw.date, now).date : '');
   const out = [];
   for (const w of workouts || []) {
-    if (w.source !== 'watch' || w.date !== day || !w.start || !num(w.minutes)) continue;
+    // 워치 운동은 늘, 직접 넣은 운동은 칼로리·거리를 비워 두었을 때만 채워요 (시작 시각과 운동 시간이 있으면)
+    const fillable = w.source === 'watch' || (!num(w.kcal) && !num(w.km));
+    if (!fillable || w.date !== day || !w.start || !num(w.minutes)) continue;
     const s = toMin(w.start);
     const e = s + num(w.minutes);
     const sum = (list) => list.filter((x) => x.date === w.date && x.m >= s && x.m < e).reduce((a, x) => a + x.v, 0);
