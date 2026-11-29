@@ -408,11 +408,17 @@ export function workoutsFromMarks(marks, now = new Date()) {
 
 /** 하루치 원자료(칼로리·거리)로 그날 워치 운동의 칼로리·거리 채우기 → 바뀐 기록만 */
 export function fillFromDay(workouts, raw, now = new Date()) {
-  const pairs = (t, v) => { const ts = lines(t).map((s) => parseWhen(s, now)); const vs = lines(v).map(readNumber); return ts.map((x, i) => ({ date: x.date, m: x.start ? toMin(x.start) : -1, v: vs[i] || 0 })); };
+  // 시각 목록과 값 목록은 한 줄씩 짝이에요. 개수가 다르면 짝이 어긋난 것이니 그 항목은 채우지 않아요.
+  const pairs = (t, v) => {
+    const tl = lines(t), vl = lines(v);
+    if (tl.length !== vl.length) return null;
+    return tl.map((s, i) => { const x = parseWhen(s, now); return { date: x.date, m: x.start ? toMin(x.start) : -1, v: readNumber(vl[i]) || 0 }; });
+  };
   const kc = pairs(raw.kt, raw.kv);
   const ds = pairs(raw.dt, raw.dv);
-  const day = kc[0]?.date || ds[0]?.date || (raw.date ? parseWhen(raw.date, now).date : '');
+  const day = kc?.[0]?.date || ds?.[0]?.date || (raw.date ? parseWhen(raw.date, now).date : '');
   const out = [];
+  out.mismatch = [kc ? '' : '칼로리', ds ? '' : '거리'].filter(Boolean);
   for (const w of workouts || []) {
     // 워치 운동은 늘, 직접 넣은 운동은 칼로리·거리를 비워 두었을 때만 채워요 (시작 시각과 운동 시간이 있으면)
     const fillable = w.source === 'watch' || (!num(w.kcal) && !num(w.km));
@@ -420,8 +426,8 @@ export function fillFromDay(workouts, raw, now = new Date()) {
     const s = toMin(w.start);
     const e = s + num(w.minutes);
     const sum = (list) => list.filter((x) => x.date === w.date && x.m >= s && x.m < e).reduce((a, x) => a + x.v, 0);
-    const kcal = Math.round(sum(kc));
-    const km = Math.round(sum(ds) * 100) / 100;
+    const kcal = kc ? Math.round(sum(kc)) : num(w.kcal);
+    const km = ds ? Math.round(sum(ds) * 100) / 100 : num(w.km);
     if (kcal !== num(w.kcal) || km !== num(w.km)) out.push({ ...w, kcal, km });
   }
   return out;
