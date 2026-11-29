@@ -11,15 +11,15 @@ const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 
 const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
 /** 운동 종류: 고르는 목록 (직접 입력 창) */
-export const WORKOUT_TYPES = ['러닝', '걷기', '헬스', '사이클', '수영', '요가', '필라테스', '등산', '인터벌', '홈트', '구기', '기타'];
+export const WORKOUT_TYPES = ['달리기', '걷기', '등산', '자전거', '헬스', '수영', '요가', '필라테스', '인터벌', '홈트', '구기', '기타'];
 
 // 애플 운동 앱 이름(한국어·영어) → 차곡차곡 이름
 const TYPE_MAP = [
-  [/run|러닝|달리기|조깅/i, '러닝'],
+  [/run|러닝|달리기|조깅/i, '달리기'],
   [/walk|걷기|산책/i, '걷기'],
   [/hik|하이킹|등산|트레킹/i, '등산'],
   [/strength|근력|웨이트|헬스|gym|core|코어/i, '헬스'],
-  [/cycl|bik|사이클|자전거|스피닝/i, '사이클'],
+  [/cycl|bik|사이클|자전거|스피닝/i, '자전거'],
   [/swim|수영/i, '수영'],
   [/yoga|요가/i, '요가'],
   [/pilates|필라테스/i, '필라테스'],
@@ -156,7 +156,7 @@ export function minutesLabel(m) {
   if (!n) return '';
   return n >= 60 ? `${Math.floor(n / 60)}시간${n % 60 ? ` ${n % 60}분` : ''}` : `${n}분`;
 }
-/** 운동 한 줄: '러닝 · 32분 · 5.1km · 312kcal' */
+/** 운동 한 줄: '달리기 · 32분 · 5.1km · 312kcal' */
 export function workoutLine(w) {
   return [w.type, minutesLabel(w.minutes), num(w.km) ? `${num(w.km).toFixed(num(w.km) < 10 ? 2 : 1).replace(/\.?0+$/, '')}km` : '', num(w.kcal) ? `${Math.round(w.kcal).toLocaleString('ko-KR')}kcal` : ''].filter(Boolean).join(' · ');
 }
@@ -366,7 +366,7 @@ export function sessionsFromDay(raw, now = new Date(), { gap = 10, minMinutes = 
 // ───── 운동 시작·끝 표시 (애플워치 운동 자동화) ─────
 // 단축어 '운동 시작: ○○'(종류별 + 모두)와 '운동 끝'(모두)이 그 순간의 시각을 남겨요: { via: 'mark', kind: 'start'|'end', at: 'yyyy-MM-dd HH:mm', type }
 // 건강 기록을 읽지 않아서 아이폰이 잠겨 있어도 실행돼요. 칼로리·거리는 '운동 기록 보내기'(하루치 원자료)로 나중에 채워요.
-const MARK_TYPES = { 걷기: '걷기', 실외걷기: '걷기', 러닝: '러닝', 달리기: '러닝', 실외달리기: '러닝', 등산: '등산', 하이킹: '등산', 사이클: '사이클', 사이클링: '사이클', 실외사이클링: '사이클' };
+const MARK_TYPES = { 걷기: '걷기', 실외걷기: '걷기', 러닝: '달리기', 달리기: '달리기', 실외달리기: '달리기', 등산: '등산', 하이킹: '등산', 사이클: '자전거', 사이클링: '자전거', 실외사이클링: '자전거', 자전거: '자전거' };
 const markType = (t) => MARK_TYPES[String(t || '').replace(/\s/g, '')] || (String(t || '').trim() ? normType(t) : '');
 const stamp = (m) => { const w = parseWhen(m.at); return w.start ? { date: w.date, min: toMin(w.start) } : null; };
 
