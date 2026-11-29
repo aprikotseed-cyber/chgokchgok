@@ -421,13 +421,16 @@ export function fillFromDay(workouts, raw, now = new Date()) {
   out.mismatch = [kc ? '' : '칼로리', ds ? '' : '거리'].filter(Boolean);
   for (const w of workouts || []) {
     // 워치 운동은 늘, 직접 넣은 운동은 칼로리·거리를 비워 두었을 때만 채워요 (시작 시각과 운동 시간이 있으면)
-    const fillable = w.source === 'watch' || (!num(w.kcal) && !num(w.km));
-    if (!fillable || w.date !== day || !w.start || !num(w.minutes)) continue;
+    // 워치 운동은 늘 새로 계산하고, 직접 넣은 운동은 비어 있는 칸(칼로리·거리 따로)만 채워요
+    const watch = w.source === 'watch';
+    const fillK = kc && (watch || !num(w.kcal));
+    const fillD = ds && (watch || !num(w.km));
+    if (!(fillK || fillD) || w.date !== day || !w.start || !num(w.minutes)) continue;
     const s = toMin(w.start);
     const e = s + num(w.minutes);
     const sum = (list) => list.filter((x) => x.date === w.date && x.m >= s && x.m < e).reduce((a, x) => a + x.v, 0);
-    const kcal = kc ? Math.round(sum(kc)) : num(w.kcal);
-    const km = ds ? Math.round(sum(ds) * 100) / 100 : num(w.km);
+    const kcal = fillK ? Math.round(sum(kc)) : num(w.kcal);
+    const km = fillD ? Math.round(sum(ds) * 100) / 100 : num(w.km);
     if (kcal !== num(w.kcal) || km !== num(w.km)) out.push({ ...w, kcal, km });
   }
   return out;
