@@ -119,7 +119,7 @@ export function fromShortcut(raw, now = new Date()) {
 
 /** 저장해 둔 운동 기록 고르기 (단축어가 넣은 글자 칸이면 바꿔서) */
 export function normWorkout(w, now = new Date()) {
-  if (!w) return null;
+  if (!w || w.via === 'shortcut-day' || w.via === 'mark') return null; // 하루치 원자료는 앱이 운동별로 나눈 뒤 지워요 (그대로는 안 보여요)
   if (w.via === 'shortcut' || (typeof w.minutes === 'string' && !w.source)) return { id: w.id, ...fromShortcut(w, now), createdAt: w.createdAt || 0 };
   return { id: w.id, date: w.date || key(now), start: w.start || '', type: normType(w.type), minutes: num(w.minutes), km: num(w.km), kcal: num(w.kcal), source: w.source || 'manual', memo: w.memo || '', createdAt: w.createdAt || 0 };
 }
@@ -330,4 +330,96 @@ export function tidyWorkouts(list) {
     keep.push(w);
   }
   return { keep, drop };
+}
+
+// ───── 하루치 원자료 → 운동별 기록 ─────
+// 단축어가 '오늘' 건강 기록을 통째로 보내요 (시간 범위 필터가 날짜만 비교해서, 시각으로 자를 수 없어요).
+//  ex: 운동하기 시간 기록들의 시작 시각 (한 줄에 하나, 1분에 하나씩)
+//  kt/kv: 활동 에너지 기록들의 시작 시각 / 값(kcal), dt/dv: 걷기+달리기 거리의 시작 시각 / 값(km)
+// 운동하기 시간이 10분 넘게 끊기면 다른 운동으로 나눠요. 10분 미만(잠깐 빨리 걸은 것)은 빼요.
+const lines = (v) => String(v || '').split(/\n|,(?=\s*\d{4})/).map((x) => x.trim()).filter(Boolean);
+const toMin = (hm) => { const [h, m] = hm.split(':').map(Number); return h * 60 + m; };
+const hhmm = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+
+export function sessionsFromDay(raw, now = new Date(), { gap = 10, minMinutes = 10 } = {}) {
+  const stamps = lines(raw.ex).map((s) => parseWhen(s, now)).filter((x) => x.start);
+  if (!stamps.length) return [];
+  const date = raw.date ? parseWhen(raw.date, now).date : stamps[0].date;
+  const mins = [...new Set(stamps.filter((x) => x.date === date).map((x) => toMin(x.start)))].sort((a, b) => a - b);
+  const groups = [];
+  for (const m of mins) {
+    const g = groups.at(-1);
+    if (g && m - g.end <= gap) { g.end = m; g.count++; } else groups.push({ start: m, end: m, count: 1 });
+  }
+  const pairs = (t, v) => { const ts = lines(t).map((s) => parseWhen(s, now)); const vs = lines(v).map(readNumber); return ts.map((x, i) => ({ date: x.date, m: x.start ? toMin(x.start) : -1, v: vs[i] || 0 })); };
+  const kc = pairs(raw.kt, raw.kv);
+  const ds = pairs(raw.dt, raw.dv);
+  const sumIn = (list, g) => list.filter((x) => x.date === date && x.m >= g.start && x.m <= g.end + 1).reduce((a, x) => a + x.v, 0);
+  return groups.filter((g) => g.count >= minMinutes).map((g) => ({
+    id: `wd-${date.replace(/-/g, '')}-${hhmm(g.start).replace(':', '')}`,
+    date, start: hhmm(g.start), type: '운동', minutes: g.count,
+    km: Math.round(sumIn(ds, g) * 100) / 100, kcal: Math.round(sumIn(kc, g)),
+    source: 'watch', memo: '', createdAt: Date.now(),
+  }));
+}
+
+// ───── 운동 시작·끝 표시 (애플워치 운동 자동화) ─────
+// 단축어 '운동 시작: ○○'(종류별 + 모두)와 '운동 끝'(모두)이 그 순간의 시각을 남겨요: { via: 'mark', kind: 'start'|'end', at: 'yyyy-MM-dd HH:mm', type }
+// 건강 기록을 읽지 않아서 아이폰이 잠겨 있어도 실행돼요. 칼로리·거리는 '운동 기록 보내기'(하루치 원자료)로 나중에 채워요.
+const MARK_TYPES = { 걷기: '걷기', 실외걷기: '걷기', 러닝: '러닝', 달리기: '러닝', 실외달리기: '러닝', 등산: '등산', 하이킹: '등산', 사이클: '사이클', 사이클링: '사이클', 실외사이클링: '사이클' };
+const markType = (t) => MARK_TYPES[String(t || '').replace(/\s/g, '')] || (String(t || '').trim() ? normType(t) : '');
+const stamp = (m) => { const w = parseWhen(m.at); return w.start ? { date: w.date, min: toMin(w.start) } : null; };
+
+/**
+ * 시작·끝 표시 → 운동 기록. { workouts: 새로 만들 기록, used: 다 쓴 표시 id }
+ * 같은 순간(2분 안)의 시작 표시가 여럿이면(종류별 + '모두') 종류가 있는 쪽을 써요. 종류를 모르면 '기타'.
+ * 끝 표시가 아직 없으면 기다려요 (하루 넘게 짝이 없으면 버려요).
+ */
+export function workoutsFromMarks(marks, now = new Date()) {
+  const list = (marks || []).map((m) => ({ ...m, t: stamp(m) })).filter((m) => m.t);
+  const abs = (m) => new Date(`${m.t.date}T00:00:00`).getTime() / 60000 + m.t.min;
+  const starts = list.filter((m) => m.kind === 'start').sort((a, b) => abs(a) - abs(b));
+  const ends = list.filter((m) => m.kind === 'end').sort((a, b) => abs(a) - abs(b));
+  const groups = [];
+  for (const s of starts) {
+    const g = groups.at(-1);
+    if (g && abs(s) - abs(g.first) <= 2) g.items.push(s); else groups.push({ first: s, items: [s] });
+  }
+  const workouts = [];
+  const used = [];
+  const nowMin = now.getTime() / 60000;
+  groups.forEach((g, i) => {
+    const from = abs(g.first);
+    const until = groups[i + 1] ? abs(groups[i + 1].first) : Infinity;
+    const end = ends.find((e) => abs(e) >= from && abs(e) <= until && !used.includes(e.id));
+    if (!end) { if (nowMin - from > 24 * 60) used.push(...g.items.map((x) => x.id)); return; }
+    const type = g.items.map((x) => markType(x.type)).find(Boolean) || '기타';
+    const { date, min } = g.first.t;
+    workouts.push({
+      id: `wm-${date.replace(/-/g, '')}-${hhmm(min).replace(':', '')}`,
+      date, start: hhmm(min), type, minutes: Math.max(1, Math.round(abs(end) - from)), km: 0, kcal: 0,
+      source: 'watch', memo: '', createdAt: Date.now(),
+    });
+    used.push(...g.items.map((x) => x.id), end.id);
+  });
+  return { workouts, used };
+}
+
+/** 하루치 원자료(칼로리·거리)로 그날 워치 운동의 칼로리·거리 채우기 → 바뀐 기록만 */
+export function fillFromDay(workouts, raw, now = new Date()) {
+  const pairs = (t, v) => { const ts = lines(t).map((s) => parseWhen(s, now)); const vs = lines(v).map(readNumber); return ts.map((x, i) => ({ date: x.date, m: x.start ? toMin(x.start) : -1, v: vs[i] || 0 })); };
+  const kc = pairs(raw.kt, raw.kv);
+  const ds = pairs(raw.dt, raw.dv);
+  const day = kc[0]?.date || ds[0]?.date || (raw.date ? parseWhen(raw.date, now).date : '');
+  const out = [];
+  for (const w of workouts || []) {
+    if (w.source !== 'watch' || w.date !== day || !w.start || !num(w.minutes)) continue;
+    const s = toMin(w.start);
+    const e = s + num(w.minutes);
+    const sum = (list) => list.filter((x) => x.date === w.date && x.m >= s && x.m < e).reduce((a, x) => a + x.v, 0);
+    const kcal = Math.round(sum(kc));
+    const km = Math.round(sum(ds) * 100) / 100;
+    if (kcal !== num(w.kcal) || km !== num(w.km)) out.push({ ...w, kcal, km });
+  }
+  return out;
 }

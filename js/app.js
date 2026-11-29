@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261129a';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129a';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129a';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129a';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129a';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129a';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129a';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129a';
-import { estimateMonths } from './estimate.js?v=20261129a';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129a';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129a';
-import { addFeedback, feedbackText } from './feedback.js?v=20261129a';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129a';
-import { createGoogle, freshServerToken } from './google.js?v=20261129a';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129a';
-import { createDemoGoogle } from './google-demo.js?v=20261129a';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129a';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129a';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129a';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129a';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129a';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129a';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129a';
+import { connect, isDemo } from './store.js?v=20261129c';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129c';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129c';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129c';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129c';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129c';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129c';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129c';
+import { estimateMonths } from './estimate.js?v=20261129c';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129c';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129c';
+import { addFeedback, feedbackText } from './feedback.js?v=20261129c';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129c';
+import { createGoogle, freshServerToken } from './google.js?v=20261129c';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129c';
+import { createDemoGoogle } from './google-demo.js?v=20261129c';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129c';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129c';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129c';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129c';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129c';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129c';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129c';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -2259,22 +2259,16 @@ function workoutShortcutPanel() {
   return `<div class="pad">
       <p class="hint">애플워치로 운동을 끝내면 아이폰 단축어가 운동 종류·시간·거리·칼로리를 덕준님만 읽는 운동 일지에 바로 넣어요. 앱을 열지 않아도 돼요.</p>
       <ol class="steps">
-        <li><b>자동화</b> → <b>+</b> → <b>Apple Watch 운동</b> → <b>종료될 때</b>(운동 종류 모두). <b>즉시 실행은 끄기</b>: 아이폰이 잠겨 있으면 건강 기록을 읽을 수 없어서, 운동이 끝나면 알림이 오고 나중에 잠금을 풀고 누르면 그때 보내요.</li>
-        <li><b>날짜</b>(현재 날짜) → <b>날짜 조정</b>: 3시간 빼기</li>
-        <li><b>건강 샘플 찾기</b>: 유형 <b>운동하기 시간</b>, 시작일이 <b>다음 범위 사이에 있음</b>(조정된 날짜 ~ 현재 날짜), 시작일 오래된 항목 순</li>
-        <li><b>개수 세기</b> → 운동한 분. <b>만약</b> 개수가 <b>0</b>이면 <b>단축어 중단</b></li>
-        <li><b>목록에서 항목 가져오기</b>(첫 번째) → <b>세부사항 가져오기: 시작일</b> → <b>날짜 형식 지정</b> <code>yyyy-MM-dd HH:mm</code></li>
-        <li><b>건강 샘플 찾기</b>: <b>활동 에너지</b>(단위 kcal), 시작일이 그 시작일 ~ 현재 날짜 → <b>통계 계산: 합계</b>. <b>걷기 + 달리기 거리</b>(km)도 똑같이</li>
-        <li><b>URL의 콘텐츠 가져오기</b> ①, POST, 양식: <code>grant_type</code>=<code>refresh_token</code>, <code>refresh_token</code>=② → <b>사전 값 가져오기</b> 두 번: <code>id_token</code>, <code>user_id</code> (둘 다 이 결과에서)</li>
-        <li><b>URL의 콘텐츠 가져오기</b> ③(<code>[user_id]</code> 자리에 user_id), POST, 헤더 <code>Authorization</code> = <code>Bearer </code>+id_token, 본문 JSON <code>fields</code> 안에 사전 6개, 각각 <code>stringValue</code>:
-          <br><code>via</code>=<code>shortcut</code> · <code>type</code>=<code>운동</code> · <code>start</code>=형식 지정한 날짜 · <code>duration</code>=개수 · <code>kcal</code>=칼로리 합계 · <code>distance</code>=거리 합계</li>
+        <li><b>운동 시작: 걷기 · 러닝 · 등산 · 사이클 · 기타</b> (단축어 5개): 시작 조건 ‘실외 걷기 / 실외 달리기 / 하이킹 / 실외 사이클링 / 모두’ <b>운동을 시작할 때</b>, 실행 전에 확인 <b>끄기</b>. 현재 날짜를 <code>yyyy-MM-dd HH:mm</code>로 → ①②로 로그인 열쇠 → ③에 POST: <code>via</code>=<code>mark</code> · <code>kind</code>=<code>start</code> · <code>at</code>=날짜 · <code>type</code>=걷기·러닝·등산·사이클 (기타는 비움)</li>
+        <li><b>운동 끝</b> (단축어 1개): ‘모두 운동이 종료될 때’, 실행 전에 확인 끄기. 같은 방식으로 <code>via</code>=<code>mark</code> · <code>kind</code>=<code>end</code> · <code>at</code>=날짜</li>
+        <li><b>운동 기록 보내기</b> (칼로리·거리): ‘모두 운동이 종료될 때’, <b>실행 전에 확인 켜기</b> (아이폰이 잠겨 있으면 건강 기록을 못 읽어서, 알림을 나중에 눌러 실행). Active Calories·Walking + Running Distance를 시작일 <b>오늘임</b>으로 찾아 시작일·값 → <code>via</code>=<code>shortcut-day</code> · <code>kt</code>·<code>kv</code>·<code>dt</code>·<code>dv</code></li>
       </ol>
       <div class="sc-codes">
         ${code('①', `https://securetoken.googleapis.com/v1/token?key=${store.apiKey}`, 'token-url')}
         ${code('②', '단축어 키 (일정·할일 단축어와 같아요)', 'key')}
         ${code('③', 'https://firestore.googleapis.com/v1/projects/chgokchgok/databases/(default)/documents/users/[user_id]/workouts', 'wk-url')}
       </div>
-      <p class="hint">운동 종류는 ‘운동’으로 들어와요. 운동 탭에서 눌러 바꿀 수 있어요. 빈 기록(시간·거리·칼로리 모두 0)이나, 알림을 두 번 눌러 같은 운동이 또 들어온 건 차곡차곡이 저절로 지워요. 알림은 운동이 끝나고 3시간 안에 눌러 주세요.</p>
+      <p class="hint">워치에서 켠 운동만, 운동마다 따로 들어가요. 시작~끝 사이의 활동 칼로리·거리만 더해요. 4가지 운동이 아니면 ‘기타’로 들어오니 운동 탭에서 이름만 바꿔 주세요. ‘운동 기록 보내기’를 깜빡해도 운동 시간은 들어가고, 칼로리·거리는 그날 안에 실행하면 채워져요.</p>
     </div>`;
 }
 
@@ -3933,8 +3927,25 @@ async function main() {
     onSync: (s) => { state.sync = s; if (state.user) renderSync(); },
     onMemos: (list) => { state.memos = list || []; if (state.tab === 'memo') render(); },
     onWorkouts: (list) => {
+      const all = list || [];
+      const real = all.filter((w) => w.via !== 'mark' && w.via !== 'shortcut-day');
+      // ① 운동 시작·끝 표시 → 운동 기록 (이미 있으면 다시 만들지 않아요)
+      const { workouts: made, used } = workoutsFromMarks(all.filter((w) => w.via === 'mark'), now());
+      let changed = false;
+      for (const w of made) if (!real.some((x) => x.id === w.id)) { store.saveWorkout(w).catch(() => {}); real.push(w); changed = true; }
+      for (const id of used) { store.deleteWorkout(id).catch(() => {}); changed = true; }
+      // ② '운동 기록 보내기'가 보낸 하루치 칼로리·거리 → 그날 워치 운동에 채우고, 원자료는 지워요
+      for (const raw of all.filter((w) => w.via === 'shortcut-day')) {
+        for (const w of fillFromDay(real.map((x) => normWorkout(x, now())).filter(Boolean), raw, now())) {
+          const old = real.find((x) => x.id === w.id);
+          store.saveWorkout({ ...old, kcal: w.kcal, km: w.km, updatedAt: Date.now() }).catch(() => {});
+        }
+        store.deleteWorkout(raw.id).catch(() => {});
+        changed = true;
+      }
+      if (changed) return; // 저장·삭제한 결과가 곧 다시 들어오니, 그때 그려요 (예전 목록으로 덮어쓰지 않게)
       // 단축어가 보낸 빈 기록·같은 운동 두 번은 빼고 지워요 (직접 넣은 기록은 그대로)
-      const { keep, drop } = tidyWorkouts((list || []).map((w) => normWorkout(w, now())).filter(Boolean));
+      const { keep, drop } = tidyWorkouts(real.map((w) => normWorkout(w, now())).filter(Boolean));
       state.workouts = keep;
       for (const id of drop) store.deleteWorkout(id).catch(() => {});
       if (['workout', 'home'].includes(state.tab)) render();

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   normType, parseMinutes, parseKm, parseKcal, parseWhen, fromShortcut, normWorkout, workoutsBetween, workoutTotals, weekCount,
   workoutLine, minutesLabel, weightList, bmi, bmiLabel, weightSeries, weightGoal, matchWorkouts, coachingDue, cheerText, afterText, briefingLine,
-  tidyWorkouts,
+  tidyWorkouts, sessionsFromDay, workoutsFromMarks, fillFromDay,
 } from '../js/workouts.js';
 import { goalProgress, weeklyReview } from '../js/goals.js';
 
@@ -175,4 +175,44 @@ test('단축어 기록 정리: 빈 기록과 같은 운동 두 번은 빼요', (
   const r = tidyWorkouts(list);
   assert.deepEqual(r.keep.map((w) => w.id).sort(), ['b', 'm']);
   assert.deepEqual(r.drop.sort(), ['a', 'e']);
+});
+
+test('하루치 원자료 → 운동별로 나누기 (10분 넘게 끊기면 다른 운동, 10분 미만은 빼요)', () => {
+  const t = (h, m) => `2026년 11월 29일 ${h < 12 ? '오전' : '오후'} ${h > 12 ? h - 12 : h}:${String(m).padStart(2, '0')}`;
+  const ex = [];
+  for (let m = 0; m < 40; m++) ex.push(t(9, 17 + m > 59 ? 17 + m - 60 : 17 + m).replace(/9:(\d\d)/, (_, mm) => (17 + m > 59 ? `10:${mm}` : `9:${mm}`)));
+  for (let m = 0; m < 25; m++) ex.push(t(10, 20 + m)); // 10:20~10:44 (14분 쉬고 두 번째 운동)
+  for (let m = 0; m < 5; m++) ex.push(t(13, m)); // 13:00~13:04 (잠깐 빨리 걸음 → 빼요)
+  const raw = {
+    via: 'shortcut-day', ex: ex.join('\n'),
+    kt: [t(9, 20), t(9, 50), t(10, 30), t(12, 0)].join('\n'), kv: ['100', '150.5', '200', '30'].join('\n'),
+    dt: [t(9, 30)].join('\n'), dv: '3.2',
+  };
+  const s = sessionsFromDay(raw, new Date(2026, 10, 29, 15));
+  assert.equal(s.length, 2);
+  assert.deepEqual(s.map((x) => [x.start, x.minutes, x.kcal, x.km]), [['09:17', 40, 251, 3.2], ['10:20', 25, 200, 0]]);
+  assert.equal(s[0].id, 'wd-20261129-0917');
+  assert.equal(normWorkout({ id: 'r', via: 'shortcut-day' }), null);
+});
+
+test('운동 시작·끝 표시 → 운동별 기록 (종류는 종류별 단축어에서, 없으면 기타)', () => {
+  const now = new Date(2026, 10, 29, 20);
+  const marks = [
+    { id: 's1a', via: 'mark', kind: 'start', at: '2026-11-29 10:02', type: '' },        // '모두'
+    { id: 's1b', via: 'mark', kind: 'start', at: '2026-11-29 10:02', type: '러닝' },    // 실외 달리기
+    { id: 'e1', via: 'mark', kind: 'end', at: '2026-11-29 10:40' },
+    { id: 's2', via: 'mark', kind: 'start', at: '2026-11-29 10:45', type: '' },          // 4가지 말고 다른 운동
+    { id: 'e2', via: 'mark', kind: 'end', at: '2026-11-29 11:05' },
+    { id: 's3', via: 'mark', kind: 'start', at: '2026-11-29 19:30', type: '하이킹' },    // 아직 안 끝남
+  ];
+  const r = workoutsFromMarks(marks, now);
+  assert.deepEqual(r.workouts.map((w) => [w.id, w.start, w.type, w.minutes]), [['wm-20261129-1002', '10:02', '러닝', 38], ['wm-20261129-1045', '10:45', '기타', 20]]);
+  assert.deepEqual(r.used.sort(), ['e1', 'e2', 's1a', 's1b', 's2']); // 끝나지 않은 s3는 기다려요
+  assert.equal(normWorkout({ id: 'x', via: 'mark' }), null);
+
+  // 하루치 칼로리·거리로 채우기: 운동 시간 안의 것만
+  const t = (hm) => `2026년 11월 29일 오전 ${hm}`;
+  const raw = { via: 'shortcut-day', kt: [t('9:17'), t('10:05'), t('10:30'), t('10:50'), t('11:20')].join('\n'), kv: ['40', '120', '150.4', '90', '30'].join('\n'), dt: [t('10:10'), t('10:35')].join('\n'), dv: ['2.5', '3.1'].join('\n') };
+  const filled = fillFromDay(r.workouts, raw, now);
+  assert.deepEqual(filled.map((w) => [w.type, w.kcal, w.km]), [['러닝', 270, 5.6], ['기타', 90, 0]]);
 });
