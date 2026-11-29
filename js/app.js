@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261129f';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129f';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129f';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129f';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129f';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129f';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129f';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129f';
-import { estimateMonths } from './estimate.js?v=20261129f';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129f';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129f';
-import { addFeedback, feedbackText } from './feedback.js?v=20261129f';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129f';
-import { createGoogle, freshServerToken } from './google.js?v=20261129f';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129f';
-import { createDemoGoogle } from './google-demo.js?v=20261129f';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129f';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129f';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129f';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129f';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129f';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129f';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129f';
+import { connect, isDemo } from './store.js?v=20261129g';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129g';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129g';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129g';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129g';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129g';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129g';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129g';
+import { estimateMonths } from './estimate.js?v=20261129g';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129g';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129g';
+import { addFeedback, feedbackText } from './feedback.js?v=20261129g';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129g';
+import { createGoogle, freshServerToken } from './google.js?v=20261129g';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129g';
+import { createDemoGoogle } from './google-demo.js?v=20261129g';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129g';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129g';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129g';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129g';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129g';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129g';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129g';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -2897,7 +2897,7 @@ function openForm(kind, item, preset = {}) {
     } else if (f.type === 'textarea') {
       input = `<textarea id="${id}" name="${f.key}" rows="${f.rows || 8}" ${f.grow ? 'data-grow' : ''} ${f.required ? 'required' : ''}>${esc(val)}</textarea>`;
     } else if (f.type === 'time') {
-      input = `<input id="${id}" name="${f.key}" type="time" value="${esc(val)}" step="300">`;
+      input = `<input id="${id}" name="${f.key}" type="time" value="${esc(val)}">`;
     } else if (f.type === 'month') {
       input = `<input id="${id}" name="${f.key}" type="month" value="${esc(val)}">`;
     } else if (f.type === 'sigungu') {
