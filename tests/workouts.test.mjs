@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   normType, parseMinutes, parseKm, parseKcal, parseWhen, fromShortcut, normWorkout, workoutsBetween, workoutTotals, weekCount,
-  workoutLine, minutesLabel, weightList, bmi, bmiLabel, weightSeries, weightGoal, matchWorkouts, coachingDue, cheerText, afterText, briefingLine,
+  workoutLine, minutesLabel, kmLabel, weightList, bmi, bmiLabel, weightSeries, weightGoal, matchWorkouts, coachingDue, cheerText, afterText, briefingLine,
   tidyWorkouts, sessionsFromDay, workoutsFromMarks, fillFromDay,
 } from '../js/workouts.js';
 import { goalProgress, weeklyReview } from '../js/goals.js';
@@ -79,6 +79,7 @@ test('합계·주간 횟수(하루 여러 번은 1회)', () => {
   assert.equal(workoutLine({ ...LOG[0], type: normType(LOG[0].type) }), '달리기 · 30분 · 5km · 300kcal');
   assert.equal(workoutLine({ type: '헬스', minutes: 65, km: 0, kcal: 0 }), '헬스 · 1시간 5분');
   assert.equal(minutesLabel(120), '2시간');
+  assert.deepEqual([5.04, 0.35, 12.3, 5, 0.004].map(kmLabel), ['5.04km', '0.35km', '12.3km', '5km', '0km']);
   assert.equal(minutesLabel(32.5), '32분 30초');
   assert.equal(minutesLabel(61 + 5 / 60), '1시간 1분 5초');
 });
