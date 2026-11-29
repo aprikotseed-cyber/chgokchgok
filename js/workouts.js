@@ -157,9 +157,14 @@ export function minutesLabel(m) {
   const h = Math.floor(t / 3600), mi = Math.floor((t % 3600) / 60), s = t % 60;
   return [h && `${h}시간`, mi && `${mi}분`, s && `${s}초`].filter(Boolean).join(' ');
 }
+/** 거리: 소수 둘째 자리까지 ('5.04km', '0.35km', '12.3km', '5km') */
+export function kmLabel(n) {
+  const v = Math.round(num(n) * 100) / 100;
+  return `${v.toLocaleString('ko-KR', { maximumFractionDigits: 2 })}km`;
+}
 /** 운동 한 줄: '달리기 · 32분 · 5.1km · 312kcal' */
 export function workoutLine(w) {
-  return [w.type, minutesLabel(w.minutes), num(w.km) ? `${num(w.km).toFixed(num(w.km) < 10 ? 2 : 1).replace(/\.?0+$/, '')}km` : '', num(w.kcal) ? `${Math.round(w.kcal).toLocaleString('ko-KR')}kcal` : ''].filter(Boolean).join(' · ');
+  return [w.type, minutesLabel(w.minutes), num(w.km) ? kmLabel(w.km) : '', num(w.kcal) ? `${Math.round(w.kcal).toLocaleString('ko-KR')}kcal` : ''].filter(Boolean).join(' · ');
 }
 
 // ───── 몸무게 · BMI ─────

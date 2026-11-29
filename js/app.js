@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261129j';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129j';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129j';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129j';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129j';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129j';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129j';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129j';
-import { estimateMonths } from './estimate.js?v=20261129j';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129j';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129j';
-import { addFeedback, feedbackText } from './feedback.js?v=20261129j';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129j';
-import { createGoogle, freshServerToken } from './google.js?v=20261129j';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129j';
-import { createDemoGoogle } from './google-demo.js?v=20261129j';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129j';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129j';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129j';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129j';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129j';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129j';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129j';
+import { connect, isDemo } from './store.js?v=20261129k';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261129k';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261129k';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261129k';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261129k';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261129k';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261129k';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261129k';
+import { estimateMonths } from './estimate.js?v=20261129k';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261129k';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261129k';
+import { addFeedback, feedbackText } from './feedback.js?v=20261129k';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261129k';
+import { createGoogle, freshServerToken } from './google.js?v=20261129k';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261129k';
+import { createDemoGoogle } from './google-demo.js?v=20261129k';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261129k';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261129k';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261129k';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261129k';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261129k';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261129k';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261129k';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -857,7 +857,7 @@ function saveBook() {
 // ───────────────────────── 기록 → 운동 ─────────────────────────
 const WORKOUT_GOALS = ['exercise', 'distance', 'kcal', 'weight'];
 const kcalText = (n) => `${Math.round(Number(n) || 0).toLocaleString('ko-KR')}kcal`;
-const kmText = (n) => `${(Math.round((Number(n) || 0) * 10) / 10).toLocaleString('ko-KR')}km`;
+const kmText = kmLabel;
 const WEIGHT_RANGES = [[30, '30일'], [90, '3개월'], [365, '1년']];
 
 /** 몸무게 목표: 몸 정보의 목표 체중, 없으면 올해 목표의 '목표 체중' */

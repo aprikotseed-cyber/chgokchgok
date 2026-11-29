@@ -1,16 +1,16 @@
 // 비서: 기록(일기 · 독서 · 운동 · 몸무게) 질문에 답해요.
 // data에 함께 넘겨받는 것: books, workouts, weights, diaryLog({날짜: {happy, moved, thanks, worry: true/false}})
 // 고민거리 내용은 비서에게 넘어오지 않아요 (있는지만). 그래서 비서도 고민거리는 절대 보여 줄 수 없어요.
-import { weekOf, goalProgress } from './goals.js?v=20261129j';
-import { normWorkout, workoutsBetween, workoutTotals, weekCount, minutesLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightGoal, plannedBetween, normType } from './workouts.js?v=20261129j';
-import { booksReadIn, shelfOrder } from './books.js?v=20261129j';
+import { weekOf, goalProgress } from './goals.js?v=20261129k';
+import { normWorkout, workoutsBetween, workoutTotals, weekCount, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightGoal, plannedBetween, normType } from './workouts.js?v=20261129k';
+import { booksReadIn, shelfOrder } from './books.js?v=20261129k';
 
 const pad = (n) => String(n).padStart(2, '0');
 const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const fromKey = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const mdw = (s) => { const d = fromKey(s); return `${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`; };
 const nf = (n) => Math.round(Number(n) || 0).toLocaleString('ko-KR');
-const km = (n) => `${(Math.round((Number(n) || 0) * 10) / 10).toLocaleString('ko-KR')}km`;
+const km = kmLabel;
 const ask1 = (label) => ({ label, q: label });
 const 은 = (w) => { const c = String(w).slice(-1).charCodeAt(0) - 0xac00; return `‘${w}’${c >= 0 && c <= 11171 && c % 28 ? '은' : '는'}`; };
 
