@@ -91,11 +91,22 @@ export async function connect(h) {
      * 인터넷이 안 되면 오류를 던져요.
      */
     reload: async () => {
+      // 잠든 실시간 연결을 끊었다가 다시 이어요 (아이폰 홈 화면 앱은 뒤에 있다 오면 연결이 멈춘 채로 남을 때가 있어요)
+      await F.disableNetwork(db).catch(() => {});
       await F.enableNetwork(db).catch(() => {});
-      const [m, mk, hs] = await Promise.all([F.getDocFromServer(mainRef), F.getDocFromServer(F.doc(db, 'users', auth.currentUser.uid, 'data', 'market')), F.getDocFromServer(historyRef)]);
+      const uid = auth.currentUser.uid;
+      const [m, mk, hs, ag, ts, ms] = await Promise.all([
+        F.getDocFromServer(mainRef), F.getDocFromServer(F.doc(db, 'users', uid, 'data', 'market')), F.getDocFromServer(historyRef),
+        F.getDocFromServer(F.doc(db, 'users', uid, 'data', 'agenda')),
+        F.getDocsFromServer(F.collection(db, 'users', uid, 'tasks')),
+        F.getDocsFromServer(F.collection(db, 'users', uid, 'memos')),
+      ]);
       h.onData(m.exists() ? m.data() : null);
       h.onMarket(mk.exists() ? mk.data() : {});
       h.onHistory?.(hs.exists() ? hs.data().days || {} : {});
+      h.onAgenda?.(ag.exists() ? ag.data() : null);
+      h.onTasks?.(ts.docs.map((d) => ({ id: d.id, ...d.data() })));
+      h.onMemos?.(ms.docs.map((d) => ({ id: d.id, ...d.data() })));
       h.onSync('saved');
     },
     /** 하루 자산 기록 한 줄 (같은 날이면 덮어써요) */
