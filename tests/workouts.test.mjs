@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   normType, parseMinutes, parseKm, parseKcal, parseWhen, fromShortcut, normWorkout, workoutsBetween, workoutTotals, weekCount,
   workoutLine, minutesLabel, kmLabel, weightList, bmi, bmiLabel, weightSeries, weightGoal, matchWorkouts, coachingDue, cheerText, afterText, briefingLine,
-  tidyWorkouts, sessionsFromDay, workoutsFromMarks, fillFromDay,
+  tidyWorkouts, sessionsFromDay, workoutsFromMarks, fillFromDay, pickRaws,
 } from '../js/workouts.js';
 import { goalProgress, weeklyReview } from '../js/goals.js';
 
@@ -231,4 +231,18 @@ test('운동 시작·끝 표시 → 운동별 기록 (종류는 종류별 단축
   const tiny = fillFromDay([manual[0]], { kt: t('10:01'), kv: '100', dt: [t('10:01'), t('10:02'), t('10:03')].join('\n'), dv: ['0.5', '8.5e-05', '1.2E-3'].join('\n') }, now);
   assert.deepEqual(tiny.map((w) => [w.kcal, w.km]), [[100, 0.5]]);
   assert.deepEqual(bad.map((w) => [w.type, w.kcal, w.km]), [['달리기', 270, 0], ['기타', 90, 0]]);
+});
+
+test('운동 원자료: 날마다 가장 많이 담긴 것 하나, 어제까지만 남겨요', () => {
+  const now = new Date(2026, 11, 1, 20, 0);
+  const t = (d, hm) => `2026년 ${d} 오후 ${hm}`;
+  const raws = [
+    { id: 'old', kt: t('11월 29일', '1:00'), kv: '10' },                                  // 그제 → 지워요
+    { id: 'y', kt: t('11월 30일', '1:00'), kv: '10' },                                    // 어제 → 남겨요
+    { id: 'a', kt: [t('12월 1일', '1:00'), t('12월 1일', '1:01')].join('\n'), kv: '1\n2' },
+    { id: 'b', kt: t('12월 1일', '1:00'), kv: '1' },                                      // 같은 날 덜 담긴 것 → 지워요
+  ];
+  const r = pickRaws(raws, now);
+  assert.deepEqual(r.keep.map((x) => x.id).sort(), ['a', 'y']);
+  assert.deepEqual(r.drop.sort(), ['b', 'old']);
 });

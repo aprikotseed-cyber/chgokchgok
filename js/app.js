@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261130a';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261130a';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261130a';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261130a';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261130a';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261130a';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261130a';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261130a';
-import { estimateMonths } from './estimate.js?v=20261130a';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261130a';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261130a';
-import { addFeedback, feedbackText } from './feedback.js?v=20261130a';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261130a';
-import { createGoogle, freshServerToken } from './google.js?v=20261130a';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261130a';
-import { createDemoGoogle } from './google-demo.js?v=20261130a';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261130a';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261130a';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261130a';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261130a';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261130a';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261130a';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261130a';
+import { connect, isDemo } from './store.js?v=20261201a';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261201a';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261201a';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261201a';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261201a';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261201a';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261201a';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261201a';
+import { estimateMonths } from './estimate.js?v=20261201a';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261201a';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261201a';
+import { addFeedback, feedbackText } from './feedback.js?v=20261201a';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261201a';
+import { createGoogle, freshServerToken } from './google.js?v=20261201a';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261201a';
+import { createDemoGoogle } from './google-demo.js?v=20261201a';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261201a';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261201a';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261201a';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261201a';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261201a';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261201a';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261201a';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -55,6 +55,7 @@ const state = {
   calDays: 14,
 };
 let store;
+const warnedRaw = new Set(); // 짝이 어긋난 운동 원자료: 알림은 한 번만
 
 // ───────────────────────── 입력 항목 ─────────────────────────
 const SIGUNGU = [
@@ -2350,7 +2351,7 @@ function workoutShortcutPanel() {
         ${code('②', '단축어 키 (일정·할일 단축어와 같아요)', 'key')}
         ${code('③', 'https://firestore.googleapis.com/v1/projects/chgokchgok/databases/(default)/documents/users/[user_id]/workouts', 'wk-url')}
       </div>
-      <p class="hint">워치에서 켠 운동만, 운동마다 따로 들어가요. 시작~끝 사이의 활동 칼로리·거리만 더해요. 4가지 운동이 아니면 ‘기타’로 들어오니 운동 탭에서 이름만 바꿔 주세요. ‘운동 기록 보내기’를 깜빡해도 운동 시간은 들어가고, 칼로리·거리는 그날 안에 실행하면 채워져요.</p>
+      <p class="hint">워치에서 켠 운동만, 운동마다 따로 들어가요. 시작~끝 사이의 활동 칼로리·거리만 더해요. 4가지 운동이 아니면 ‘기타’로 들어오니 운동 탭에서 이름만 바꿔 주세요. ‘운동 기록 보내기’를 깜빡해도 운동 시간은 들어가고, 칼로리·거리는 그날이나 다음 날 실행하면 채워져요. 운동 기록보다 먼저 보내도 나중에 채워져요.</p>
     </div>`;
 }
 
@@ -4051,16 +4052,18 @@ async function main() {
       let changed = false;
       for (const w of made) if (!real.some((x) => x.id === w.id)) { store.saveWorkout(w).catch(() => {}); real.push(w); changed = true; }
       for (const id of used) { store.deleteWorkout(id).catch(() => {}); changed = true; }
-      // ② '운동 기록 보내기'가 보낸 하루치 칼로리·거리 → 그날 워치 운동에 채우고, 원자료는 지워요
-      for (const raw of all.filter((w) => w.via === 'shortcut-day')) {
+      // ② '운동 기록 보내기'가 보낸 하루치 칼로리·거리 → 그날 운동에 채워요.
+      //    원자료는 어제까지 남겨 둬요: 운동 기록(시작·끝 표시)이 늦게 들어와도 나중에 채울 수 있게
+      const raws = pickRaws(all.filter((w) => w.via === 'shortcut-day'), now());
+      for (const id of raws.drop) { store.deleteWorkout(id).catch(() => {}); changed = true; }
+      for (const raw of raws.keep) {
         const filled = fillFromDay(real.map((x) => normWorkout(x, now())).filter(Boolean), raw, now());
-        if (filled.mismatch.length) toast(`단축어가 보낸 ${filled.mismatch.join('·')} 기록의 시각과 값 개수가 달라서 ${filled.mismatch.join('·')}은 채우지 않았어요`);
+        if (filled.mismatch.length && !warnedRaw.has(raw.id)) { warnedRaw.add(raw.id); toast(`단축어가 보낸 ${filled.mismatch.join('·')} 기록의 시각과 값 개수가 달라서 ${filled.mismatch.join('·')}은 채우지 않았어요`); }
         for (const w of filled) {
           const old = real.find((x) => x.id === w.id);
           store.saveWorkout({ ...old, kcal: w.kcal, km: w.km, updatedAt: Date.now() }).catch(() => {});
+          changed = true;
         }
-        store.deleteWorkout(raw.id).catch(() => {});
-        changed = true;
       }
       if (changed) return; // 저장·삭제한 결과가 곧 다시 들어오니, 그때 그려요 (예전 목록으로 덮어쓰지 않게)
       // 단축어가 보낸 빈 기록·같은 운동 두 번은 빼고 지워요 (직접 넣은 기록은 그대로)

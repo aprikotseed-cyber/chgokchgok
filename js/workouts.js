@@ -411,6 +411,26 @@ export function workoutsFromMarks(marks, now = new Date()) {
   return { workouts, used };
 }
 
+/**
+ * '운동 기록 보내기' 원자료 정리: 날마다 가장 많이 담긴 것(= 가장 나중에 보낸 것) 하나만 남기고,
+ * 어제보다 오래된 것은 지워요. 운동 기록이 늦게 들어와도(워치 시작·끝 표시가 나중에 도착) 그날 안에는 채울 수 있게요.
+ */
+export function pickRaws(raws, now = new Date()) {
+  const yest = key(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+  const size = (r) => lines(r.kt).length + lines(r.dt).length;
+  const best = new Map();
+  const drop = [];
+  for (const r of raws || []) {
+    const first = lines(r.kt)[0] || lines(r.dt)[0] || r.date || '';
+    const day = first ? parseWhen(first, now).date : '';
+    if (!day || day < yest) { drop.push(r.id); continue; }
+    const cur = best.get(day);
+    if (!cur) best.set(day, r);
+    else if (size(r) > size(cur)) { drop.push(cur.id); best.set(day, r); } else drop.push(r.id);
+  }
+  return { keep: [...best.values()], drop };
+}
+
 /** 하루치 원자료(칼로리·거리)로 그날 워치 운동의 칼로리·거리 채우기 → 바뀐 기록만 */
 export function fillFromDay(workouts, raw, now = new Date()) {
   // 시각 목록과 값 목록은 한 줄씩 짝이에요. 개수가 다르면 짝이 어긋난 것이니 그 항목은 채우지 않아요.
