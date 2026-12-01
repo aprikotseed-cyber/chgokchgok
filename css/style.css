@@ -1163,16 +1163,18 @@ dialog.memo-dialog form { padding: 14px 16px 12px; }
 .ph-add { border: 1px dashed var(--border); font: inherit; font-size: 24px; color: var(--text-muted); cursor: pointer; }
 .ph-add:hover { color: var(--text-secondary); }
 .ph-del { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; font-size: 14px; line-height: 22px; cursor: pointer; }
-.photo-view { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: rgba(0, 0, 0, .92); display: none; place-items: center; }
-.photo-view[open] { display: grid; }
-.photo-view::backdrop { background: rgba(0, 0, 0, .92); }
-.photo-view img { max-width: 100vw; max-height: 100dvh; object-fit: contain; cursor: zoom-out; }
-.pv-nav, .pv-close { position: absolute; border: 0; background: rgba(255, 255, 255, .14); color: #fff; border-radius: 50%; width: 40px; height: 40px; font-size: 24px; line-height: 40px; padding: 0; cursor: pointer; }
+.photo-view { position: fixed; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--surface-1); box-shadow: 0 24px 70px rgba(0, 0, 0, .35); }
+.photo-view::backdrop { background: rgba(0, 0, 0, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.photo-view img { display: block; width: auto; height: auto; max-width: min(70vw, 1100px); max-height: 70vh; object-fit: contain; cursor: zoom-out; }
+@media (max-width: 640px) { .photo-view img { max-width: 90vw; } }
+.photo-view img.pv-wait { width: min(70vw, 70vh); height: min(70vw, 70vh); object-fit: cover; filter: blur(6px); }
+.pv-nav, .pv-close { position: absolute; border: 0; background: rgba(0, 0, 0, .38); color: #fff; border-radius: 50%; width: 34px; height: 34px; font-size: 20px; line-height: 34px; padding: 0; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .pv-nav { top: 50%; transform: translateY(-50%); }
-.pv-nav.prev { left: 12px; }
-.pv-nav.next { right: 12px; }
-.pv-close { top: calc(12px + env(safe-area-inset-top)); right: 12px; }
-.pv-count { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); color: rgba(255, 255, 255, .8); font-size: 13px; }
+.pv-nav.prev { left: 10px; }
+.pv-nav.next { right: 10px; }
+.pv-close { top: 10px; right: 10px; font-size: 18px; }
+.pv-count { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); padding: 2px 10px; border-radius: 999px; background: rgba(0, 0, 0, .38); color: #fff; font-size: 12px; }
+.pv-count:empty { display: none; }
 .diary-body { padding: 4px 18px 14px; display: flex; flex-direction: column; gap: 10px; }
 .diary-line p, .diary-worry p { margin: 2px 0 0; line-height: 1.55; white-space: normal; overflow-wrap: anywhere; }
 .diary-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
