@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261201d';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261201d';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261201d';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261201d';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261201d';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261201d';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261201d';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261201d';
-import { estimateMonths } from './estimate.js?v=20261201d';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261201d';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261201d';
-import { addFeedback, feedbackText } from './feedback.js?v=20261201d';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261201d';
-import { createGoogle, freshServerToken } from './google.js?v=20261201d';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261201d';
-import { createDemoGoogle } from './google-demo.js?v=20261201d';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261201d';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261201d';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261201d';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261201d';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261201d';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261201d';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261201d';
+import { connect, isDemo } from './store.js?v=20261201e';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261201e';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261201e';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261201e';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261201e';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261201e';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261201e';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261201e';
+import { estimateMonths } from './estimate.js?v=20261201e';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261201e';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261201e';
+import { addFeedback, feedbackText } from './feedback.js?v=20261201e';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261201e';
+import { createGoogle, freshServerToken } from './google.js?v=20261201e';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261201e';
+import { createDemoGoogle } from './google-demo.js?v=20261201e';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261201e';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261201e';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261201e';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261201e';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261201e';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261201e';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261201e';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -633,7 +633,9 @@ async function viewPhoto(key, i) {
   const p = list[viewing.i];
   const dlg = $('#photo-view');
   const img = $('#pv-img');
-  img.src = photoCache.get(p.id) || p.thumb;
+  const full0 = photoCache.get(p.id);
+  img.src = full0 || tileCache.get(p.id) || p.thumb;
+  img.classList.toggle('pv-wait', !full0); // 큰 사진이 오기 전엔 작은 사진을 큰 칸에 늘려 보여요 (창 크기가 덜 출렁이게)
   img.alt = `${mdw(fromKey(key))} 일기 사진 ${viewing.i + 1}`;
   dlg.querySelectorAll('.pv-nav').forEach((b) => { b.hidden = list.length < 2; });
   $('#pv-count').textContent = list.length > 1 ? `${viewing.i + 1} / ${list.length}` : '';
@@ -641,7 +643,7 @@ async function viewPhoto(key, i) {
   if (photoCache.has(p.id)) return;
   try {
     const full = (await store.getDiaryPhoto(p.id))?.data;
-    if (full && /^data:image\//.test(full)) { photoCache.set(p.id, full); if (viewing?.key === key && list[viewing.i]?.id === p.id) img.src = full; }
+    if (full && /^data:image\//.test(full)) { photoCache.set(p.id, full); if (viewing?.key === key && list[viewing.i]?.id === p.id) { img.src = full; img.classList.remove('pv-wait'); } }
   } catch { /* 큰 사진을 못 받으면 미리보기로 보여요 */ }
 }
 
@@ -662,15 +664,50 @@ function diaryCard(key, e) {
   </article>`;
   if (!photos.length) return card;
   // 사진이 있으면: 일기 오른쪽에 사진 칸 (세로로 1~3장, 일기 높이에 맞춰 잘라 보여요)
-  const tiles = photos.map((p, i) => `<button class="diary-photo" data-action="photo-view" data-key="${key}" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${photoCache.get(p.id) || p.thumb}" data-pid="${esc(p.id)}" alt=""></button>`).join('');
+  const tiles = photos.map((p, i) => `<button class="diary-photo" data-action="photo-view" data-key="${key}" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${tileCache.get(p.id) || p.thumb}" data-pid="${esc(p.id)}" alt=""></button>`).join('');
   return `<div class="diary-row n${photos.length}">${card}<div class="diary-photos">${tiles}</div></div>`;
 }
 
-// 보이는 일기 사진만 큰 사진으로 바꿔요 (미리보기는 작아서 흐릿하니까)
+// 일기 사진 칸: 큰 사진을 칸 크기에 맞춰 여러 번에 나눠 부드럽게 줄여 둬요
+// (브라우저가 1600px 사진을 한 번에 작게 줄이면 자글자글해 보여서)
+const tileCache = new Map(); // 사진 id → 칸에 보일 크기로 줄인 사진
+async function smoothShrink(dataUrl, max = 560) {
+  const img = new Image();
+  img.src = dataUrl;
+  await img.decode();
+  let w = img.naturalWidth, h = img.naturalHeight, src = img;
+  const step = (nw, nh) => {
+    const c = document.createElement('canvas');
+    c.width = nw; c.height = nh;
+    const g = c.getContext('2d');
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(src, 0, 0, nw, nh);
+    src = c; w = nw; h = nh;
+  };
+  while (Math.max(w, h) / 2 >= max) step(Math.round(w / 2), Math.round(h / 2));
+  const r = Math.min(1, max / Math.max(w, h));
+  if (r < 1 || src === img) step(Math.round(w * r), Math.round(h * r));
+  return src.toDataURL('image/jpeg', 0.88);
+}
+async function photoTile(id) {
+  if (tileCache.has(id)) return tileCache.get(id);
+  let full = photoCache.get(id);
+  if (!full) {
+    const ph = await store.getDiaryPhoto(id);
+    if (!ph?.data || !/^data:image\//.test(ph.data)) return '';
+    full = ph.data;
+    photoCache.set(id, full);
+  }
+  const tile = await smoothShrink(full);
+  tileCache.set(id, tile);
+  return tile;
+}
+// 보이는 일기 사진만 칸 크기 사진으로 바꿔요 (미리보기는 작아서 흐릿하니까)
 let photoObserver = null;
 function sharpenPhotos() {
   photoObserver?.disconnect();
-  const imgs = [...document.querySelectorAll('.diary-photo img[data-pid]')].filter((img) => !photoCache.has(img.dataset.pid));
+  const imgs = [...document.querySelectorAll('.diary-photo img[data-pid]')].filter((img) => !tileCache.has(img.dataset.pid));
   if (!imgs.length) return;
   photoObserver = new IntersectionObserver((entries) => {
     for (const en of entries) {
@@ -678,10 +715,8 @@ function sharpenPhotos() {
       const img = en.target;
       photoObserver.unobserve(img);
       const id = img.dataset.pid;
-      store.getDiaryPhoto(id).then((ph) => {
-        if (!ph?.data || !/^data:image\//.test(ph.data)) return;
-        photoCache.set(id, ph.data);
-        document.querySelectorAll(`.diary-photo img[data-pid="${CSS.escape(id)}"]`).forEach((el) => { el.src = ph.data; });
+      photoTile(id).then((tile) => {
+        if (tile) document.querySelectorAll(`.diary-photo img[data-pid="${CSS.escape(id)}"]`).forEach((el) => { el.src = tile; });
       }).catch(() => {});
     }
   }, { rootMargin: '200px' });
