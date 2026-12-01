@@ -1141,7 +1141,7 @@ dialog.memo-dialog form { padding: 14px 16px 12px; }
   .diary-main { grid-column: 1; grid-row: 1; }
   .diary-side { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
 }
-.diary-list { display: flex; flex-direction: column; gap: 24px; } /* 날짜마다 확실히 띄우기 */
+.diary-list { display: flex; flex-direction: column; gap: 36px; } /* 날짜마다 확실히 띄우기 */
 .diary-card { scroll-margin-top: 16px; transition: box-shadow .4s var(--ease); }
 .diary-card.flash { animation: diary-flash 1.6s var(--ease); }
 @keyframes diary-flash { 0%, 40% { box-shadow: 0 0 0 2px var(--down); } 100% { box-shadow: 0 0 0 2px transparent; } }
