@@ -1254,6 +1254,7 @@ textarea[data-grow] { resize: none; overflow: hidden; min-height: 2.8em; }
 :root { --wk-0: #e8664a; --wk-1: #4a9d6b; --wk-2: #8a6a3f; --wk-3: #3f86c9; --wk-4: #7b61c9; --wk-5: #2fa3b5; --wk-6: #c95f9b; --wk-7: #c98a2f; --wk-8: #d24a6b; --wk-9: #6b8f3f; --wk-10: #4f6bd2; --wk-11: #8a8a90; }
 .wk-log { display: flex; flex-direction: column; gap: 20px; }
 .wk-month { display: flex; flex-direction: column; gap: 8px; }
+.wk-day + .wk-day { margin-top: 14px; } /* 다른 날은 확실히 띄우기 (같은 날 운동끼리는 6px) */
 .wk-month-head { display: flex; align-items: baseline; gap: 10px; padding: 0 4px 2px; }
 .wk-month-head b { font-size: 15px; font-weight: 700; }
 .wk-month-head span { font-size: 12px; color: var(--text-muted); }
@@ -1263,8 +1264,8 @@ textarea[data-grow] { resize: none; overflow: hidden; min-height: 2.8em; }
 .wk-dcol span { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 .wk-day.today .wk-dcol b, .wk-day.today .wk-dcol span { color: var(--down); }
 .wk-items { display: flex; flex-direction: column; gap: 6px; }
-.wk-item { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 12px 14px 12px 16px; border: 0; border-radius: 14px; background: var(--surface-1); box-shadow: inset 3px 0 0 var(--wk); font: inherit; color: var(--text-primary); text-align: left; cursor: pointer; }
-.wk-item:hover { box-shadow: inset 3px 0 0 var(--wk), inset 0 0 0 1px var(--border); }
+.wk-item { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--surface-1); font: inherit; color: var(--text-primary); text-align: left; cursor: pointer; }
+.wk-item:hover { box-shadow: inset 0 0 0 1px var(--border); }
 .wk-item-top { display: flex; align-items: center; gap: 6px; }
 .wk-type { font-size: 15px; font-weight: 700; color: var(--wk); }
 .wk-start { margin-left: auto; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
