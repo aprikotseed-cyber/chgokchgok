@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261201c';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261201c';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261201c';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261201c';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261201c';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261201c';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261201c';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261201c';
-import { estimateMonths } from './estimate.js?v=20261201c';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261201c';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261201c';
-import { addFeedback, feedbackText } from './feedback.js?v=20261201c';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261201c';
-import { createGoogle, freshServerToken } from './google.js?v=20261201c';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261201c';
-import { createDemoGoogle } from './google-demo.js?v=20261201c';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261201c';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261201c';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261201c';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261201c';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261201c';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261201c';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261201c';
+import { connect, isDemo } from './store.js?v=20261201d';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261201d';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261201d';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261201d';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261201d';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261201d';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261201d';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261201d';
+import { estimateMonths } from './estimate.js?v=20261201d';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261201d';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261201d';
+import { addFeedback, feedbackText } from './feedback.js?v=20261201d';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261201d';
+import { createGoogle, freshServerToken } from './google.js?v=20261201d';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261201d';
+import { createDemoGoogle } from './google-demo.js?v=20261201d';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261201d';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261201d';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261201d';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261201d';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261201d';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261201d';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261201d';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -655,11 +655,37 @@ function diaryCard(key, e) {
       ? `<div class="diary-line worry-line"><span class="diary-label">고민거리 <span class="worry-ic open">${UNLOCK_ICON}</span></span><p class="worry-text">${esc(text).replace(/\n/g, '<br>')}</p></div>`
       : `<button class="worry-lock" data-action="worry-unlock" aria-label="고민거리 열기 (비밀번호)"><span class="worry-ic">${LOCK_ICON}</span><span>고민거리</span></button>`);
   }
-  const thumbs = photosOf(e).map((p, i) => `<button class="diary-thumb" data-action="photo-view" data-key="${key}" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${p.thumb}" alt=""></button>`).join('');
-  return `<article class="panel diary-card" id="diary-${key}">
-    <div class="diary-top"><button class="diary-head" data-action="diary-write" data-key="${key}" aria-label="${mdw(d)} 일기 고치기"><b>${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})</b>${d.getFullYear() !== now().getFullYear() ? `<span class="hint">${d.getFullYear()}년</span>` : ''}<span class="hint">고치기</span></button>${thumbs ? `<div class="diary-thumbs">${thumbs}</div>` : ''}</div>
+  const photos = photosOf(e);
+  const card = `<article class="panel diary-card" id="diary-${key}">
+    <button class="diary-head" data-action="diary-write" data-key="${key}" aria-label="${mdw(d)} 일기 고치기"><b>${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})</b>${d.getFullYear() !== now().getFullYear() ? `<span class="hint">${d.getFullYear()}년</span>` : ''}<span class="hint">고치기</span></button>
     <div class="diary-body">${rows.join('')}</div>
   </article>`;
+  if (!photos.length) return card;
+  // 사진이 있으면: 일기 오른쪽에 사진 칸 (세로로 1~3장, 일기 높이에 맞춰 잘라 보여요)
+  const tiles = photos.map((p, i) => `<button class="diary-photo" data-action="photo-view" data-key="${key}" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${photoCache.get(p.id) || p.thumb}" data-pid="${esc(p.id)}" alt=""></button>`).join('');
+  return `<div class="diary-row n${photos.length}">${card}<div class="diary-photos">${tiles}</div></div>`;
+}
+
+// 보이는 일기 사진만 큰 사진으로 바꿔요 (미리보기는 작아서 흐릿하니까)
+let photoObserver = null;
+function sharpenPhotos() {
+  photoObserver?.disconnect();
+  const imgs = [...document.querySelectorAll('.diary-photo img[data-pid]')].filter((img) => !photoCache.has(img.dataset.pid));
+  if (!imgs.length) return;
+  photoObserver = new IntersectionObserver((entries) => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      const img = en.target;
+      photoObserver.unobserve(img);
+      const id = img.dataset.pid;
+      store.getDiaryPhoto(id).then((ph) => {
+        if (!ph?.data || !/^data:image\//.test(ph.data)) return;
+        photoCache.set(id, ph.data);
+        document.querySelectorAll(`.diary-photo img[data-pid="${CSS.escape(id)}"]`).forEach((el) => { el.src = ph.data; });
+      }).catch(() => {});
+    }
+  }, { rootMargin: '200px' });
+  imgs.forEach((img) => photoObserver.observe(img));
 }
 
 /** 오늘 탭: 안 썼으면 한 줄, 썼으면 오늘 일기 */
@@ -2897,6 +2923,7 @@ function renderSync() {
 
 function afterRender() {
   state.calAnim = ''; // 달력 움직임은 한 번만
+  if (document.querySelector('.diary-photo img[data-pid]')) sharpenPhotos();
   if (state.tab === 'books') placeBookDetail();
   if (state.tab === 'money') {
     const c = $('#chart-trend');
