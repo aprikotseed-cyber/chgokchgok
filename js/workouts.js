@@ -397,7 +397,9 @@ export function workoutsFromMarks(marks, now = new Date()) {
   groups.forEach((g, i) => {
     const from = abs(g.first);
     const until = groups[i + 1] ? abs(groups[i + 1].first) : Infinity;
-    const end = ends.find((e) => abs(e) >= from && abs(e) <= until && !used.includes(e.id));
+    // 끝 표시는 시작보다 '뒤의 분'이어야 해요. 같은 분의 끝 표시는 바로 앞 운동이 끝난 표시예요
+    // (걷기를 끝내고 곧바로 달리기를 켜면 20:23 끝 · 20:23 시작이 함께 와요)
+    const end = ends.find((e) => abs(e) > from && abs(e) <= until && !used.includes(e.id));
     if (!end) { if (nowMin - from > 24 * 60) used.push(...g.items.map((x) => x.id)); return; }
     const type = g.items.map((x) => markType(x.type)).find(Boolean) || '기타';
     const { date, min } = g.first.t;
@@ -405,9 +407,12 @@ export function workoutsFromMarks(marks, now = new Date()) {
       id: `wm-${date.replace(/-/g, '')}-${hhmm(min).replace(':', '')}`,
       date, start: hhmm(min), type, minutes: Math.max(1, Math.round(abs(end) - from)), km: 0, kcal: 0,
       source: 'watch', memo: '', createdAt: Date.now(),
+      marks: { start: `${date} ${hhmm(min)}`, end: `${end.t.date} ${hhmm(end.t.min)}` }, // 어떤 표시로 만들었는지 (확인용)
     });
     used.push(...g.items.map((x) => x.id), end.id);
   });
+  // 짝을 못 찾은 끝 표시는 하루가 지나면 지워요
+  for (const e of ends) if (!used.includes(e.id) && nowMin - abs(e) > 24 * 60) used.push(e.id);
   return { workouts, used };
 }
 
