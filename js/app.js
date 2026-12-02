@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261202c';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261202c';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261202c';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261202c';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261202c';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261202c';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261202c';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261202c';
-import { estimateMonths } from './estimate.js?v=20261202c';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261202c';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261202c';
-import { addFeedback, feedbackText } from './feedback.js?v=20261202c';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261202c';
-import { createGoogle, freshServerToken } from './google.js?v=20261202c';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261202c';
-import { createDemoGoogle } from './google-demo.js?v=20261202c';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261202c';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261202c';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261202c';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261202c';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261202c';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261202c';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261202c';
+import { connect, isDemo } from './store.js?v=20261202d';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261202d';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261202d';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261202d';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261202d';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261202d';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261202d';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261202d';
+import { estimateMonths } from './estimate.js?v=20261202d';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261202d';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261202d';
+import { addFeedback, feedbackText } from './feedback.js?v=20261202d';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261202d';
+import { createGoogle, freshServerToken } from './google.js?v=20261202d';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261202d';
+import { createDemoGoogle } from './google-demo.js?v=20261202d';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261202d';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261202d';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261202d';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261202d';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261202d';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261202d';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261202d';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -826,10 +826,9 @@ function goDiary(key) {
   el.classList.add('flash');
 }
 
-/** 기록 → 일기: 왼쪽 날짜순 목록, 오른쪽(휴대폰은 위) 작은 달력 */
-function viewDiary() {
-  const keys = Object.keys(state.diary).filter((k) => diaryHas(state.diary[k])).sort().reverse();
-  const ym = state.diaryMonth || today().slice(0, 7);
+/** 작은 달력: 기록한 날에 점, 누르면 목록의 그 날짜로 ('diary' · 'wk' 가 같이 써요) */
+function miniCal(month, has, act, what) {
+  const ym = month || today().slice(0, 7);
   const [y, m] = ym.split('-').map(Number);
   const first = new Date(y, m - 1, 1);
   const days = new Date(y, m, 0).getDate();
@@ -838,13 +837,36 @@ function viewDiary() {
   for (let i = 0; i < first.getDay(); i++) cells.push('<span></span>');
   for (let dd = 1; dd <= days; dd++) {
     const k = `${ym}-${String(dd).padStart(2, '0')}`;
-    const has = diaryHas(state.diary[k]);
-    cells.push(has ? `<button class="dday has${k === today() ? ' today' : ''}" data-action="diary-go" data-key="${k}" aria-label="${m}월 ${dd}일 일기로 가기">${dd}<i></i></button>` : `<span class="dday${k === today() ? ' today' : ''}">${dd}</span>`);
+    cells.push(has(k) ? `<button class="dday has${k === today() ? ' today' : ''}" data-action="${act}-go" data-key="${k}" aria-label="${m}월 ${dd}일 ${what}로 가기">${dd}<i></i></button>` : `<span class="dday${k === today() ? ' today' : ''}">${dd}</span>`);
   }
-  const cal = `<div class="panel diary-cal">
-    <div class="mini-head"><button class="icon-btn" data-action="diary-month" data-key="${shift(-1)}" aria-label="이전 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><b>${y}년 ${m}월</b><button class="icon-btn" data-action="diary-month" data-key="${shift(1)}" aria-label="다음 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  return `<div class="panel diary-cal">
+    <div class="mini-head"><button class="icon-btn" data-action="${act}-month" data-key="${shift(-1)}" aria-label="이전 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><b>${y}년 ${m}월</b><button class="icon-btn" data-action="${act}-month" data-key="${shift(1)}" aria-label="다음 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
     <div class="dcal-grid">${'일월화수목금토'.split('').map((w) => `<span class="dwd">${w}</span>`).join('')}${cells.join('')}</div>
   </div>`;
+}
+
+/** 운동 달력에서 고른 날로 목록을 스크롤 (안 보이는 옛 기록이면 더 펼쳐서) */
+function goWorkout(key) {
+  let el = document.getElementById(`wk-${key}`);
+  if (!el) {
+    const list = workoutsBetween(state.workouts || [], '0000-00-00', '9999-12-31');
+    const i = list.findIndex((x) => x.date === key);
+    if (i < 0) return;
+    state.wkShow = Math.max(state.wkShow || 30, i + 10);
+    render();
+    el = document.getElementById(`wk-${key}`);
+    if (!el) return;
+  }
+  el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+}
+
+/** 기록 → 일기: 왼쪽 날짜순 목록, 오른쪽(휴대폰은 위) 작은 달력 */
+function viewDiary() {
+  const keys = Object.keys(state.diary).filter((k) => diaryHas(state.diary[k])).sort().reverse();
+  const cal = miniCal(state.diaryMonth, (k) => diaryHas(state.diary[k]), 'diary', '일기');
   const todayDone = diaryHas(state.diary[today()]);
   const list = keys.length ? keys.map((k) => diaryCard(k, state.diary[k])).join('') : `<div class="panel">${empty('아직 쓴 일기가 없어요.')}</div>`;
   return `<div class="diary-wrap">
@@ -1071,7 +1093,7 @@ function viewWorkout() {
     const daysCount = new Set(all.map((x) => x.date)).size;
     return `<div class="wk-month">
       <div class="wk-month-head"><b>${y !== now().getFullYear() ? `${y}년 ` : ''}${mo}월</b><span>${[`${daysCount}일 운동`, minutesLabel(mt.minutes), mt.km ? kmText(mt.km) : '', mt.kcal ? kcalText(mt.kcal) : ''].filter(Boolean).join(' · ')}</span></div>
-      ${m.days.map((d) => { const dd = fromKey(d.date); return `<div class="wk-day${d.date === t ? ' today' : ''}">
+      ${m.days.map((d) => { const dd = fromKey(d.date); return `<div class="wk-day${d.date === t ? ' today' : ''}" id="wk-${d.date}">
         <div class="wk-dcol"><b>${dd.getDate()}</b><span>${d.date === t ? '오늘' : '일월화수목금토'[dd.getDay()]}</span></div>
         <div class="wk-items">${d.items.map(item).join('')}</div>
       </div>`; }).join('')}
@@ -1080,7 +1102,9 @@ function viewWorkout() {
   const more = list.length > shown.length ? '<button class="link-btn wk-more" data-action="wk-more">더 보기</button>' : '';
   const logSec = section('운동 기록', `<div class="wk-log">${log || `<div class="panel">${empty('아직 운동 기록이 없어요.')}</div>`}</div>${more}`, { sum: list.length ? `${list.length}번` : '', action: '<button class="link-btn" data-action="wk-add">+ 운동 기록</button>' });
 
-  return `${stats}<div class="cols"><div class="col-side">${goalSec}${bodySec}</div><div class="col-main">${logSec}</div></div>`;
+  const wkDays = new Set(list.map((x) => x.date));
+  const calSec = `<div class="wk-cal">${miniCal(state.wkMonth, (k) => wkDays.has(k), 'wk', '운동 기록')}</div>`;
+  return `${stats}<div class="cols"><div class="col-side wk-side">${goalSec}${bodySec}${calSec}</div><div class="col-main">${logSec}</div></div>`;
 }
 
 function saveWorkoutForm(vals) {
@@ -3636,6 +3660,8 @@ function bind() {
     if (a === 'worry-unlock') askPassword();
     if (a === 'diary-month') { state.diaryMonth = b.dataset.key; render(); }
     if (a === 'diary-go') goDiary(b.dataset.key);
+    if (a === 'wk-month') { state.wkMonth = b.dataset.key; render(); }
+    if (a === 'wk-go') goWorkout(b.dataset.key);
     if (a === 'diary-nudge-toggle') { state.data.settings = { ...(state.data.settings || {}), diaryNudge: state.data.settings?.diaryNudge === false }; commit(); }
     if (a === 'add-routine') openForm('task', null, { title: '', due: today(), routine: true, repeat: { freq: 'daily', interval: 1 } });
     if (a === 'goal-inc') { const g = (state.data.goals || []).find((x) => x.id === id); if (g) { g.current = (Number(g.current) || 0) + 1; commit(); } }
