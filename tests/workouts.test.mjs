@@ -246,3 +246,8 @@ test('운동 원자료: 날마다 가장 많이 담긴 것 하나, 어제까지�
   assert.deepEqual(r.keep.map((x) => x.id).sort(), ['a', 'y']);
   assert.deepEqual(r.drop.sort(), ['b', 'old']);
 });
+
+test('몸무게는 소수 둘째 자리까지 그대로', () => {
+  assert.deepEqual(weightList({ '2026-12-01': { kg: 72.36 }, '2026-12-02': { kg: '72.345' } }).map((x) => x.kg), [72.36, 72.35]);
+  assert.equal(weightGoal(weightList({ '2026-12-02': { kg: 72.36 } }), 70, '2026-01-01').left, 2.36);
+});

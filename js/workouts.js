@@ -170,7 +170,7 @@ export function workoutLine(w) {
 // ───── 몸무게 · BMI ─────
 /** 몸무게 기록 {날짜: {kg}} → 날짜순 [{date, kg, source}] */
 export function weightList(map) {
-  return Object.entries(map || {}).filter(([, v]) => num(v?.kg) > 0).map(([date, v]) => ({ date, kg: Math.round(num(v.kg) * 10) / 10, source: v.source || 'manual' })).sort((a, b) => a.date.localeCompare(b.date));
+  return Object.entries(map || {}).filter(([, v]) => num(v?.kg) > 0).map(([date, v]) => ({ date, kg: Math.round(num(v.kg) * 100) / 100, source: v.source || 'manual' })).sort((a, b) => a.date.localeCompare(b.date));
 }
 export const latestWeight = (list) => (list?.length ? list[list.length - 1] : null);
 
@@ -202,7 +202,7 @@ export function weightGoal(list, goalKg, sinceKey = '') {
   const last = latestWeight(list);
   if (!g || !last) return null;
   const from = (list || []).find((w) => !sinceKey || w.date >= sinceKey) || list[0];
-  const left = Math.round((last.kg - g) * 10) / 10;
+  const left = Math.round((last.kg - g) * 100) / 100;
   const span = from.kg - g;
   const pct = span > 0 ? Math.max(0, Math.min(100, ((from.kg - last.kg) / span) * 100)) : left <= 0 ? 100 : 0;
   return { start: from.kg, current: last.kg, goal: g, left, pct };

@@ -1,5 +1,5 @@
 // Chart.js(전역 Chart)로 그리는 꺾은선그래프. 색은 CSS 변수에서 읽어 라이트/다크 모드를 따릅니다.
-import { won, wonShort, ymLabel } from './format.js?v=20261201g';
+import { won, wonShort, ymLabel } from './format.js?v=20261202a';
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const charts = new Map();
@@ -153,7 +153,7 @@ export function weightChart(canvas, points, goal = 0) {
   }];
   if (goal) datasets.push({ label: '목표', data: points.map(() => goal), borderColor: css('--series-2'), borderDash: [5, 4], borderWidth: 1.5, pointRadius: 0, pointHoverRadius: 0 });
   const o = base();
-  o.scales.y.ticks.callback = (v) => `${Math.round(v * 10) / 10}kg`;
+  o.scales.y.ticks.callback = (v) => `${Math.round(v * 100) / 100}kg`;
   o.plugins.tooltip.callbacks = { label: (c) => ` ${c.dataset.label}  ${c.parsed.y}kg` };
   draw(canvas, { type: 'line', data: { labels: points.map((p) => `${Number(p.date.slice(5, 7))}.${Number(p.date.slice(8))}`), datasets }, options: o });
 }

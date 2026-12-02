@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261201g';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261201g';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261201g';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261201g';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261201g';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261201g';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261201g';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261201g';
-import { estimateMonths } from './estimate.js?v=20261201g';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261201g';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261201g';
-import { addFeedback, feedbackText } from './feedback.js?v=20261201g';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261201g';
-import { createGoogle, freshServerToken } from './google.js?v=20261201g';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261201g';
-import { createDemoGoogle } from './google-demo.js?v=20261201g';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261201g';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261201g';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261201g';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261201g';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261201g';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261201g';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261201g';
+import { connect, isDemo } from './store.js?v=20261202a';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261202a';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261202a';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261202a';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261202a';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261202a';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261202a';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261202a';
+import { estimateMonths } from './estimate.js?v=20261202a';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261202a';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261202a';
+import { addFeedback, feedbackText } from './feedback.js?v=20261202a';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261202a';
+import { createGoogle, freshServerToken } from './google.js?v=20261202a';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261202a';
+import { createDemoGoogle } from './google-demo.js?v=20261202a';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261202a';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261202a';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261202a';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261202a';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261202a';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261202a';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261202a';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -1042,7 +1042,7 @@ function viewWorkout() {
       <div><span class="eyebrow">BMI</span><b>${b || '-'}</b><small>${b ? bmiLabel(b) : height ? '' : '<button class="link-btn" data-action="body-edit">키 넣기</button>'}</small></div>
       <div><span class="eyebrow">목표</span><b>${gw ? `${gw}kg` : '-'}</b><small>${g ? (g.left > 0 ? `목표까지 ${g.left}kg` : '목표에 닿았어요') : gw ? '' : '<button class="link-btn" data-action="body-edit">목표 넣기</button>'}</small></div>
     </div>`;
-  const chart = `<div class="chart-top"><div class="segment" role="tablist" aria-label="기간">${WEIGHT_RANGES.map(([k, l]) => `<button role="tab" aria-selected="${range === k}" data-action="wt-range" data-key="${k}">${l}</button>`).join('')}</div>${series.length > 1 ? `<span class="trend-sum"><span class="hint">${WEIGHT_RANGES.find(([k]) => k === range)[1]} 동안</span> <b>${series.at(-1).kg - series[0].kg > 0 ? '+' : series.at(-1).kg - series[0].kg < 0 ? '−' : ''}${Math.abs(Math.round((series.at(-1).kg - series[0].kg) * 10) / 10)}kg</b></span>` : ''}</div>
+  const chart = `<div class="chart-top"><div class="segment" role="tablist" aria-label="기간">${WEIGHT_RANGES.map(([k, l]) => `<button role="tab" aria-selected="${range === k}" data-action="wt-range" data-key="${k}">${l}</button>`).join('')}</div>${series.length > 1 ? `<span class="trend-sum"><span class="hint">${WEIGHT_RANGES.find(([k]) => k === range)[1]} 동안</span> <b>${series.at(-1).kg - series[0].kg > 0 ? '+' : series.at(-1).kg - series[0].kg < 0 ? '−' : ''}${Math.abs(Math.round((series.at(-1).kg - series[0].kg) * 100) / 100)}kg</b></span>` : ''}</div>
     ${series.length > 1 ? '<div class="chart-box small"><canvas id="chart-weight" role="img" aria-label="몸무게 변화"></canvas></div>' : `<p class="empty">${wl.length ? '이 기간에 몸무게를 두 번 이상 기록하면 그래프로 보여요.' : '몸무게를 기록하면 변화를 그래프로 보여 드려요.'}</p>`}`;
   const wrows = wl.slice().reverse().map((x) => `<button class="row" data-action="wt-edit" data-id="${x.date}"><span class="row-main"><span class="row-title">${mdw(fromKey(x.date))}</span><span class="row-meta">${x.source === 'health' ? '건강 앱' : '직접 입력'}</span></span><span class="row-side"><span class="row-value">${x.kg}kg</span></span></button>`).join('');
   const bodySec = section('몸', `<div class="panel chart-panel body-panel">${bodyTop}${chart}${wl.length ? details('wt-list', `몸무게 기록 ${wl.length}개`, `<div class="list">${wrows}</div>`) : ''}</div>`,
@@ -1099,7 +1099,7 @@ function saveWorkoutForm(vals) {
 }
 function saveWeightForm(vals) {
   const date = vals.date || today();
-  const kg = Math.round(Number(vals.kg) * 10) / 10;
+  const kg = Math.round(Number(vals.kg) * 100) / 100;
   if (!(kg > 0)) { toast('몸무게를 적어 주세요.'); return false; }
   if (editing.id && editing.id !== date) { store.deleteWeight(editing.id).catch(() => {}); const { [editing.id]: _, ...rest } = state.weights; state.weights = rest; }
   const entry = { kg, source: 'manual', at: Date.now() };

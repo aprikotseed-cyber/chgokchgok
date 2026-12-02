@@ -1,9 +1,9 @@
 // 비서: 기록(일기 · 독서 · 운동 · 몸무게) 질문에 답해요.
 // data에 함께 넘겨받는 것: books, workouts, weights, diaryLog({날짜: {happy, moved, thanks, worry: true/false}})
 // 고민거리 내용은 비서에게 넘어오지 않아요 (있는지만). 그래서 비서도 고민거리는 절대 보여 줄 수 없어요.
-import { weekOf, goalProgress } from './goals.js?v=20261201g';
-import { normWorkout, workoutsBetween, workoutTotals, weekCount, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightGoal, plannedBetween, normType } from './workouts.js?v=20261201g';
-import { booksReadIn, shelfOrder } from './books.js?v=20261201g';
+import { weekOf, goalProgress } from './goals.js?v=20261202a';
+import { normWorkout, workoutsBetween, workoutTotals, weekCount, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightGoal, plannedBetween, normType } from './workouts.js?v=20261202a';
+import { booksReadIn, shelfOrder } from './books.js?v=20261202a';
 
 const pad = (n) => String(n).padStart(2, '0');
 const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -118,7 +118,7 @@ function weightAnswer(ctx) {
   const monthAgo = key(new Date(ctx.now.getFullYear(), ctx.now.getMonth(), ctx.now.getDate() - 30));
   const before = list.filter((w) => w.date <= monthAgo).at(-1) || list[0];
   if (before && before.date !== last.date) {
-    const diff = Math.round((last.kg - before.kg) * 10) / 10;
+    const diff = Math.round((last.kg - before.kg) * 100) / 100;
     lines.push(`· ${mdw(before.date)} ${before.kg}kg보다 ${diff === 0 ? '그대로예요' : diff < 0 ? `${-diff}kg 빠졌어요` : `${diff}kg 늘었어요`}.`);
   }
   return { text: lines.join('\n'), chips: [ask1('이번 주 운동 몇 번 했어?')] };
