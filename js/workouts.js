@@ -162,6 +162,13 @@ export function kmLabel(n) {
   const v = Math.round(num(n) * 100) / 100;
   return `${v.toLocaleString('ko-KR', { maximumFractionDigits: 2 })}km`;
 }
+/** 평균 페이스: 1km에 걸린 시간 → 6'35"/km (거리나 시간이 없으면 '') */
+export function paceLabel(minutes, km) {
+  const m = num(minutes), d = num(km);
+  if (!(m > 0 && d > 0)) return '';
+  const sec = Math.round((m * 60) / d);
+  return `${Math.floor(sec / 60)}'${String(sec % 60).padStart(2, '0')}"/km`;
+}
 /** 운동 한 줄: '달리기 · 32분 · 5.1km · 312kcal' */
 export function workoutLine(w) {
   return [w.type, minutesLabel(w.minutes), num(w.km) ? kmLabel(w.km) : '', num(w.kcal) ? `${Math.round(w.kcal).toLocaleString('ko-KR')}kcal` : ''].filter(Boolean).join(' · ');
