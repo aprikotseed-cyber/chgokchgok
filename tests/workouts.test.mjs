@@ -251,3 +251,20 @@ test('몸무게는 소수 둘째 자리까지 그대로', () => {
   assert.deepEqual(weightList({ '2026-12-01': { kg: 72.36 }, '2026-12-02': { kg: '72.345' } }).map((x) => x.kg), [72.36, 72.35]);
   assert.equal(weightGoal(weightList({ '2026-12-02': { kg: 72.36 } }), 70, '2026-01-01').left, 2.36);
 });
+
+test('걷기 끝 · 달리기 시작이 같은 분이어도 달리기는 다음 끝 표시와 짝 지어요', () => {
+  const now = new Date(2026, 11, 2, 23, 0);
+  const at = (hm) => `2026-12-02 ${hm}`;
+  // 앞 걷기는 이미 기록되어 시작 표시가 지워졌고, 끝 표시(20:23)만 아직 남아 있는 경우
+  const marks = [
+    { id: 'e1', via: 'mark', kind: 'end', at: at('20:23') },
+    { id: 's2', via: 'mark', kind: 'start', at: at('20:23'), type: '러닝' },
+    { id: 'e2', via: 'mark', kind: 'end', at: at('20:54') },
+    { id: 's3', via: 'mark', kind: 'start', at: at('20:54'), type: '걷기' },
+    { id: 'e3', via: 'mark', kind: 'end', at: at('21:48') },
+  ];
+  const r = workoutsFromMarks(marks, now);
+  assert.deepEqual(r.workouts.map((w) => [w.start, w.type, w.minutes]), [['20:23', '달리기', 31], ['20:54', '걷기', 54]]);
+  assert.ok(!r.used.includes('e1')); // 짝 없는 끝 표시는 하루 동안 남겨요
+  assert.ok(workoutsFromMarks(marks, new Date(2026, 11, 4)).used.includes('e1'));
+});
