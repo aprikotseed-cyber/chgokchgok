@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261202b';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261202b';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261202b';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261202b';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261202b';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261202b';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261202b';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261202b';
-import { estimateMonths } from './estimate.js?v=20261202b';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261202b';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261202b';
-import { addFeedback, feedbackText } from './feedback.js?v=20261202b';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261202b';
-import { createGoogle, freshServerToken } from './google.js?v=20261202b';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261202b';
-import { createDemoGoogle } from './google-demo.js?v=20261202b';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261202b';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261202b';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261202b';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261202b';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261202b';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261202b';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261202b';
+import { connect, isDemo } from './store.js?v=20261202c';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261202c';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261202c';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261202c';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261202c';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261202c';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261202c';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261202c';
+import { estimateMonths } from './estimate.js?v=20261202c';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261202c';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261202c';
+import { addFeedback, feedbackText } from './feedback.js?v=20261202c';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261202c';
+import { createGoogle, freshServerToken } from './google.js?v=20261202c';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261202c';
+import { createDemoGoogle } from './google-demo.js?v=20261202c';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261202c';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261202c';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261202c';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261202c';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261202c';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261202c';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261202c';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -1061,7 +1061,7 @@ function viewWorkout() {
   const chip = (v, cls = '') => (v ? `<span class="wk-chip${cls}">${v}</span>` : '');
   const item = (x) => `<button class="wk-item" data-action="wk-edit" data-id="${esc(x.id)}" style="--wk:var(--wk-${WORKOUT_TYPES.includes(x.type) ? WORKOUT_TYPES.indexOf(x.type) : 11})">
       <span class="wk-item-top"><b class="wk-type">${esc(x.type)}</b>${x.source === 'watch' ? '<span class="wk-src">워치</span>' : ''}<span class="wk-start">${esc(x.start || '')}</span></span>
-      <span class="wk-chips">${chip(minutesLabel(x.minutes))}${chip(x.km ? kmText(x.km) : '')}${chip(x.kcal ? kcalText(x.kcal) : '', ' strong')}</span>
+      <span class="wk-chips">${chip(minutesLabel(x.minutes))}${chip(x.km ? kmText(x.km) : '')}${x.type === '달리기' ? chip(paceLabel(x.minutes, x.km)) : ''}${chip(x.kcal ? kcalText(x.kcal) : '', ' strong')}</span>
       ${x.memo ? `<span class="wk-memo">${esc(x.memo)}</span>` : ''}
     </button>`;
   const log = months.map((m) => {

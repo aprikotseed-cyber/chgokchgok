@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   normType, parseMinutes, parseKm, parseKcal, parseWhen, fromShortcut, normWorkout, workoutsBetween, workoutTotals, weekCount,
-  workoutLine, minutesLabel, kmLabel, weightList, bmi, bmiLabel, weightSeries, weightGoal, matchWorkouts, coachingDue, cheerText, afterText, briefingLine,
+  workoutLine, minutesLabel, kmLabel, paceLabel, weightList, bmi, bmiLabel, weightSeries, weightGoal, matchWorkouts, coachingDue, cheerText, afterText, briefingLine,
   tidyWorkouts, sessionsFromDay, workoutsFromMarks, fillFromDay, pickRaws,
 } from '../js/workouts.js';
 import { goalProgress, weeklyReview } from '../js/goals.js';
@@ -267,4 +267,11 @@ test('걷기 끝 · 달리기 시작이 같은 분이어도 달리기는 다음 
   assert.deepEqual(r.workouts.map((w) => [w.start, w.type, w.minutes]), [['20:23', '달리기', 31], ['20:54', '걷기', 54]]);
   assert.ok(!r.used.includes('e1')); // 짝 없는 끝 표시는 하루 동안 남겨요
   assert.ok(workoutsFromMarks(marks, new Date(2026, 11, 4)).used.includes('e1'));
+});
+
+test('달리기 평균 페이스', () => {
+  assert.equal(paceLabel(42.5, 7.87), `5'24"/km`);
+  assert.equal(paceLabel(30, 5), `6'00"/km`);
+  assert.equal(paceLabel(30, 0), '');
+  assert.equal(paceLabel(0, 5), '');
 });
