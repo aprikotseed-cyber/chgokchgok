@@ -1265,6 +1265,12 @@ textarea[data-grow] { resize: none; overflow: hidden; min-height: 2.8em; }
 .wk-dcol { display: flex; flex-direction: column; align-items: center; padding-top: 10px; line-height: 1.1; }
 .wk-dcol b { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
 .wk-dcol span { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+/* 운동 달력: 휴대폰은 기록 바로 위, 넓은 화면은 오른쪽 맨 위 */
+.wk-side { display: flex; flex-direction: column; gap: 32px; }
+.col-side.wk-side > * + * { margin-top: 0; }
+@media (min-width: 1180px) { .wk-side .wk-cal { order: -1; } }
+.wk-day { scroll-margin-top: 16px; }
+.wk-day.flash .wk-item { animation: diary-flash 1.6s var(--ease); }
 .wk-day.today .wk-dcol b, .wk-day.today .wk-dcol span { color: var(--down); }
 .wk-items { display: flex; flex-direction: column; gap: 6px; }
 .wk-item { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--surface-1); font: inherit; color: var(--text-primary); text-align: left; cursor: pointer; }
