@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261202d';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261202d';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261202d';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261202d';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261202d';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261202d';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261202d';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261202d';
-import { estimateMonths } from './estimate.js?v=20261202d';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261202d';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261202d';
-import { addFeedback, feedbackText } from './feedback.js?v=20261202d';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261202d';
-import { createGoogle, freshServerToken } from './google.js?v=20261202d';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261202d';
-import { createDemoGoogle } from './google-demo.js?v=20261202d';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261202d';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261202d';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261202d';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261202d';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261202d';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261202d';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261202d';
+import { connect, isDemo } from './store.js?v=20261203a';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261203a';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261203a';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261203a';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261203a';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261203a';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261203a';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261203a';
+import { estimateMonths } from './estimate.js?v=20261203a';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261203a';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261203a';
+import { addFeedback, feedbackText } from './feedback.js?v=20261203a';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261203a';
+import { createGoogle, freshServerToken } from './google.js?v=20261203a';
+import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261203a';
+import { createDemoGoogle } from './google-demo.js?v=20261203a';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261203a';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261203a';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261203a';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261203a';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261203a';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261203a';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261203a';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -2581,7 +2581,7 @@ function monthBlock() {
   const money = new Map();
   for (const x of outflowsBetween(state.data, start, end, now())) { const k = ymd(x.date); money.set(k, [...(money.get(k) || []), x]); }
   const tasks = new Map();
-  for (const t of state.tasks) if (t.due) tasks.set(t.due, [...(tasks.get(t.due) || []), t]);
+  for (const t of state.tasks) if (t.due && !isRoutine(t)) tasks.set(t.due, [...(tasks.get(t.due) || []), t]); // 루틴은 할일 개수에서 빼요
   const todayKey = today();
   const sel = state.calSel || ''; // 고른 날이 없으면 아래 목록도 없어요
   const cells = [];
