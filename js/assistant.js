@@ -1,16 +1,16 @@
 // 앱 안 비서: 덕준님이 입력한 데이터만 보고 답해요. 인터넷이나 AI를 쓰지 않아요.
 // 질문에서 ① 무엇을 묻는지 ② 어떤 항목인지(직접 등록한 이름) ③ 언제인지 를 뽑아서 답을 만들고,
 // 애매하면 되묻고, 모르면 모른다고 말해요.
-import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261203a';
-import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261203a';
-import { scheduleRecords, yearlySummary } from './records.js?v=20261203a';
-import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261203a';
-import { won, wonExact, mdw, pct } from './format.js?v=20261203a';
-import { weeklyReview, goalProgress } from './goals.js?v=20261203a';
-import { journalAnswer } from './journal-ask.js?v=20261203a';
-import { maturityEstimate, depositTotal } from './deposits.js?v=20261203a';
-import { simulatePrepay, prepayFee } from './prepay.js?v=20261203a';
-import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261203a';
+import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261204a';
+import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261204a';
+import { scheduleRecords, yearlySummary } from './records.js?v=20261204a';
+import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261204a';
+import { won, wonExact, mdw, pct } from './format.js?v=20261204a';
+import { weeklyReview, goalProgress } from './goals.js?v=20261204a';
+import { journalAnswer } from './journal-ask.js?v=20261204a';
+import { maturityEstimate, depositTotal } from './deposits.js?v=20261204a';
+import { simulatePrepay, prepayFee } from './prepay.js?v=20261204a';
+import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261204a';
 
 // ───── 글자 다루기 ─────
 export const norm = (s) => String(s || '').toLowerCase().replace(/[\s·.,!?~'"()\-_/]+/g, '');
@@ -274,6 +274,11 @@ function route(question, data, market, now, agenda, memos) {
 
   // '12월 2일 부장회식'처럼 날짜와 할 거리만 말하면: 일정인지 할일인지 물어봐요
   if (!scored.length && ctx.time?.kind === 'day' && agenda && !ctx.ents.some((e) => !['event', 'task'].includes(e.type))) {
+    const r = chooseKind(ctx);
+    if (r) return { via: 'choose', ...r };
+  }
+  // '성남미래 예산 쓰기'처럼 날짜 없이 할 거리만 말해도: 할일인지 일정인지 물어봐요 (날짜는 오늘)
+  if (!scored.length && !ctx.time && agenda && !ctx.ents.some((e) => !['event', 'task'].includes(e.type))) {
     const r = chooseKind(ctx);
     if (r) return { via: 'choose', ...r };
   }
@@ -883,7 +888,8 @@ function chooseKind(ctx) {
   if (!title || norm(title).length < 2 || ASKING.test(title) || ASKING.test(ctx.raw)) return null;
   const base = String(ctx.raw).trim().replace(/[.!~]+$/, '');
   return {
-    text: `‘${title}’, ${ctx.time.label}에 넣을게요. 할일인가요, 일정인가요? 말씀해 주시면 제가 입력해드릴게요.`,
+    text: ctx.time ? `‘${title}’, ${ctx.time.label}에 넣을게요. 할일인가요, 일정인가요? 말씀해 주시면 제가 입력해드릴게요.`
+      : `‘${title}’, 할일인가요, 일정인가요? 날짜를 말씀하지 않으셔서 오늘로 넣을게요.`,
     choose: [{ label: '일정', q: `${base} 일정 추가해줘` }, { label: '할일', q: `${base} 할일 추가해줘` }],
   };
 }
@@ -946,6 +952,15 @@ function changeAnswer(ctx, now) {
   if (isDel) {
     return { text: `이 일정을 지울까요?\n· ${whenOf(e)} ${e.title}${e.recurring ? '\n반복 일정이라 이 날 하나만 지워요.' : ''}`, action: { ...base, kind: 'delete' } };
   }
+  // '11~12일로', '12월 11일~13일로': 며칠에 걸친 종일 일정으로
+  const rg = dayRange(target, now);
+  if (rg) {
+    const to = { date: rg.from, endDate: rg.to, allDay: true, time: '', endTime: '' };
+    return {
+      text: `이 일정을 옮길까요?\n· ${whenOf(e)} ${e.title}\n→ ${eventLine({ ...to, title: '' }).trim()}${e.recurring ? '\n반복 일정이라 이 날 하나만 옮겨요.' : ''}`,
+      action: { ...base, kind: 'move', to },
+    };
+  }
   const p = parseQuickEvent(String(target).replace(/에$/, ''), now);
   if (!p.date && p.allDay) return { text: `‘${e.title}’(${whenOf(e)})을 언제로 옮길까요?\n예: ‘${e.title} 수요일 오후 2시로 옮겨줘’` };
   const len = e.allDay ? 0 : (toMin(e.endTime) - toMin(e.time) + 1440) % 1440 || 60;
@@ -957,6 +972,22 @@ function changeAnswer(ctx, now) {
     text: `이 일정을 옮길까요?\n· ${whenOf(e)} ${e.title}\n→ ${eventLine({ ...to, title: '' }).trim()}${e.recurring ? '\n반복 일정이라 이 날 하나만 옮겨요.' : ''}`,
     action: { ...base, kind: 'move', to },
   };
+}
+/** '11~12일', '11일~12일', '12월 11~13일', '12/11~12/12' → { from, to } (날짜만, 지난 날이면 다음 달) */
+export function dayRange(text, now = new Date()) {
+  const m = String(text || '').match(/(?:(\d{1,2})\s*(?:월|\/)\s*)?(\d{1,2})\s*일?\s*(?:~|-|–|부터)\s*(?:(\d{1,2})\s*(?:월|\/)\s*)?(\d{1,2})\s*일?(?:까지)?/);
+  if (!m) return null;
+  let y = now.getFullYear();
+  let m1 = m[1] ? Number(m[1]) : now.getMonth() + 1;
+  const d1 = Number(m[2]), d2 = Number(m[4]);
+  const today = ymd(now);
+  let from = new Date(y, m1 - 1, d1);
+  if (!m[1] && ymd(from) < today) from = new Date(y, m1, d1); // 달을 말 안 했는데 지난 날이면 다음 달
+  if (m[1] && ymd(from) < today && m1 < now.getMonth() + 1) from = new Date(y + 1, m1 - 1, d1);
+  let to = new Date(from.getFullYear(), m[3] ? Number(m[3]) - 1 : from.getMonth(), d2);
+  if (to < from) to = m[3] ? new Date(to.getFullYear() + 1, to.getMonth(), d2) : new Date(to.getFullYear(), to.getMonth() + 1, d2);
+  if (from.getDate() !== d1 || to.getDate() !== d2 || to - from > 31 * 86400000) return null;
+  return { from: ymd(from), to: ymd(to) };
 }
 const toMin = (hm) => (hm ? Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3, 5)) : 0);
 const hmOf = (m) => `${String(Math.floor(Math.min(m, 1439) / 60)).padStart(2, '0')}:${String(Math.min(m, 1439) % 60).padStart(2, '0')}`;
