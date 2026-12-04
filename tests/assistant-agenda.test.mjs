@@ -185,3 +185,35 @@ import { ask as ask2, pickChoice, parseTime as pt } from '../js/assistant.js';
     assert3.equal(ask3('다음주 수요일 회의 일정 넣어줘 오후 2시로', {}, {}, now, ag).action.ev.time, '14:00');
   });
 }
+
+// ───── 2026-12-04 개선 요청 ─────
+{
+  const { ask: a3, pickChoice: pc3, dayRange } = await import('../js/assistant.js');
+  const { test: t3 } = await import('node:test');
+  const as3 = (await import('node:assert/strict')).default;
+  const now = new Date(2026, 11, 4, 9);
+  const ag = {
+    events: [{ id: 'e1', calId: 'c1', title: '삼남매', allDay: true, startKey: '2026-12-12', endKey: '2026-12-12', time: '', endTime: '' }],
+    tasks: [], calendars: [{ id: 'c1', name: 'Cherish' }, { id: 'c2', name: 'Life' }], keywords: [],
+  };
+
+  t3('날짜 없이 할 거리만 말해도 할일인지 일정인지 물어봐요', () => {
+    for (const q of ['성남미래 예산 쓰기', '패들렛 업로드 안내']) {
+      const r = a3(q, {}, {}, now, ag);
+      as3.ok(!r.unknown, q);
+      as3.match(r.text, /할일인가요, 일정인가요\?/);
+      as3.equal(a3(pc3('할일', r.choose), {}, {}, now, ag).action.kind, 'task');
+      as3.equal(a3(pc3('일정', r.choose), {}, {}, now, ag).action.kind, 'event');
+    }
+    as3.ok(!a3('이번 달 얼마 썼어?', {}, {}, now, ag).choose);
+  });
+
+  t3('며칠에 걸친 날짜로 옮기기: 11~12일', () => {
+    const r = a3('삼남매 일정을 11~12일로 옮겨줘.', {}, {}, now, ag);
+    as3.equal(r.action?.kind, 'move', r.text);
+    as3.deepEqual([r.action.to.date, r.action.to.endDate, r.action.to.allDay], ['2026-12-11', '2026-12-12', true]);
+    as3.deepEqual(dayRange('12월 30일~1월 2일', now), { from: '2026-12-30', to: '2027-01-02' });
+    as3.deepEqual(dayRange('3~4일', now), { from: '2027-01-03', to: '2027-01-04' }); // 지난 날이면 다음 달
+    as3.equal(dayRange('11시', now), null);
+  });
+}
