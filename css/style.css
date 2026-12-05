@@ -1458,3 +1458,19 @@ dialog.scroll-dialog > form { display: flex; flex-direction: column; flex: 1; mi
 .diary-free p { margin-top: 0; }
 .diary-search { margin-top: 12px; }
 .diary-none { padding: 16px 4px; }
+
+/* 오늘 탭 일기: 흐리게 가리기 */
+.veil-wrap { position: relative; }
+.diary-veil { position: relative; }
+.veil-body, .veil-photos { filter: blur(5px); opacity: .75; user-select: none; pointer-events: none; }
+.veil-bars { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+.veil-bars i { display: block; height: 11px; border-radius: 6px; background: var(--text-muted); opacity: .45; }
+.veil-photos .diary-photo { background: linear-gradient(160deg, var(--border), var(--text-muted)); opacity: .55; cursor: default; }
+.veil-open { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: var(--r); background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: var(--text-primary); cursor: pointer; }
+.veil-open .worry-ic svg { width: 18px; height: 18px; }
+.veil-open > * { position: relative; }
+.veil-open::before { content: ''; position: absolute; left: 50%; top: 50%; width: 150px; height: 44px; transform: translate(-50%, -50%); border-radius: 999px; background: var(--surface-1); box-shadow: 0 4px 18px rgba(0, 0, 0, .12); }
+.veil-open:hover::before { background: var(--surface-2); }
+.reveal .diary-body, .reveal .diary-photos { animation: unveil .6s var(--ease); }
+@keyframes unveil { from { filter: blur(6px); opacity: .6; } to { filter: blur(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .reveal .diary-body, .reveal .diary-photos { animation: none; } }
