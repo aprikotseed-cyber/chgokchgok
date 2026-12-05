@@ -1453,3 +1453,8 @@ dialog.scroll-dialog > form { display: flex; flex-direction: column; flex: 1; mi
 .journal-lock .worry-ic svg { width: 28px; height: 28px; }
 .journal-lock b { font-size: 16px; }
 .journal-lock .hint { margin: 0 0 8px; }
+
+/* 일기: 오늘 하루(제목 없이 본문), 일기에서 찾기 */
+.diary-free p { margin-top: 0; }
+.diary-search { margin-top: 12px; }
+.diary-none { padding: 16px 4px; }
