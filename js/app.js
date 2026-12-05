@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261204a';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261204a';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261204a';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261204a';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261204a';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261204a';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261204a';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261204a';
-import { estimateMonths } from './estimate.js?v=20261204a';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261204a';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261204a';
-import { addFeedback, feedbackText } from './feedback.js?v=20261204a';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261204a';
-import { createGoogle, freshServerToken } from './google.js?v=20261204a';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261204a';
-import { createDemoGoogle } from './google-demo.js?v=20261204a';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261204a';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261204a';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261204a';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261204a';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261204a';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261204a';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261204a';
+import { connect, isDemo } from './store.js?v=20261205a';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261205a';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261205a';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261205a';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261205a';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261205a';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261205a';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261205a';
+import { estimateMonths } from './estimate.js?v=20261205a';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261205a';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261205a';
+import { addFeedback, feedbackText } from './feedback.js?v=20261205a';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261205a';
+import { createGoogle, freshServerToken } from './google.js?v=20261205a';
+import { initLock, lockNow, askUnlock, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261205a';
+import { createDemoGoogle } from './google-demo.js?v=20261205a';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261205a';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261205a';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261205a';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261205a';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261205a';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261205a';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261205a';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -2749,8 +2749,31 @@ const navTab = (t) => (MONEY_TABS.some(([k]) => k === t) ? 'money' : JOURNAL_TAB
 const subNav = () => `<nav class="segment subnav" aria-label="자산 메뉴">${MONEY_TABS.map(([k, l]) => `<a href="#${k}" role="tab" aria-selected="${state.tab === k}">${l}</a>`).join('')}</nav>`;
 const SYNC = { saving: '저장 중', saved: '동기화됨', offline: '오프라인', demo: '체험 모드' };
 
+// ───── 기록 탭 잠금 ─────
+// 기록(일기·독서·운동)은 들어갈 때마다 이 기기의 잠금(PIN·Face ID)으로 한 번 더 열어요.
+// 기록 안에서 일기·독서·운동을 오갈 땐 그대로, 다른 탭에 다녀오거나 새로고침·앱을 새로 열면 다시 잠겨요.
+let journalOpen = false;
+let journalAsking = false;
+async function openJournal() {
+  if (journalAsking) return;
+  journalAsking = true;
+  const ok = await askUnlock();
+  journalAsking = false;
+  if (ok || ok === null) { journalOpen = true; render(); }
+}
+const journalLocked = () => navTab(state.tab) === 'diary' && !journalOpen && !!lockConfig();
+function viewJournalLocked() {
+  return `<section class="block"><div class="panel journal-lock">
+    <span class="worry-ic">${LOCK_ICON}</span>
+    <b>기록은 잠겨 있어요</b>
+    <p class="hint">일기·독서·운동 기록은 ${lockConfig()?.method === 'pin' ? 'PIN' : 'Face ID'}으로 열어요.</p>
+    <button class="btn primary" data-action="journal-open">열기</button>
+  </div></section>`;
+}
+
 function render() {
   if (state.dragging) return; // 끄는 중에는 다시 그리지 않아요 (실시간 갱신이 와도)
+  if (lastTab && navTab(lastTab) === 'diary' && navTab(state.tab) !== 'diary') journalOpen = false; // 기록 밖으로 나가면 다시 잠가요
   if (lastTab && lastTab !== state.tab) { lockWorries(); state.bookOpen = ''; } // 다른 화면으로 가면 고민거리는 다시 잠기고, 열어 둔 책 상자는 닫혀요
   $('#login').hidden = !!state.user;
   $('#app').hidden = !state.user;
@@ -2762,7 +2785,7 @@ function render() {
   const money = navTab(state.tab) === 'money';
   const journal = navTab(state.tab) === 'diary';
   const kept = lastTab === state.tab ? keepTyping() : null;
-  $('#view').innerHTML = `${state.tab === 'home' ? goalsBlock() : ''}<h1 class="page-title">${TITLES[state.tab]}${state.tab === 'assets' ? assetsTitleSum() : state.tab === 'debts' ? debtsTitleSum() : ''}</h1>${money ? subNav() : journal ? journalNav() : ''}${VIEWS[state.tab]()}`;
+  $('#view').innerHTML = `${state.tab === 'home' ? goalsBlock() : ''}<h1 class="page-title">${TITLES[state.tab]}${state.tab === 'assets' ? assetsTitleSum() : state.tab === 'debts' ? debtsTitleSum() : ''}</h1>${money ? subNav() : journal && !journalLocked() ? journalNav() : ''}${journalLocked() ? viewJournalLocked() : VIEWS[state.tab]()}`;
   // 메뉴를 옮겼을 때만 새 화면이 살짝 떠오르며 나타나요 (실시간 갱신 때는 그대로)
   if (lastTab !== state.tab) {
     const v = $('#view');
@@ -2777,6 +2800,7 @@ function render() {
     lastTab = state.tab;
   }
   kept?.();
+  if (journalLocked()) { openJournal(); return; }
   afterRender();
 }
 let lastTab = '';
@@ -3655,6 +3679,7 @@ function bind() {
     if (a === 'body-edit') openForm('body', null, { height: state.data.body?.height || '', goalWeight: goalWeightOf() || '' });
     if (a === 'coach-toggle') { state.data.settings = { ...(state.data.settings || {}), workoutCoach: state.data.settings?.workoutCoach === false }; commit(); }
     if (a === 'book-filter') { state.bookFilter = b.dataset.key || ''; render(); }
+    if (a === 'journal-open') openJournal();
     if (a === 'diary-write') openDiary(b.dataset.key || today());
     if (a === 'photo-view') viewPhoto(b.dataset.key, Number(b.dataset.i) || 0);
     if (a === 'worry-unlock') askPassword();
@@ -4144,7 +4169,7 @@ function bind() {
 let agendaLoaded = false;
 async function main() {
   bind();
-  initLock({ active: () => !!state.user, onForgot: () => store.logout() });
+  initLock({ active: () => !!state.user, onForgot: () => store.logout(), onUnlock: () => { if (journalLocked()) { journalOpen = true; render(); } } }); // 기록 화면에서 앱 잠금을 풀었으면 기록도 같이 열려요
   store = await connect({
     onAuth: (u) => { state.user = u; state.push.loaded = false; if (!u) { state.agenda = null; agendaLoaded = false; } lockNow(); render(); openDiaryFromLink(); },
     onData: (d) => { serverBase = JSON.parse(JSON.stringify(d || {})); state.data = { ...EMPTY(), ...(d || {}) }; refreshMarket(); render(); recordSnapshot(); recordDaily(); },
