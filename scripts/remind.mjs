@@ -102,7 +102,7 @@ for (const main of mains) {
     if (!written) {
       const dr = await messaging.sendEachForMulticast({
         tokens: devices.map((x) => x.token),
-        webpush: { notification: { title: '📔 오늘 하루 어땠어요?', body: '행복했던 일, 인상 깊었던 일, 감사했던 일, 고민거리. 한 줄씩 남겨 볼까요?', icon: `${APP_URL}icon-192.png`, tag: `chgok-diary-${dayKey}`, renotify: true }, fcmOptions: { link: `${APP_URL}#diary-today` } },
+        webpush: { notification: { title: '📔 오늘 하루 어땠어요?', body: '오늘 하루를 편하게 남겨 볼까요? 행복했던 일, 감사했던 일도 한 줄씩.', icon: `${APP_URL}icon-192.png`, tag: `chgok-diary-${dayKey}`, renotify: true }, fcmOptions: { link: `${APP_URL}#diary-today` } },
       });
       console.log(`일기 알림 보냄 ${dr.successCount}, 실패 ${dr.failureCount}`);
       ok = dr.successCount > 0;

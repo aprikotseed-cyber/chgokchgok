@@ -73,6 +73,7 @@ let must = false;   // 확인을 통과해야 열리는지 (잠깐 다른 앱에
 let busy = false;
 let hiddenAt = 0;
 let isActive = () => false;
+let onUnlocked = () => {}; // 앱 잠금을 실제로 확인해서 열었을 때
 const $ = (s) => dlg.querySelector(s);
 
 function show() {
@@ -104,6 +105,7 @@ async function unlock() {
   try {
     await verifyWebAuthn();
     close();
+    onUnlocked();
   } catch {
     $('.lock-actions').hidden = false; // 취소·실패: 다시 시도 버튼
   } finally {
@@ -118,8 +120,9 @@ let firstPin = '';
 let tries = 0;
 let coolUntil = 0;
 let setupDone = null;  // 새 PIN 정하기가 끝나면 부를 함수
+let gateDone = null;   // '기록' 잠금 열기가 끝나면 부를 함수 (true: 열림, false: 취소)
 
-const TITLES = { unlock: 'PIN을 입력하세요', set: '새 PIN 4자리를 정하세요', confirm: '한 번 더 입력하세요' };
+const TITLES = { unlock: 'PIN을 입력하세요', gate: '기록을 보려면 PIN을 입력하세요', set: '새 PIN 4자리를 정하세요', confirm: '한 번 더 입력하세요' };
 
 function setPinVisible(on) {
   $('.pin').hidden = !on;
@@ -147,16 +150,16 @@ function drawDots(state = '') {
 
 function cooldownTick() {
   const left = Math.ceil((coolUntil - Date.now()) / 1000);
-  if (pinMode !== 'unlock') return;
+  if (pinMode !== 'unlock' && pinMode !== 'gate') return;
   if (left > 0) {
     $('.pin-title').textContent = `잠시 뒤에 다시 해 주세요 (${left}초)`;
     setTimeout(cooldownTick, 1000);
-  } else if (coolUntil) { coolUntil = 0; $('.pin-title').textContent = TITLES.unlock; }
+  } else if (coolUntil) { coolUntil = 0; $('.pin-title').textContent = TITLES[pinMode]; }
 }
 
 function press(d) {
   if (!pinMode || busy || pinBuf.length >= 4) return;
-  if (pinMode === 'unlock' && coolUntil > Date.now()) return;
+  if ((pinMode === 'unlock' || pinMode === 'gate') && coolUntil > Date.now()) return;
   pinBuf += d;
   drawDots();
   const key = dlg.querySelector(`.pin-pad [data-d="${d}"]`);
@@ -183,13 +186,16 @@ async function wrong(title) {
 
 async function submit() {
   const pin = pinBuf;
-  if (pinMode === 'unlock') {
+  if (pinMode === 'unlock' || pinMode === 'gate') {
     const c = lockConfig();
     if (await pinHash(pin, c.pin.salt) === c.pin.hash) {
       tries = 0;
       drawDots('ok');
       await wait(220);
+      const g = gateDone;
+      gateDone = null;
       close();
+      if (g) g(true); else onUnlocked();
       return;
     }
     tries++;
@@ -228,10 +234,31 @@ function askNewPin() {
 }
 
 function cancelSetup() {
+  if (gateDone) { const g = gateDone; gateDone = null; close(); g(false); return; }
   const done = setupDone;
   setupDone = null;
   close();
   done?.(null);
+}
+
+/**
+ * '기록' 탭 잠금: 이 기기의 잠금 방법(PIN 또는 Face ID)으로 한 번 더 확인 → true(열림) / false(취소)
+ * 잠금을 안 켠 기기는 null (확인할 방법이 없어요)
+ */
+export async function askUnlock() {
+  const c = lockConfig();
+  if (!c) return null;
+  if (gateDone || setupDone || locked) return false;
+  if (c.method === 'webauthn') {
+    try { await verifyWebAuthn(); return true; } catch { return false; }
+  }
+  return new Promise((resolve) => {
+    gateDone = resolve;
+    locked = true;
+    if (!dlg.open) { dlg.classList.remove('leaving'); dlg.showModal(); }
+    $('.lock-actions').hidden = true;
+    startPin('gate');
+  });
 }
 
 /** 앱을 열 때·로그인했을 때: 잠금이 켜져 있으면 바로 가리고 확인 */
@@ -243,10 +270,11 @@ export function lockNow() {
 }
 
 /** active(): 로그인해서 내용이 보이는 상태인지. onForgot: 잠금을 풀 수 없을 때(다시 로그인) */
-export function initLock({ active, onForgot }) {
+export function initLock({ active, onForgot, onUnlock }) {
   isActive = active;
+  if (onUnlock) onUnlocked = onUnlock;
   dlg = document.getElementById('lock');
-  dlg.addEventListener('cancel', (e) => { e.preventDefault(); if (pinMode === 'set' || pinMode === 'confirm') cancelSetup(); }); // Esc: 잠금은 그대로, PIN 정하기만 취소
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); if (pinMode === 'set' || pinMode === 'confirm' || pinMode === 'gate') cancelSetup(); }); // Esc: 잠금은 그대로, PIN 정하기·기록 열기만 취소
   document.getElementById('lock-retry').addEventListener('click', unlock);
   const forgot = () => { disableLock(); close(); onForgot(); };
   document.getElementById('lock-forgot').addEventListener('click', forgot);
@@ -267,7 +295,7 @@ export function initLock({ active, onForgot }) {
   }, true);
   document.addEventListener('visibilitychange', () => {
     const c = lockConfig();
-    if (!c || !isActive() || setupDone) return;
+    if (!c || !isActive() || setupDone || gateDone) return;
     if (document.visibilityState === 'hidden') {
       // 다른 앱으로 가면 바로 가려요 (앱 전환 화면에도 내용이 안 보이게)
       if (!locked) { hiddenAt = Date.now(); show(); }

@@ -1,26 +1,26 @@
-import { connect, isDemo } from './store.js?v=20261204a';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261204a';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261204a';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261204a';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261204a';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261204a';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261204a';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261204a';
-import { estimateMonths } from './estimate.js?v=20261204a';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261204a';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261204a';
-import { addFeedback, feedbackText } from './feedback.js?v=20261204a';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261204a';
-import { createGoogle, freshServerToken } from './google.js?v=20261204a';
-import { initLock, lockNow, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261204a';
-import { createDemoGoogle } from './google-demo.js?v=20261204a';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261204a';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261204a';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261204a';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261204a';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261204a';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261204a';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261204a';
+import { connect, isDemo } from './store.js?v=20261205b';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261205b';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261205b';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261205b';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261205b';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261205b';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261205b';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261205b';
+import { estimateMonths } from './estimate.js?v=20261205b';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261205b';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261205b';
+import { addFeedback, feedbackText } from './feedback.js?v=20261205b';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261205b';
+import { createGoogle, freshServerToken } from './google.js?v=20261205b';
+import { initLock, lockNow, askUnlock, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261205b';
+import { createDemoGoogle } from './google-demo.js?v=20261205b';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261205b';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261205b';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261205b';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261205b';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261205b';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261205b';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261205b';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -118,6 +118,7 @@ const FORMS = {
     title: '일기',
     fields: [
       { key: 'date', label: '날짜', type: 'date' },
+      { key: 'day', label: '오늘 하루', type: 'textarea', rows: 3, grow: true },
       { key: 'happy', label: '행복했던 일', type: 'textarea', rows: 2, grow: true },
       { key: 'moved', label: '인상 깊었던 일', type: 'textarea', rows: 2, grow: true },
       { key: 'thanks', label: '감사했던 일', type: 'textarea', rows: 2, grow: true },
@@ -435,7 +436,7 @@ function openDiaryFromLink() {
 }
 /** 일기 칸: 쓰는 만큼 저절로 늘어나요 */
 function growBox(t) { t.style.height = 'auto'; t.style.height = `${t.scrollHeight + 2}px`; }
-const DIARY_PARTS = [['happy', '행복했던 일'], ['moved', '인상 깊었던 일'], ['thanks', '감사했던 일'], ['worry', '고민거리']];
+const DIARY_PARTS = [['day', '오늘 하루'], ['happy', '행복했던 일'], ['moved', '인상 깊었던 일'], ['thanks', '감사했던 일'], ['worry', '고민거리']];
 const OPEN_PARTS = DIARY_PARTS.filter(([k]) => k !== 'worry');
 /** 고민거리가 있는지 (암호문이든, 아직 잠그기 전 글이든) */
 const hasWorry = (e) => !!e && (isSealed(e.worryEnc) || !!String(e.worry || '').trim());
@@ -650,7 +651,9 @@ async function viewPhoto(key, i) {
 function diaryCard(key, e) {
   const d = fromKey(key);
   const rows = OPEN_PARTS.filter(([k]) => String(e[k] || '').trim())
-    .map(([k, l]) => `<div class="diary-line"><span class="diary-label">${l}</span><p>${esc(e[k]).replace(/\n/g, '<br>')}</p></div>`);
+    .map(([k, l]) => (k === 'day' // '오늘 하루'는 제목 없이 본문처럼
+      ? `<div class="diary-line diary-free"><p>${esc(e[k]).replace(/\n/g, '<br>')}</p></div>`
+      : `<div class="diary-line"><span class="diary-label">${l}</span><p>${esc(e[k]).replace(/\n/g, '<br>')}</p></div>`));
   if (hasWorry(e)) {
     const text = worryOpen() ? worry.plain.get(key) : null;
     rows.push(text != null
@@ -658,14 +661,17 @@ function diaryCard(key, e) {
       : `<button class="worry-lock" data-action="worry-unlock" aria-label="고민거리 열기 (비밀번호)"><span class="worry-ic">${LOCK_ICON}</span><span>고민거리</span></button>`);
   }
   const photos = photosOf(e);
-  const card = `<article class="panel diary-card" id="diary-${key}">
+  // '일기에서 찾기'용 글자 (고민거리는 열어 둔 동안만)
+  const d0 = fromKey(key);
+  const find = esc([`${d0.getMonth() + 1}월 ${d0.getDate()}일`, ...OPEN_PARTS.map(([k]) => e[k] || ''), worryOpen() ? worry.plain.get(key) || '' : ''].join(' ').toLowerCase());
+  const card = `<article class="panel diary-card${photos.length ? '' : ' diary-item'}" id="diary-${key}"${photos.length ? '' : ` data-text="${find}"`}>
     <button class="diary-head" data-action="diary-write" data-key="${key}" aria-label="${mdw(d)} 일기 고치기"><b>${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})</b>${d.getFullYear() !== now().getFullYear() ? `<span class="hint">${d.getFullYear()}년</span>` : ''}<span class="hint">고치기</span></button>
     <div class="diary-body">${rows.join('')}</div>
   </article>`;
   if (!photos.length) return card;
   // 사진이 있으면: 일기 오른쪽에 사진 칸 (세로로 1~3장, 일기 높이에 맞춰 잘라 보여요)
   const tiles = photos.map((p, i) => `<button class="diary-photo" data-action="photo-view" data-key="${key}" data-i="${i}" aria-label="사진 ${i + 1} 크게 보기"><img src="${tileCache.get(p.id) || p.thumb}" data-pid="${esc(p.id)}" alt=""></button>`).join('');
-  return `<div class="diary-row n${photos.length}">${card}<div class="diary-photos">${tiles}</div></div>`;
+  return `<div class="diary-row diary-item n${photos.length}" data-text="${find}">${card}<div class="diary-photos">${tiles}</div></div>`;
 }
 
 // 일기 사진 칸: 큰 사진을 칸 크기에 맞춰 여러 번에 나눠 부드럽게 줄여 둬요
@@ -816,6 +822,14 @@ function saveDiaryForm(vals) {
   toast('일기를 저장했어요.');
 }
 
+/** 일기에서 찾기: 다시 그리지 않고 보이기만 바꿔요 (입력 중 커서 유지) */
+function filterDiary(raw) {
+  const q = String(raw || '').trim().toLowerCase();
+  document.querySelectorAll('.diary-item').forEach((c) => { c.hidden = !!q && !c.dataset.text.includes(q); });
+  const none = $('.diary-none');
+  if (none) none.hidden = !q || !!document.querySelector('.diary-item:not([hidden])');
+}
+
 /** 달력에서 고른 날로 목록을 스크롤 (창을 띄우지 않아요) */
 function goDiary(key) {
   const el = document.getElementById(`diary-${key}`);
@@ -868,9 +882,9 @@ function viewDiary() {
   const keys = Object.keys(state.diary).filter((k) => diaryHas(state.diary[k])).sort().reverse();
   const cal = miniCal(state.diaryMonth, (k) => diaryHas(state.diary[k]), 'diary', '일기');
   const todayDone = diaryHas(state.diary[today()]);
-  const list = keys.length ? keys.map((k) => diaryCard(k, state.diary[k])).join('') : `<div class="panel">${empty('아직 쓴 일기가 없어요.')}</div>`;
+  const list = keys.length ? keys.map((k) => diaryCard(k, state.diary[k])).join('') + '<p class="empty diary-none" hidden>찾는 내용이 담긴 일기가 없어요.</p>' : `<div class="panel">${empty('아직 쓴 일기가 없어요.')}</div>`;
   return `<div class="diary-wrap">
-    <div class="diary-side">${cal}</div>
+    <div class="diary-side">${cal}${keys.length ? '<input id="diary-search" class="memo-search diary-search" type="search" placeholder="일기에서 찾기" aria-label="일기에서 찾기" autocomplete="off">' : ''}</div>
     <div class="diary-main">${section('일기', `<div class="diary-list">${list}</div>`, { sum: keys.length ? `${keys.length}편` : '', action: `<button class="link-btn" data-action="diary-write" data-key="${todayDone ? ymd(new Date(now().getFullYear(), now().getMonth(), now().getDate() - 1)) : today()}">${todayDone ? '+ 어제 일기 쓰기' : '+ 오늘 일기 쓰기'}</button>` })}</div>
   </div>`;
 }
@@ -2749,8 +2763,31 @@ const navTab = (t) => (MONEY_TABS.some(([k]) => k === t) ? 'money' : JOURNAL_TAB
 const subNav = () => `<nav class="segment subnav" aria-label="자산 메뉴">${MONEY_TABS.map(([k, l]) => `<a href="#${k}" role="tab" aria-selected="${state.tab === k}">${l}</a>`).join('')}</nav>`;
 const SYNC = { saving: '저장 중', saved: '동기화됨', offline: '오프라인', demo: '체험 모드' };
 
+// ───── 기록 탭 잠금 ─────
+// 기록(일기·독서·운동)은 들어갈 때마다 이 기기의 잠금(PIN·Face ID)으로 한 번 더 열어요.
+// 기록 안에서 일기·독서·운동을 오갈 땐 그대로, 다른 탭에 다녀오거나 새로고침·앱을 새로 열면 다시 잠겨요.
+let journalOpen = false;
+let journalAsking = false;
+async function openJournal() {
+  if (journalAsking) return;
+  journalAsking = true;
+  const ok = await askUnlock();
+  journalAsking = false;
+  if (ok || ok === null) { journalOpen = true; render(); }
+}
+const journalLocked = () => navTab(state.tab) === 'diary' && !journalOpen && !!lockConfig();
+function viewJournalLocked() {
+  return `<section class="block"><div class="panel journal-lock">
+    <span class="worry-ic">${LOCK_ICON}</span>
+    <b>기록은 잠겨 있어요</b>
+    <p class="hint">일기·독서·운동 기록은 ${lockConfig()?.method === 'pin' ? 'PIN' : 'Face ID'}으로 열어요.</p>
+    <button class="btn primary" data-action="journal-open">열기</button>
+  </div></section>`;
+}
+
 function render() {
   if (state.dragging) return; // 끄는 중에는 다시 그리지 않아요 (실시간 갱신이 와도)
+  if (lastTab && navTab(lastTab) === 'diary' && navTab(state.tab) !== 'diary') journalOpen = false; // 기록 밖으로 나가면 다시 잠가요
   if (lastTab && lastTab !== state.tab) { lockWorries(); state.bookOpen = ''; } // 다른 화면으로 가면 고민거리는 다시 잠기고, 열어 둔 책 상자는 닫혀요
   $('#login').hidden = !!state.user;
   $('#app').hidden = !state.user;
@@ -2762,7 +2799,7 @@ function render() {
   const money = navTab(state.tab) === 'money';
   const journal = navTab(state.tab) === 'diary';
   const kept = lastTab === state.tab ? keepTyping() : null;
-  $('#view').innerHTML = `${state.tab === 'home' ? goalsBlock() : ''}<h1 class="page-title">${TITLES[state.tab]}${state.tab === 'assets' ? assetsTitleSum() : state.tab === 'debts' ? debtsTitleSum() : ''}</h1>${money ? subNav() : journal ? journalNav() : ''}${VIEWS[state.tab]()}`;
+  $('#view').innerHTML = `${state.tab === 'home' ? goalsBlock() : ''}<h1 class="page-title">${TITLES[state.tab]}${state.tab === 'assets' ? assetsTitleSum() : state.tab === 'debts' ? debtsTitleSum() : ''}</h1>${money ? subNav() : journal && !journalLocked() ? journalNav() : ''}${journalLocked() ? viewJournalLocked() : VIEWS[state.tab]()}`;
   // 메뉴를 옮겼을 때만 새 화면이 살짝 떠오르며 나타나요 (실시간 갱신 때는 그대로)
   if (lastTab !== state.tab) {
     const v = $('#view');
@@ -2777,6 +2814,8 @@ function render() {
     lastTab = state.tab;
   }
   kept?.();
+  if ($('#diary-search')?.value) filterDiary($('#diary-search').value); // 다시 그려도 찾던 대로
+  if (journalLocked()) { openJournal(); return; }
   afterRender();
 }
 let lastTab = '';
@@ -3124,7 +3163,7 @@ function openForm(kind, item, preset = {}) {
   $('#editor').showModal();
   $('#editor .dialog-body').scrollTop = 0;
   $('#editor-fields').querySelectorAll('textarea[data-grow]').forEach(growBox);
-  if (kind === 'diary') setTimeout(() => $('#f-happy')?.focus(), 50); // 날짜 칸보다 첫 칸에 바로 쓰게
+  if (kind === 'diary') setTimeout(() => $('#f-day')?.focus(), 50); // 날짜 칸보다 첫 칸에 바로 쓰게
   syncShowIf();
   $('#editor-fields').querySelectorAll('[data-money], [data-cmoney]').forEach(previewMoney);
   if (matchMedia('(hover: hover)').matches) $('#editor-fields input')?.focus();
@@ -3453,8 +3492,8 @@ function askAssistant(q) {
   const picked = last?.choose && !last.chosen ? pickChoice(q, last.choose) : null;
   if (last?.choose) last.chosen = true;
   // 기록도 함께 (일기는 고민거리 내용 없이 '있는지'만)
-  const diaryLog = Object.fromEntries(Object.entries(state.diary || {}).map(([k, e]) => [k, { happy: e.happy || '', moved: e.moved || '', thanks: e.thanks || '', worry: hasWorry(e) }]));
-  const a = ask(picked || q, { ...state.data, books: state.books, workouts: state.workouts, weights: state.weights, diaryLog }, state.market, new Date(), ag, state.memos);
+  // 기록(일기·독서·운동·몸무게)은 비서에게 넘기지 않아요
+  const a = ask(picked || q, { ...state.data, books: [], workouts: [], weights: {} }, state.market, new Date(), ag, state.memos);
   // 모르는 질문은 저절로 개선 목록에
   if (a.unknown) saveFeedback({ q: picked || q, kind: 'unknown' });
   replying = replying.then(async () => {
@@ -3655,6 +3694,7 @@ function bind() {
     if (a === 'body-edit') openForm('body', null, { height: state.data.body?.height || '', goalWeight: goalWeightOf() || '' });
     if (a === 'coach-toggle') { state.data.settings = { ...(state.data.settings || {}), workoutCoach: state.data.settings?.workoutCoach === false }; commit(); }
     if (a === 'book-filter') { state.bookFilter = b.dataset.key || ''; render(); }
+    if (a === 'journal-open') openJournal();
     if (a === 'diary-write') openDiary(b.dataset.key || today());
     if (a === 'photo-view') viewPhoto(b.dataset.key, Number(b.dataset.i) || 0);
     if (a === 'worry-unlock') askPassword();
@@ -3790,6 +3830,7 @@ function bind() {
   }, true);
 
   $('#view').addEventListener('input', (e) => {
+    if (e.target.id === 'diary-search') filterDiary(e.target.value);
     if (e.target.id === 'memo-search') {
       // 다시 그리지 않고 보이기만 바꿔요 (입력 중 커서 유지)
       const q = e.target.value.trim().toLowerCase();
@@ -4144,7 +4185,7 @@ function bind() {
 let agendaLoaded = false;
 async function main() {
   bind();
-  initLock({ active: () => !!state.user, onForgot: () => store.logout() });
+  initLock({ active: () => !!state.user, onForgot: () => store.logout(), onUnlock: () => { if (journalLocked()) { journalOpen = true; render(); } } }); // 기록 화면에서 앱 잠금을 풀었으면 기록도 같이 열려요
   store = await connect({
     onAuth: (u) => { state.user = u; state.push.loaded = false; if (!u) { state.agenda = null; agendaLoaded = false; } lockNow(); render(); openDiaryFromLink(); },
     onData: (d) => { serverBase = JSON.parse(JSON.stringify(d || {})); state.data = { ...EMPTY(), ...(d || {}) }; refreshMarket(); render(); recordSnapshot(); recordDaily(); },

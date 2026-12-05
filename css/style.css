@@ -1447,3 +1447,14 @@ dialog.scroll-dialog > form { display: flex; flex-direction: column; flex: 1; mi
   .app .view { height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; }
 }
 @media (max-width: 899px) { body:has(.app:not([hidden])) { overscroll-behavior: none; } }
+
+/* 기록 탭 잠금 */
+.journal-lock { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 48px 24px; text-align: center; }
+.journal-lock .worry-ic svg { width: 28px; height: 28px; }
+.journal-lock b { font-size: 16px; }
+.journal-lock .hint { margin: 0 0 8px; }
+
+/* 일기: 오늘 하루(제목 없이 본문), 일기에서 찾기 */
+.diary-free p { margin-top: 0; }
+.diary-search { margin-top: 12px; }
+.diary-none { padding: 16px 4px; }

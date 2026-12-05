@@ -1,16 +1,17 @@
 // 앱 안 비서: 덕준님이 입력한 데이터만 보고 답해요. 인터넷이나 AI를 쓰지 않아요.
 // 질문에서 ① 무엇을 묻는지 ② 어떤 항목인지(직접 등록한 이름) ③ 언제인지 를 뽑아서 답을 만들고,
 // 애매하면 되묻고, 모르면 모른다고 말해요.
-import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261204a';
-import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261204a';
-import { scheduleRecords, yearlySummary } from './records.js?v=20261204a';
-import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261204a';
-import { won, wonExact, mdw, pct } from './format.js?v=20261204a';
-import { weeklyReview, goalProgress } from './goals.js?v=20261204a';
-import { journalAnswer } from './journal-ask.js?v=20261204a';
-import { maturityEstimate, depositTotal } from './deposits.js?v=20261204a';
-import { simulatePrepay, prepayFee } from './prepay.js?v=20261204a';
-import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261204a';
+import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261205b';
+import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261205b';
+import { scheduleRecords, yearlySummary } from './records.js?v=20261205b';
+import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261205b';
+import { won, wonExact, mdw, pct } from './format.js?v=20261205b';
+import { weeklyReview, goalProgress } from './goals.js?v=20261205b';
+const RECORD_GOALS = ['exercise', 'distance', 'kcal', 'weight', 'books'];
+import { journalAnswer } from './journal-ask.js?v=20261205b';
+import { maturityEstimate, depositTotal } from './deposits.js?v=20261205b';
+import { simulatePrepay, prepayFee } from './prepay.js?v=20261205b';
+import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261205b';
 
 // ───── 글자 다루기 ─────
 export const norm = (s) => String(s || '').toLowerCase().replace(/[\s·.,!?~'"()\-_/]+/g, '');
@@ -400,21 +401,27 @@ const H = {
   },
 
   weekly(ctx) {
-    const r = weeklyReview({ data: ctx.data, agenda: ctx.agenda, tasks: ctx.agenda?.tasks || [], market: ctx.market, today: ctx.now, outflows: (a, b) => outflowItems(ctx, a, b), books: ctx.data.books, workouts: ctx.data.workouts, weights: ctx.data.weights });
-    return { text: `이번 주 돌아보기예요. (일요일 저녁 8시에 알림으로도 보내 드려요)\n${r.body}` };
+    // 비서는 기록을 보지 않아요: 운동 줄과 기록으로 재는 목표는 빼요
+    const data = { ...ctx.data, goals: (ctx.data.goals || []).filter((g) => !RECORD_GOALS.includes(g.kind)) };
+    const r = weeklyReview({ data, agenda: ctx.agenda, tasks: ctx.agenda?.tasks || [], market: ctx.market, today: ctx.now, outflows: (a, b) => outflowItems(ctx, a, b) });
+    const body = r.body.split('\n').filter((l) => !l.startsWith('└ 운동')).join('\n');
+    return { text: `이번 주 돌아보기예요. (일요일 저녁 8시에 알림으로도 보내 드려요)\n${body}` };
   },
 
   goals(ctx) {
-    const goals = ctx.data.goals || [];
+    const all = ctx.data.goals || [];
+    const goals = all.filter((g) => !RECORD_GOALS.includes(g.kind)); // 운동·독서·몸무게 목표는 기록이라 비서가 보지 않아요
+    const hidden = all.length - goals.length;
+    if (!goals.length && hidden) return { text: '운동·독서 같은 기록 목표는 비서가 보지 않아요. 기록 탭이나 오늘 탭의 올해 목표에서 확인해 주세요.' };
     if (!goals.length) return { text: '아직 올해 목표가 없어요. 오늘 탭 맨 아래 ‘올해 목표’에서 + 추가로 적어 두면 진행률을 알려 드릴게요.' };
-    const c = { data: ctx.data, market: ctx.market, agenda: ctx.agenda, today: ctx.now, books: ctx.data.books, workouts: ctx.data.workouts, weights: ctx.data.weights };
-    return { text: `${ctx.now.getFullYear()}년 목표 진행률이에요.\n${goals.map((g) => { const p = goalProgress(g, c); return `· ${g.title}: ${p.pct >= 100 ? '달성' : `${Math.floor(p.pct)}%`} (${p.text})${p.sub ? ` · ${p.sub}` : ''}`; }).join('\n')}` };
+    const c = { data: ctx.data, market: ctx.market, agenda: ctx.agenda, today: ctx.now };
+    return { text: `${ctx.now.getFullYear()}년 목표 진행률이에요.\n${goals.map((g) => { const p = goalProgress(g, c); return `· ${g.title}: ${p.pct >= 100 ? '달성' : `${Math.floor(p.pct)}%`} (${p.text})${p.sub ? ` · ${p.sub}` : ''}`; }).join('\n')}${hidden ? '\n(운동·독서 같은 기록 목표는 비서가 보지 않아요)' : ''}` };
   },
 
   hello: () => ({ text: '네, 덕준님. 일정·할일·메모부터 자산·대출까지 편하게 말씀해 주세요.' }),
 
   help: () => ({
-    text: '입력해 두신 내용으로 이런 걸 알려드릴 수 있어요.\n· 일정: 오늘·내일·요일·이번 주 일정, 일정이 언제인지\n· 일정·할일 넣기: ‘금요일 7시 헬스 넣어줘’, ‘우유 사기 할일 추가해줘’\n· 할일: 오늘·이번 주·밀린 할일\n· 총자산, 저축액, 주택 시세\n· 대출: 다음 상환일과 금액, 남은 원금, 회차, 낸 이자, 다 갚는 날\n· 고정지출: 합계, 가장 먼저 빠져나가는 것, 항목별 출금일, 분류별 합계\n· 이번 달·이번 주·내일 나갈 돈\n· 주식: 묶음별·종목별 수익, 환율과 환율 효과\n· 연도별 저축·상환 기록\n· 운동: 이번 주·이번 달 운동 횟수, 시간, 칼로리, 거리, 마지막 운동\n· 몸무게: 최근 몸무게, BMI, 목표 체중까지 남은 kg\n· 독서: 올해·작년 읽은 책 수, 지금 읽는 책, 읽고 싶은 책, 인상 깊은 문장, 책 이름으로 감상 보기\n· 일기: 오늘 썼는지, 이번 달 몇 번 썼는지, 어제 일기 (고민거리는 잠겨 있어 비서도 못 봐요)',
+    text: '입력해 두신 내용으로 이런 걸 알려드릴 수 있어요.\n· 일정: 오늘·내일·요일·이번 주 일정, 일정이 언제인지\n· 일정·할일 넣기: ‘금요일 7시 헬스 넣어줘’, ‘우유 사기 할일 추가해줘’\n· 할일: 오늘·이번 주·밀린 할일\n· 총자산, 저축액, 주택 시세\n· 대출: 다음 상환일과 금액, 남은 원금, 회차, 낸 이자, 다 갚는 날\n· 고정지출: 합계, 가장 먼저 빠져나가는 것, 항목별 출금일, 분류별 합계\n· 이번 달·이번 주·내일 나갈 돈\n· 주식: 묶음별·종목별 수익, 환율과 환율 효과\n· 연도별 저축·상환 기록\n(운동·독서·일기 같은 기록은 비서가 보지 않아요. 기록 탭에서 확인해 주세요)',
     chips: SUGGEST,
   }),
 
