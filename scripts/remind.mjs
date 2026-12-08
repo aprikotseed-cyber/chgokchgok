@@ -87,7 +87,7 @@ for (const main of mains) {
     if (push.lastWeekly !== r.week) {
       const wr = await messaging.sendEachForMulticast({
         tokens: devices.map((x) => x.token),
-        webpush: { notification: { title: r.title, body: r.body, icon: `${APP_URL}icon-192.png`, tag: `chgok-weekly-${NOW}`, renotify: true }, fcmOptions: { link: `${APP_URL}#home` } },
+        webpush: { headers: { Urgency: 'high', TTL: '21600' }, notification: { title: r.title, body: r.body, icon: `${APP_URL}icon-192.png`, tag: `chgok-weekly-${NOW}`, renotify: true }, fcmOptions: { link: `${APP_URL}#home` } },
       });
       console.log(`주간 돌아보기 보냄 ${wr.successCount}, 실패 ${wr.failureCount}`);
       if (wr.successCount) await dataRef.doc('push').set({ lastWeekly: r.week }, { merge: true });
@@ -102,7 +102,7 @@ for (const main of mains) {
     if (!written) {
       const dr = await messaging.sendEachForMulticast({
         tokens: devices.map((x) => x.token),
-        webpush: { notification: { title: '📔 오늘 하루 어땠어요?', body: '오늘 하루를 편하게 남겨 볼까요? 행복했던 일, 감사했던 일도 한 줄씩.', icon: `${APP_URL}icon-192.png`, tag: `chgok-diary-${dayKey}`, renotify: true }, fcmOptions: { link: `${APP_URL}#diary-today` } },
+        webpush: { headers: { Urgency: 'high', TTL: '21600' }, notification: { title: '📔 오늘 하루 어땠어요?', body: '오늘 하루를 편하게 남겨 볼까요? 행복했던 일, 감사했던 일도 한 줄씩.', icon: `${APP_URL}icon-192.png`, tag: `chgok-diary-${dayKey}`, renotify: true }, fcmOptions: { link: `${APP_URL}#diary-today` } },
       });
       console.log(`일기 알림 보냄 ${dr.successCount}, 실패 ${dr.failureCount}`);
       ok = dr.successCount > 0;
@@ -124,7 +124,7 @@ for (const main of mains) {
       const n = c.kind === 'cheer' ? cheerText(c.ev, { weekDone: next, goal }) : afterText(c.ev, c.done, { weekDone, goal });
       const r = await messaging.sendEachForMulticast({
         tokens: devices.map((x) => x.token),
-        webpush: { notification: { title: n.title, body: n.body, icon: `${APP_URL}icon-192.png`, tag: `chgok-coach-${c.key}`, renotify: true }, fcmOptions: { link: `${APP_URL}#workout` } },
+        webpush: { headers: { Urgency: 'high', TTL: '21600' }, notification: { title: n.title, body: n.body, icon: `${APP_URL}icon-192.png`, tag: `chgok-coach-${c.key}`, renotify: true }, fcmOptions: { link: `${APP_URL}#workout` } },
       });
       console.log(`운동 코칭(${c.kind === 'cheer' ? '응원' : '끝난 뒤'}) 보냄 ${r.successCount}, 실패 ${r.failureCount}`);
       if (r.successCount) for (const k of [c.key, ...(c.also || [])]) sent[k] = NOW;
@@ -143,7 +143,7 @@ for (const main of mains) {
   const mobile = (d) => /iPhone|iPad|Android/.test(d || '');
   const res = await messaging.sendEach(devices.map((d) => ({
     token: d.token,
-    webpush: { notification: { title: n.title, body: n.body, icon: `${APP_URL}icon-192.png`, tag: `chgok-remind-${NOW}`, renotify: true, ...(mobile(d.device) ? {} : { requireInteraction: true }) }, fcmOptions: { link: `${APP_URL}#home` } },
+    webpush: { headers: { Urgency: 'high', TTL: '21600' }, notification: { title: n.title, body: n.body, icon: `${APP_URL}icon-192.png`, tag: `chgok-remind-${NOW}`, renotify: true, ...(mobile(d.device) ? {} : { requireInteraction: true }) }, fcmOptions: { link: `${APP_URL}#home` } },
   })));
   console.log(`보냄 ${res.successCount}, 실패 ${res.failureCount}`);
   // 보낸 것 기록 (이틀 지난 기록은 정리)
