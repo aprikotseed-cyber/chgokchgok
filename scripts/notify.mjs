@@ -31,7 +31,7 @@ if (process.env.TEST === 'true') {
     if (!devices.length) continue;
     const r = await messaging.sendEachForMulticast({
       tokens: devices.map((x) => x.token),
-      webpush: { notification: { title: '알림 시험', body: `${hm}에 보낸 시험 알림이에요. 이 알림이 보이면 아침 브리핑도 받을 수 있어요.`, icon: `${APP_URL}icon-192.png`, tag: `chgok-test-${Date.now()}`, renotify: true }, fcmOptions: { link: `${APP_URL}#settings` } },
+      webpush: { headers: { Urgency: 'high', TTL: '21600' }, notification: { title: '알림 시험', body: `${hm}에 보낸 시험 알림이에요. 이 알림이 보이면 아침 브리핑도 받을 수 있어요.`, icon: `${APP_URL}icon-192.png`, tag: `chgok-test-${Date.now()}`, renotify: true }, fcmOptions: { link: `${APP_URL}#settings` } },
     });
     console.log(`시험 알림: 보냄 ${r.successCount}, 실패 ${r.failureCount}`, r.responses.map((x) => x.error?.code).filter(Boolean));
   }
@@ -62,6 +62,7 @@ for (const doc of mains) {
   const res = await messaging.sendEach(devices.map((d) => ({
     token: d.token,
     webpush: {
+      headers: { Urgency: 'high', TTL: '21600' }, // 아이폰이 '급하지 않은 알림'으로 미루지 않게 (바로 깨워서 보여 줘요)
       notification: { title: n.title, body: n.body, icon: `${APP_URL}icon-192.png`, tag: `chgok-brief-${Date.now()}`, renotify: true, ...(mobile(d.device) ? {} : { requireInteraction: true }) },
       fcmOptions: { link: `${APP_URL}#home` },
     },
