@@ -241,5 +241,10 @@ import { ask as ask2, pickChoice, parseTime as pt } from '../js/assistant.js';
     const f = a4('생기부 마무리, 일람표 출력 할일 금요일까지 각각 추가해줘', {}, {}, now, ag);
     as4.deepEqual(f.action.items.map((x) => [x.title, x.due]), [['생기부 마무리', '2026-12-11'], ['일람표 출력', '2026-12-11']]);
     as4.equal(a4('성적 입력 할일 추가해줘', {}, {}, now, ag).action.kind, 'task'); // 하나는 그대로
+    // 'A, B 할일 추가', 'A 할일, B 할일 추가' (2026-12-08 두 번째 요청)
+    for (const q of ['생기부 마무리, 종합일람표 출력 할일 추가', '생기부 마무리 할일, 종합일람표 출력 할일 추가']) {
+      as4.deepEqual(a4(q, {}, {}, now, ag).action.items.map((x) => x.title), ['생기부 마무리', '종합일람표 출력'], q);
+    }
+    as4.equal(a4('매주 월, 목요일 분리수거 할일 추가', {}, {}, now, ag).action.kind, 'task'); // 반복 요일 나열은 하나
   });
 }

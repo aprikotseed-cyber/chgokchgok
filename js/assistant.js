@@ -1,17 +1,17 @@
 // 앱 안 비서: 덕준님이 입력한 데이터만 보고 답해요. 인터넷이나 AI를 쓰지 않아요.
 // 질문에서 ① 무엇을 묻는지 ② 어떤 항목인지(직접 등록한 이름) ③ 언제인지 를 뽑아서 답을 만들고,
 // 애매하면 되묻고, 모르면 모른다고 말해요.
-import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261208a';
-import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261208a';
-import { scheduleRecords, yearlySummary } from './records.js?v=20261208a';
-import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261208a';
-import { won, wonExact, mdw, pct } from './format.js?v=20261208a';
-import { weeklyReview, goalProgress } from './goals.js?v=20261208a';
+import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261208b';
+import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261208b';
+import { scheduleRecords, yearlySummary } from './records.js?v=20261208b';
+import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261208b';
+import { won, wonExact, mdw, pct } from './format.js?v=20261208b';
+import { weeklyReview, goalProgress } from './goals.js?v=20261208b';
 const RECORD_GOALS = ['exercise', 'distance', 'kcal', 'weight', 'books'];
-import { journalAnswer } from './journal-ask.js?v=20261208a';
-import { maturityEstimate, depositTotal } from './deposits.js?v=20261208a';
-import { simulatePrepay, prepayFee } from './prepay.js?v=20261208a';
-import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261208a';
+import { journalAnswer } from './journal-ask.js?v=20261208b';
+import { maturityEstimate, depositTotal } from './deposits.js?v=20261208b';
+import { simulatePrepay, prepayFee } from './prepay.js?v=20261208b';
+import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261208b';
 
 // ───── 글자 다루기 ─────
 export const norm = (s) => String(s || '').toLowerCase().replace(/[\s·.,!?~'"()\-_/]+/g, '');
@@ -838,7 +838,7 @@ export function splitTasks(body, now) {
 }
 
 /**
- * 날짜 없이 할일 여러 개: '생기부 마무리 할일 추가하고 일람표 출력 할일 추가해줘',
+ * 날짜 없이 할일 여러 개: '생기부 마무리 할일 추가하고 일람표 출력 할일 추가해줘', 'A, B 할일 추가', 'A 할일, B 할일 추가',
  * '생기부 마무리 할일 추가, 일람표 출력 할일 추가', '생기부 마무리, 일람표 출력 할일 각각 추가해줘'
  * 한 번 말한 날짜는 함께 써요 ('A, B 할일 금요일까지 각각 추가'). 날짜가 없으면 오늘.
  */
@@ -848,7 +848,7 @@ export function splitPlainTasks(raw, now) {
   const s = String(raw).trim();
   let pieces = s.split(TASK_CMD_SPLIT).map((x) => x.replace(/^\s*(그리고|또|및)\s*/, '').replace(/[,.，、\s]+$/, '').trim()).filter(Boolean);
   if (pieces.length < 2) {
-    if (!EACH_RE.test(s)) return null;
+    // 'A, B 할일 추가', 'A 할일, B 할일 추가': 쉼표로 나열하면 각각의 할일로
     EACH_RE.lastIndex = 0;
     pieces = stripCommand(s.replace(EACH_RE, ' ')).split(/\s*(?:,|，|、|;|그리고|및)\s*/).map((x) => x.trim()).filter(Boolean);
     if (pieces.length < 2) return null;
