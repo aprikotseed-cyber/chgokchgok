@@ -1,17 +1,17 @@
 // 앱 안 비서: 덕준님이 입력한 데이터만 보고 답해요. 인터넷이나 AI를 쓰지 않아요.
 // 질문에서 ① 무엇을 묻는지 ② 어떤 항목인지(직접 등록한 이름) ③ 언제인지 를 뽑아서 답을 만들고,
 // 애매하면 되묻고, 모르면 모른다고 말해요.
-import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261205c';
-import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261205c';
-import { scheduleRecords, yearlySummary } from './records.js?v=20261205c';
-import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261205c';
-import { won, wonExact, mdw, pct } from './format.js?v=20261205c';
-import { weeklyReview, goalProgress } from './goals.js?v=20261205c';
+import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261208a';
+import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261208a';
+import { scheduleRecords, yearlySummary } from './records.js?v=20261208a';
+import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261208a';
+import { won, wonExact, mdw, pct } from './format.js?v=20261208a';
+import { weeklyReview, goalProgress } from './goals.js?v=20261208a';
 const RECORD_GOALS = ['exercise', 'distance', 'kcal', 'weight', 'books'];
-import { journalAnswer } from './journal-ask.js?v=20261205c';
-import { maturityEstimate, depositTotal } from './deposits.js?v=20261205c';
-import { simulatePrepay, prepayFee } from './prepay.js?v=20261205c';
-import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261205c';
+import { journalAnswer } from './journal-ask.js?v=20261208a';
+import { maturityEstimate, depositTotal } from './deposits.js?v=20261208a';
+import { simulatePrepay, prepayFee } from './prepay.js?v=20261208a';
+import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261208a';
 
 // ───── 글자 다루기 ─────
 export const norm = (s) => String(s || '').toLowerCase().replace(/[\s·.,!?~'"()\-_/]+/g, '');
@@ -837,6 +837,29 @@ export function splitTasks(body, now) {
   return out;
 }
 
+/**
+ * 날짜 없이 할일 여러 개: '생기부 마무리 할일 추가하고 일람표 출력 할일 추가해줘',
+ * '생기부 마무리 할일 추가, 일람표 출력 할일 추가', '생기부 마무리, 일람표 출력 할일 각각 추가해줘'
+ * 한 번 말한 날짜는 함께 써요 ('A, B 할일 금요일까지 각각 추가'). 날짜가 없으면 오늘.
+ */
+const EACH_RE = /\s*(각각|따로따로|따로|둘\s*다|셋\s*다|모두|전부)\s*/g;
+const TASK_CMD_SPLIT = /(?:을|를)?\s*(?:할일|할 일|투두)\s*(?:을|를|으로|로|에)?\s*(?:좀\s*)?(?:추가|넣어|넣기|등록|만들어|생성)(?:하고|하구|해주고|해 주고|해주세요|해줘|해|하|줘|주세요|요|좀|\s|[,.，、!~])*/g;
+export function splitPlainTasks(raw, now) {
+  const s = String(raw).trim();
+  let pieces = s.split(TASK_CMD_SPLIT).map((x) => x.replace(/^\s*(그리고|또|및)\s*/, '').replace(/[,.，、\s]+$/, '').trim()).filter(Boolean);
+  if (pieces.length < 2) {
+    if (!EACH_RE.test(s)) return null;
+    EACH_RE.lastIndex = 0;
+    pieces = stripCommand(s.replace(EACH_RE, ' ')).split(/\s*(?:,|，|、|;|그리고|및)\s*/).map((x) => x.trim()).filter(Boolean);
+    if (pieces.length < 2) return null;
+  }
+  EACH_RE.lastIndex = 0;
+  const parsed = pieces.map((x) => parseQuickTask(x.replace(EACH_RE, ' ').replace(/\s*(할일|할 일|투두)\s*/g, ' ').trim(), now));
+  if (parsed.some((p) => !p.title || norm(p.title).length < 2)) return null;
+  const shared = parsed.find((p) => p.due)?.due || ymd(now);
+  return parsed.map((p) => ({ ...p, due: p.due || shared }));
+}
+
 // ───── 일정·할일 넣기 (명령) ─────
 const ADD_RE = /(추가|넣어|넣기|넣자|잡아줘|잡아줄|잡자|등록|저장해줘|적어줘|기록해줘|메모해줘|입력|기입|써줘|써놔|써둬|만들어줘|생성)/;
 const CMD_RE = /\s*(을|를)?\s*(일정|할일|할 일|약속|스케줄|투두)?\s*(을|를|으로|로|에)?\s*(캘린더|구글|달력|목록)?(에|에다)?\s*(좀\s*)?(추가|넣어|넣기|넣자|잡아|잡자|등록|저장|적어|기록|메모|입력|기입|써|만들어|생성)(해|하|줘|줄래|주세요|줘요|주라|요|좀|놔|둬|\s)*/;
@@ -850,7 +873,10 @@ export function stripCommand(raw) {
   // 명령 말은 맨 뒤의 것: '성적 입력 할일 추가해줘'의 '입력'은 제목이에요
   const all = [...s.matchAll(new RegExp(CMD_RE.source, 'g'))];
   const m = all.at(-1);
-  const out = m ? `${s.slice(0, m.index)} ${s.slice(m.index + m[0].length)}` : s;
+  // '이천도자예술마을 일정 추가': 마을·가을·노을·고을의 '을'은 조사가 아니라 낱말의 끝이에요
+  const keepJosa = m && m[1] === '을' && /(마|가|노|고)$/.test(s.slice(0, m.index));
+  const cut = m ? (keepJosa ? m.index + m[0].indexOf(m[1]) + m[1].length : m.index) : 0;
+  const out = m ? `${s.slice(0, cut)} ${s.slice(m.index + m[0].length)}` : s;
   return out.replace(/[.!?~]+\s*$/, '').replace(/\s+/g, ' ').trim();
 }
 
@@ -860,7 +886,7 @@ function addAnswer(ctx, now) {
   if (!isTask && !linked(ctx)) return { text: NOT_LINKED };
   const body = stripCommand(ctx.raw);
   if (isTask) {
-    const many = splitTasks(body, now);
+    const many = splitTasks(body, now) || splitPlainTasks(ctx.raw, now);
     if (many) {
       const items = many.map((x) => ({ kind: 'task', title: x.title, due: x.due, ...(x.time ? { time: x.time } : {}), ...(x.repeat ? { repeat: x.repeat } : {}) }));
       return { text: `할일 ${items.length}개를 넣을까요?\n${items.map((x) => `· ${x.title} (${mdw(fromKey(x.due))}${x.time ? ` ${x.time}` : ''}까지)`).join('\n')}`, action: { kind: 'tasks', items } };
