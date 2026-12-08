@@ -217,3 +217,29 @@ import { ask as ask2, pickChoice, parseTime as pt } from '../js/assistant.js';
     as3.equal(dayRange('11시', now), null);
   });
 }
+
+// ───── 2026-12-08 개선 요청 ─────
+{
+  const { ask: a4 } = await import('../js/assistant.js');
+  const { test: t4 } = await import('node:test');
+  const as4 = (await import('node:assert/strict')).default;
+  const now = new Date(2026, 11, 7, 9);
+  const ag = { events: [], tasks: [], calendars: [{ id: 'c1', name: 'Life' }, { id: 'c2', name: 'Work' }], keywords: [] };
+
+  t4("'마을'의 '을'은 지우지 않아요", () => {
+    const r = a4('내일 오후 2시~5시 이천도자예술마을 일정 추가', {}, {}, now, ag);
+    as4.equal(r.action.ev.title, '이천도자예술마을');
+    as4.equal(a4('보고서를 할일 추가해줘', {}, {}, now, ag).action.title, '보고서');
+  });
+
+  t4('날짜 없이 할일 여러 개를 한 번에', () => {
+    for (const q of ['생기부 마무리 할일 추가하고 일람표 출력 할일 추가해줘.', '생기부 마무리 할일 추가, 일람표 출력 할일 추가.', '생기부 마무리, 일람표 출력 할일 각각 추가해줘.']) {
+      const r = a4(q, {}, {}, now, ag);
+      as4.equal(r.action?.kind, 'tasks', `${q} → ${r.text}`);
+      as4.deepEqual(r.action.items.map((x) => [x.title, x.due]), [['생기부 마무리', '2026-12-07'], ['일람표 출력', '2026-12-07']]);
+    }
+    const f = a4('생기부 마무리, 일람표 출력 할일 금요일까지 각각 추가해줘', {}, {}, now, ag);
+    as4.deepEqual(f.action.items.map((x) => [x.title, x.due]), [['생기부 마무리', '2026-12-11'], ['일람표 출력', '2026-12-11']]);
+    as4.equal(a4('성적 입력 할일 추가해줘', {}, {}, now, ag).action.kind, 'task'); // 하나는 그대로
+  });
+}
