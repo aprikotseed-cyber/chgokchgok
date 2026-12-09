@@ -95,7 +95,8 @@ export function groupTasks(tasks, todayKey) {
  */
 export function todayTasks(tasks, todayKey) {
   const keep = (t) => !!t.due && (t.done ? t.due === todayKey || (t.due < todayKey && t.completedAt === todayKey) : t.due <= todayKey);
-  return (tasks || []).filter(keep).sort((a, b) => (a.due || todayKey).localeCompare(b.due || todayKey) || (a.time || '99').localeCompare(b.time || '99') || a.title.localeCompare(b.title));
+  // 남은 할일이 위, 끝낸 할일은 아래 (루틴과 같아요)
+  return (tasks || []).filter(keep).sort((a, b) => (a.done - b.done) || (a.due || todayKey).localeCompare(b.due || todayKey) || (a.time || '99').localeCompare(b.time || '99') || a.title.localeCompare(b.title));
 }
 
 /** 구글 태스크에 보낼 due 값 */
