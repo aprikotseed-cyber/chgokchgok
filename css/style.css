@@ -1474,3 +1474,33 @@ dialog.scroll-dialog > form { display: flex; flex-direction: column; flex: 1; mi
 .reveal .diary-body, .reveal .diary-photos { animation: unveil .6s var(--ease); }
 @keyframes unveil { from { filter: blur(6px); opacity: .6; } to { filter: blur(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .reveal .diary-body, .reveal .diary-photos { animation: none; } }
+
+/* ───── 폰: 입력·수정 창은 전체 화면 (새 화면처럼) ─────
+   맨 위 줄에 [삭제] 제목 [취소][저장], 아래는 내용만 스크롤. 키보드가 올라와도 보이는 영역에 맞춰 움직이지 않아요. */
+.dialog-body:focus { outline: none; }
+@media (max-width: 600px) {
+  html:has(dialog.scroll-dialog[open]) body { overflow: hidden; }
+  dialog.scroll-dialog, #book-editor {
+    position: fixed; inset: auto 0 auto 0; top: var(--vvt, 0px); margin: 0;
+    width: 100%; max-width: 100%; height: var(--vvh, 100dvh); max-height: none; border-radius: 0;
+  }
+  dialog.scroll-dialog::backdrop { background: var(--surface-1); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  dialog.scroll-dialog > form { height: 100%; max-height: none; }
+  .scroll-dialog .dialog-actions {
+    order: -1; position: relative; align-items: center; border-top: 0; border-bottom: 1px solid var(--border);
+    padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  }
+  .scroll-dialog .dialog-actions .btn:not(.primary):not(.danger) { order: -1; } /* [취소] 제목 [삭제][저장] */
+  .scroll-dialog .dialog-actions .btn.danger { order: 1; }
+  .scroll-dialog .dialog-actions .btn.primary { order: 2; }
+  .scroll-dialog .dialog-actions::before {
+    content: attr(data-title); position: absolute; left: 50%; bottom: 17px; transform: translateX(-50%);
+    font-size: 16px; font-weight: 700; color: var(--text-primary); white-space: nowrap; pointer-events: none;
+  }
+  .scroll-dialog .dialog-body { padding: 20px 18px calc(28px + env(safe-area-inset-bottom)); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  dialog.scroll-dialog:not(.lock)[open] { animation: page-in .28s var(--ease) both; }
+  dialog.scroll-dialog:not(.lock).closing { animation: page-out .2s var(--ease-in) forwards; }
+  dialog.scroll-dialog:not(.lock)[open]::backdrop, dialog.scroll-dialog:not(.lock).closing::backdrop { animation: none; }
+}
+@keyframes page-in { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes page-out { to { transform: translateY(24px); opacity: 0; } }
