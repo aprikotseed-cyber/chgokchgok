@@ -1,26 +1,27 @@
-import { connect, isDemo } from './store.js?v=20261214d';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261214d';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261214d';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261214d';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261214d';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261214d';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261214d';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261214d';
-import { estimateMonths } from './estimate.js?v=20261214d';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261214d';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261214d';
-import { addFeedback, feedbackText } from './feedback.js?v=20261214d';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261214d';
-import { createGoogle, freshServerToken } from './google.js?v=20261214d';
-import { initLock, lockNow, askUnlock, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261214d';
-import { createDemoGoogle } from './google-demo.js?v=20261214d';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261214d';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261214d';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261214d';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261214d';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261214d';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261214d';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261214d';
+import { connect, isDemo } from './store.js?v=20261214e';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261214e';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261214e';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261214e';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261214e';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261214e';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261214e';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261214e';
+import { estimateMonths } from './estimate.js?v=20261214e';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261214e';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261214e';
+import { addFeedback, feedbackText } from './feedback.js?v=20261214e';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261214e';
+import { createGoogle, freshServerToken } from './google.js?v=20261214e';
+import { initLock, lockNow, askUnlock, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261214e';
+import { createDemoGoogle } from './google-demo.js?v=20261214e';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261214e';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261214e';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261214e';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261214e';
+import { loadKey, saveKey } from './keystore.js?v=20261214e';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261214e';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261214e';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261214e';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -440,7 +441,7 @@ const DIARY_PARTS = [['day', '오늘 하루'], ['happy', '행복했던 일'], ['
 const OPEN_PARTS = DIARY_PARTS.filter(([k]) => k !== 'worry');
 /** 고민거리가 있는지 (암호문이든, 아직 잠그기 전 글이든) */
 const hasWorry = (e) => !!e && (isSealed(e.worryEnc) || !!String(e.worry || '').trim());
-const diaryHas = (e) => !!e && (OPEN_PARTS.some(([k]) => String(e[k] || '').trim()) || hasWorry(e) || !!e.photos?.length);
+const diaryHas = (e) => !!e && (OPEN_PARTS.some(([k]) => String(e[k] || '').trim()) || hasWorry(e) || !!e.photos?.length || !!e.locked);
 
 // ───── 고민거리 잠금 ─────
 // 비밀번호를 넣으면 이 탭에 있는 동안만 열려요. 탭을 옮기거나 창을 닫으면 다시 잠겨요.
@@ -469,14 +470,14 @@ async function decryptWorries() {
 /** 아직 잠그기 전 고민거리(예전 글)를 공개키로 잠가서 다시 저장 (비밀번호 없이 돼요) */
 async function sealOldWorries() {
   if (!state.vault || worry.sealing) return;
-  const old = Object.entries(state.diary).filter(([, e]) => String(e.worry || '').trim());
+  const old = Object.entries(diaryRaw).filter(([, e]) => String(e.worry || '').trim());
   if (!old.length) return;
   worry.sealing = true;
   try {
     for (const [k, e] of old) {
       const { worry: text, ...rest } = e;
       const entry = { ...rest, worryEnc: await sealText(state.vault, String(text).trim()) };
-      state.diary = { ...state.diary, [k]: entry };
+      diaryRaw = { ...diaryRaw, [k]: entry };
       await store.saveDiary(k, entry); // 문서를 통째로 바꿔서, 예전 글자 칸은 서버에서 지워져요
     }
   } catch (err) { console.warn('고민거리 잠그기 실패', err); }
@@ -487,6 +488,7 @@ async function sealOldWorries() {
 async function unlockWorries(pw, mode) {
   if (mode === 'old') {
     const next = await rewrapVault(state.vault, pw, worry.newPw);
+    if (state.vault.diary) next.diary = await rewrapVault(state.vault.diary, pw, worry.newPw); // 일기 열쇠도 새 비밀번호로
     await store.saveVault(next);
     state.vault = next;
     worry.key = await openVault(next, worry.newPw);
@@ -511,14 +513,111 @@ async function unlockWorries(pw, mode) {
   return 'ok';
 }
 
+// ───── 일기 암호화 ─────
+// 일기 글·사진은 '일기 금고'(state.vault.diary)의 공개키로 잠가서 저장해요. 서버·연결한 다른 AI는 알아볼 수 없는 글자만 봐요.
+// 여는 열쇠는 기기마다 처음 한 번 차곡차곡 비밀번호로 꺼내서, 그 기기 안(IndexedDB)에만 꺼낼 수 없는 열쇠로 보관해요.
+// 그다음부터는 Face ID·PIN(기록 잠금)만으로 열려요. 고민거리는 지금처럼 따로 비밀번호로만 열려요.
+const dkey = { key: null, migrating: false };
+let diaryRaw = {};                 // 서버에 있는 그대로 (잠긴 글)
+const plainCache = new Map();      // 날짜 → { ct, data } 푼 글 (메모리에만)
+const dkId = () => (state.vault?.diary?.pub ? `diary:${state.vault.diary.pub.slice(-48)}` : '');
+const withoutEnc = (e) => { const { enc, ...r } = e || {}; return r; };
+async function loadDiaryKey() {
+  if (dkey.key || !dkId()) return;
+  const k = await loadKey(dkId());
+  if (k) { dkey.key = k; await rebuildDiary(); render(); }
+}
+/** 잠긴 일기를 열쇠로 풀어 화면용(state.diary)으로 (열쇠가 없으면 '잠김'으로) */
+async function rebuildDiary() {
+  const out = {};
+  for (const [k, e] of Object.entries(diaryRaw)) {
+    if (!isSealed(e?.enc)) { out[k] = e; continue; }
+    const hit = plainCache.get(k);
+    if (hit && hit.ct === e.enc.ct) { out[k] = { ...withoutEnc(e), ...hit.data }; continue; }
+    if (dkey.key) {
+      try {
+        const data = JSON.parse(await openText(dkey.key, e.enc));
+        plainCache.set(k, { ct: e.enc.ct, data });
+        out[k] = { ...withoutEnc(e), ...data };
+        continue;
+      } catch { /* 다른 열쇠로 잠긴 글 */ }
+    }
+    out[k] = { ...withoutEnc(e), locked: true };
+  }
+  state.diary = out;
+}
+const needDiaryKey = () => !dkey.key && (!state.vault?.diary || Object.values(diaryRaw).some((e) => isSealed(e?.enc)));
+/** 일기 한 장 잠그기: 글 칸·사진 미리보기를 한 덩어리로 */
+const sealDiary = (texts, photos) => sealText(state.vault.diary, JSON.stringify({ ...texts, ...(photos?.length ? { photos } : {}) }));
+const PHOTO_SEAL_MAX = 680_000; // 잠그면 1.33배가 돼요 → 저장 한도(1MB) 안에
+async function sealPhoto(date, data) {
+  let d = data;
+  if (d.length > PHOTO_SEAL_MAX) d = await smoothShrink(d, 1280);
+  return { date, enc: await sealText(state.vault.diary, d) };
+}
+/** 큰 사진 받기 (잠긴 사진은 이 기기 열쇠로 풀어서) */
+async function getPhotoData(id) {
+  const ph = await store.getDiaryPhoto(id);
+  if (isSealed(ph?.enc)) return dkey.key ? openText(dkey.key, ph.enc) : '';
+  return ph?.data || '';
+}
+/** 예전에 그대로 저장한 일기·사진을 잠가서 다시 저장 (공개키만 있으면 돼요) */
+async function migrateDiary() {
+  if (!state.vault?.diary || dkey.migrating) return;
+  const todo = Object.entries(diaryRaw).filter(([, e]) => e && !isSealed(e.enc) && (OPEN_PARTS.some(([k]) => String(e[k] || '').trim()) || e.photos?.length));
+  if (!todo.length) return;
+  dkey.migrating = true;
+  try {
+    for (const [k, e] of todo) {
+      const texts = Object.fromEntries(OPEN_PARTS.map(([p]) => [p, String(e[p] || '').trim()]).filter(([, v]) => v));
+      const photos = Array.isArray(e.photos) ? e.photos.map(({ id, thumb }) => ({ id, thumb })) : [];
+      for (const ph of photos) {
+        const raw = await store.getDiaryPhoto(ph.id).catch(() => null);
+        if (raw?.data && !isSealed(raw.enc)) await store.saveDiaryPhoto(ph.id, await sealPhoto(raw.date || k, raw.data));
+      }
+      const entry = { enc: await sealDiary(texts, photos), updatedAt: e.updatedAt || Date.now() };
+      if (e.worryEnc) entry.worryEnc = e.worryEnc;
+      if (e.worry) entry.worry = e.worry;
+      diaryRaw = { ...diaryRaw, [k]: entry };
+      await store.saveDiary(k, entry); // 문서를 통째로 바꿔서, 예전 글자 칸은 서버에서 지워져요
+    }
+  } catch (err) { console.warn('일기 잠그기 실패', err); }
+  dkey.migrating = false;
+}
+/** 이 기기에서 일기 열쇠 꺼내기 (처음 한 번 비밀번호). 'old'면 예전 비밀번호를 물어봐요 */
+async function unlockDiary(pw) {
+  const changed = async (e) => { if (e instanceof WrongPassword && !isDemo() && (await store.checkPassword(pw))) { worry.newPw = pw; return 'old'; } throw e; };
+  if (!state.vault) {
+    if (!(await store.checkPassword(pw))) throw new WrongPassword();
+    const v = await createVault(pw);
+    await store.saveVault(v);
+    state.vault = v;
+  }
+  if (!state.vault.diary) {
+    try { await openVault(state.vault, pw); } catch (e) { return changed(e); }
+    const next = { ...state.vault, diary: await createVault(pw) };
+    await store.saveVault(next);
+    state.vault = next;
+  }
+  let key;
+  try { key = await openVault(state.vault.diary, pw); } catch (e) { return changed(e); }
+  await saveKey(dkId(), key).catch(() => {});
+  dkey.key = key;
+  await rebuildDiary();
+  migrateDiary();
+  return 'ok';
+}
+
 // 비밀번호 창
 const PW_TEXT = {
+  diary: ['일기 열기', '이 기기에서 일기를 처음 열어요. 차곡차곡 비밀번호를 한 번만 입력해 주세요. 다음부터는 Face ID·PIN만으로 열려요.', '열기', '일기는 암호화해서 저장해요. 비밀번호를 잊으면 일기도 다시 열 수 없어요.'],
   open: ['고민거리', '비밀번호를 입력하면, 이 화면을 떠나기 전까지 고민거리를 볼 수 있어요.', '열기', ''],
   setup: ['고민거리 잠그기', '차곡차곡 비밀번호로 고민거리를 암호화해요. 지금까지 쓴 고민거리도 함께 잠가요.', '잠그기', '비밀번호를 잊으면 고민거리는 누구도 다시 열 수 없어요.'],
   old: ['예전 비밀번호', '비밀번호가 바뀌었네요. 고민거리를 잠갔던 예전 비밀번호를 한 번만 입력해 주세요.', '확인', '새 비밀번호로 다시 잠가 둘게요.'],
 };
 let pwMode = 'open';
 let pwDone = null;
+let pwPurpose = 'worry'; // 'worry' | 'diary'
 function pwPaint(mode) {
   pwMode = mode;
   const [title, sub, go, note] = PW_TEXT[mode];
@@ -536,6 +635,7 @@ function pwPaint(mode) {
 /** 비밀번호 창을 띄워요 → 열리면 true */
 function askPassword(mode = state.vault ? 'open' : 'setup') {
   const d = $('#pw-sheet');
+  pwPurpose = mode === 'diary' ? 'diary' : 'worry';
   pwPaint(mode);
   $('#pw-user').value = store.userEmail?.() || '';
   d.showModal();
@@ -565,7 +665,10 @@ async function pwSubmit() {
   d.classList.add('busy');
   $('#pw-error').textContent = '';
   try {
-    const r = await unlockWorries(pw, pwMode);
+    let r;
+    if (pwMode === 'diary') r = await unlockDiary(pw);
+    else if (pwMode === 'old' && pwPurpose === 'diary') { const np = worry.newPw; await unlockWorries(pw, 'old'); r = await unlockDiary(np); }
+    else r = await unlockWorries(pw, pwMode);
     if (r === 'old') { pwPaint('old'); $('#pw-input').focus(); return; }
     pwFinish(true);
     render();
@@ -643,13 +746,19 @@ async function viewPhoto(key, i) {
   if (!dlg.open) dlg.showModal();
   if (photoCache.has(p.id)) return;
   try {
-    const full = (await store.getDiaryPhoto(p.id))?.data;
+    const full = await getPhotoData(p.id);
     if (full && /^data:image\//.test(full)) { photoCache.set(p.id, full); if (viewing?.key === key && list[viewing.i]?.id === p.id) { img.src = full; img.classList.remove('pv-wait'); } }
   } catch { /* 큰 사진을 못 받으면 미리보기로 보여요 */ }
 }
 
 function diaryCard(key, e) {
   const d = fromKey(key);
+  if (e.locked) {
+    return `<article class="panel diary-card diary-item" id="diary-${key}" data-text="${d.getMonth() + 1}월 ${d.getDate()}일">
+      <div class="diary-head"><b>${d.getMonth() + 1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})</b></div>
+      <div class="diary-body"><button class="worry-lock" data-action="diary-key"><span class="worry-ic">${LOCK_ICON}</span><span>잠긴 일기 · 이 기기에서 열기</span></button></div>
+    </article>`;
+  }
   const rows = OPEN_PARTS.filter(([k]) => String(e[k] || '').trim())
     .map(([k, l]) => (k === 'day' // '오늘 하루'는 제목 없이 본문처럼
       ? `<div class="diary-line diary-free"><p>${esc(e[k]).replace(/\n/g, '<br>')}</p></div>`
@@ -700,9 +809,8 @@ async function photoTile(id) {
   if (tileCache.has(id)) return tileCache.get(id);
   let full = photoCache.get(id);
   if (!full) {
-    const ph = await store.getDiaryPhoto(id);
-    if (!ph?.data || !/^data:image\//.test(ph.data)) return '';
-    full = ph.data;
+    full = await getPhotoData(id);
+    if (!/^data:image\//.test(full || '')) return '';
     photoCache.set(id, full);
   }
   const tile = await smoothShrink(full);
@@ -765,6 +873,7 @@ async function openHomeDiary() {
   if (!ok && ok !== null) return false;
   homeDiaryOpen = true;
   diaryReveal = true;
+  if (state.diary[today()]?.locked && !(await askPassword('diary'))) { render(); return false; }
   render();
   return true;
 }
@@ -786,6 +895,7 @@ function openDiary(key) {
   const e = state.diary[key];
   // 써 둔 일기를 열려면(고치기) 먼저 Face ID·PIN을 확인해요. 새로 쓰는 건 바로
   if (diaryHas(e) && diaryShut() && navTab(state.tab) !== 'diary') { openHomeDiary().then((ok) => ok && openDiary(key)); return; }
+  if (e?.locked) { askPassword('diary').then((ok) => ok && openDiary(key)); return; } // 이 기기에 일기 열쇠가 없어요
   const locked = hasWorry(e) && !(worryOpen() && worry.plain.has(key));
   openForm('diary', diaryHas(e) ? { id: key, date: key, ...e, worry: locked ? '' : worry.plain.get(key) || '' } : null, { date: key });
   editing.worryLocked = locked;
@@ -830,6 +940,11 @@ function saveDiaryForm(vals) {
     return;
   }
   if (key !== old && diaryHas(state.diary[key]) && !confirm(`${mdw(fromKey(key))}에는 이미 일기가 있어요. 새로 쓴 걸로 바꿀까요?`)) return false;
+  // 일기 금고가 아직 없으면: 비밀번호 한 번으로 만들고 저장해요 (일기는 늘 잠가서 저장)
+  if (!state.vault?.diary) {
+    askPassword('diary').then((ok) => { if (ok && saveDiaryForm(vals) !== false) $('#editor').close(); });
+    return false;
+  }
   // 고민거리를 처음 쓰면: 금고부터 (비밀번호 한 번)
   if (worryText && !state.vault) {
     askPassword('setup').then((ok) => { if (ok && saveDiaryForm(vals) !== false) $('#editor').close(); });
@@ -838,16 +953,19 @@ function saveDiaryForm(vals) {
   if (old && old !== key) { store.deleteDiary(old).catch(() => {}); worry.plain.delete(old); }
   const wasLocked = editing.worryLocked;
   (async () => {
-    const entry = { ...texts, updatedAt: Date.now() };
-    if (photos.length) entry.photos = photos.map(({ id, thumb }) => ({ id, thumb }));
+    const thumbs = photos.map(({ id, thumb }) => ({ id, thumb }));
+    const filled = Object.fromEntries(Object.entries(texts).filter(([, v]) => v));
+    const entry = { enc: await sealDiary(filled, thumbs), updatedAt: Date.now() }; // 글·사진 미리보기는 잠가서
     for (const p of photos) if (p.full) photoCache.set(p.id, p.full);
-    // 큰 사진부터 올리고 일기를 저장해요 (일기에 보이는 사진은 늘 열어 볼 수 있게)
-    await Promise.all(photos.filter((p) => p.full && !p.saved).map((p) => store.saveDiaryPhoto(p.id, { date: key, data: p.full })));
+    // 큰 사진부터 (잠가서) 올리고 일기를 저장해요 (일기에 보이는 사진은 늘 열어 볼 수 있게)
+    await Promise.all(photos.filter((p) => p.full && !p.saved).map(async (p) => store.saveDiaryPhoto(p.id, await sealPhoto(key, p.full))));
     const plain = worryText || (keep.worry ? String(keep.worry).trim() : '');
     if (plain) entry.worryEnc = await sealText(state.vault, plain);
     else if (isSealed(keep.worryEnc)) entry.worryEnc = keep.worryEnc;
     if (worryText && worryOpen()) worry.plain.set(key, worryText); else if (!worryText && !wasLocked) worry.plain.delete(key);
-    state.diary = { ...state.diary, [key]: entry };
+    diaryRaw = { ...diaryRaw, [key]: entry };
+    plainCache.set(key, { ct: entry.enc.ct, data: { ...filled, ...(thumbs.length ? { photos: thumbs } : {}) } });
+    await rebuildDiary();
     render();
     await store.saveDiary(key, entry); // 서버가 받으면 끝나요 (인터넷이 끊겨 있으면 이어지면 올라가요)
     for (const p of gone) store.deleteDiaryPhoto(p.id).catch(() => {});
@@ -916,7 +1034,10 @@ function viewDiary() {
   const keys = Object.keys(state.diary).filter((k) => diaryHas(state.diary[k])).sort().reverse();
   const cal = miniCal(state.diaryMonth, (k) => diaryHas(state.diary[k]), 'diary', '일기');
   const todayDone = diaryHas(state.diary[today()]);
-  const list = keys.length ? keys.map((k) => diaryCard(k, state.diary[k])).join('') + '<p class="empty diary-none" hidden>찾는 내용이 담긴 일기가 없어요.</p>' : `<div class="panel">${empty('아직 쓴 일기가 없어요.')}</div>`;
+  // 이 기기에 일기 열쇠가 없을 때 (잠긴 일기가 있거나, 아직 일기를 잠그기 전)
+  const anyLocked = keys.some((k) => state.diary[k].locked);
+  const keyBar = keys.length && needDiaryKey() ? `<button class="panel diary-keybar" data-action="diary-key"><span class="worry-ic">${LOCK_ICON}</span><span>${anyLocked ? '이 기기에서 일기를 열려면 비밀번호를 한 번 입력해 주세요' : '일기를 암호화해서 지킬게요 · 비밀번호 한 번 입력'}</span></button>` : '';
+  const list = keyBar + (keys.length ? keys.map((k) => diaryCard(k, state.diary[k])).join('') + '<p class="empty diary-none" hidden>찾는 내용이 담긴 일기가 없어요.</p>' : `<div class="panel">${empty('아직 쓴 일기가 없어요.')}</div>`);
   return `<div class="diary-wrap">
     <div class="diary-side">${cal}${keys.length ? '<input id="diary-search" class="memo-search diary-search" type="search" placeholder="일기에서 찾기" aria-label="일기에서 찾기" autocomplete="off">' : ''}</div>
     <div class="diary-main">${section('일기', `<div class="diary-list">${list}</div>`, { sum: keys.length ? `${keys.length}편` : '', action: `<button class="link-btn" data-action="diary-write" data-key="${todayDone ? ymd(new Date(now().getFullYear(), now().getMonth(), now().getDate() - 1)) : today()}">${todayDone ? '+ 어제 일기 쓰기' : '+ 오늘 일기 쓰기'}</button>` })}</div>
@@ -2808,7 +2929,11 @@ async function openJournal() {
   journalAsking = true;
   const ok = await askUnlock();
   journalAsking = false;
-  if (ok || ok === null) { journalOpen = true; render(); }
+  if (ok || ok === null) {
+    journalOpen = true;
+    render();
+    if (state.tab === 'diary' && needDiaryKey() && Object.keys(diaryRaw).length) askPassword('diary').then((y) => y && render()); // 이 기기에서 처음: 일기 열쇠
+  }
 }
 const journalLocked = () => navTab(state.tab) === 'diary' && !journalOpen && !!lockConfig();
 function viewJournalLocked() {
@@ -3733,6 +3858,7 @@ function bind() {
     if (a === 'coach-toggle') { state.data.settings = { ...(state.data.settings || {}), workoutCoach: state.data.settings?.workoutCoach === false }; commit(); }
     if (a === 'book-filter') { state.bookFilter = b.dataset.key || ''; render(); }
     if (a === 'journal-open') openJournal();
+    if (a === 'diary-key') askPassword('diary').then((ok) => ok && render());
     if (a === 'home-diary-open') openHomeDiary();
     if (a === 'diary-write') openDiary(b.dataset.key || today());
     if (a === 'photo-view') viewPhoto(b.dataset.key, Number(b.dataset.i) || 0);
@@ -4272,14 +4398,17 @@ async function main() {
     onWeights: (map) => { state.weights = map || {}; if (['workout', 'home'].includes(state.tab)) render(); },
     onBooks: (list) => { state.books = list || []; if (state.tab === 'books' || state.tab === 'home') render(); },
     onDiary: async (map) => {
-      state.diary = map || {};
+      diaryRaw = map || {};
+      await loadDiaryKey();
+      await rebuildDiary();
+      migrateDiary();
       diaryLoaded = true;
       if (worryOpen()) await decryptWorries(); // 다른 기기에서 쓴 고민거리도 열린 동안엔 보여요
       if (state.tab === 'diary' || state.tab === 'home') render();
       openDiaryFromLink();
       sealOldWorries();
     },
-    onVault: (v) => { state.vault = v || null; sealOldWorries(); },
+    onVault: (v) => { state.vault = v || null; sealOldWorries(); loadDiaryKey(); migrateDiary(); },
     onTasks: (list) => { state.tasks = (list || []).map(normLocalTask); render(); },
     onAgenda: (a) => {
       const first = !agendaLoaded;
