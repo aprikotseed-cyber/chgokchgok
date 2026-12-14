@@ -245,7 +245,8 @@ const hm = (mins) => `${pad(Math.floor(mins / 60) % 24)}:${pad(mins % 60)}`;
  * 시간을 안 쓰면 종일, 날짜를 안 쓰면 date가 ''(부르는 쪽에서 오늘로), 요일만 쓰면 이번 주.
  */
 export function parseQuickEvent(text, now = new Date()) {
-  let s = ` ${String(text || '').trim()} `;
+  // '오후 3~5시', '10-12시': 앞 숫자에 '시'가 빠진 시간 범위 → '3시~5시'
+  let s = ` ${String(text || '').trim()} `.replace(/(?<![\d/.:월])(\d{1,2})\s*[~\-–]\s*(\d{1,2})\s*시/g, '$1시~$2시');
   let time = '';
   let endTime = '';
   const m = s.match(TIME_RE);
