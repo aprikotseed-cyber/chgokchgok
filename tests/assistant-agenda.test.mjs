@@ -248,3 +248,22 @@ import { ask as ask2, pickChoice, parseTime as pt } from '../js/assistant.js';
     as4.equal(a4('매주 월, 목요일 분리수거 할일 추가', {}, {}, now, ag).action.kind, 'task'); // 반복 요일 나열은 하나
   });
 }
+
+// ───── 2026-12-14 개선 요청 ─────
+{
+  const { ask: a5 } = await import('../js/assistant.js');
+  const { parseQuickEvent: pq } = await import('../js/agenda.js');
+  const { test: t5 } = await import('node:test');
+  const as5 = (await import('node:assert/strict')).default;
+  const now = new Date(2026, 11, 14, 9);
+  t5("'오후 3~5시'처럼 앞에 '시'가 빠진 시간 범위", () => {
+    const r = a5('12월 22일 오후 3~5시 진로성과공유회 일정 추가해줘. 장소는 야탑유스센터 1층 청년이봄', {}, {}, now, { events: [], tasks: [], calendars: [{ id: 'l', name: 'Life' }], keywords: [] });
+    const ev = r.action.ev;
+    as5.deepEqual([ev.date, ev.time, ev.endTime, ev.allDay, ev.title, ev.location], ['2026-12-22', '15:00', '17:00', false, '진로성과공유회', '야탑유스센터 1층 청년이봄']);
+    for (const [q, t, e] of [['오후 3-5시 회의', '15:00', '17:00'], ['10~12시 회의', '10:00', '12:00'], ['오전 10~11시 반 회의', '10:00', '11:30']]) {
+      const p = pq(q, now);
+      as5.deepEqual([p.time, p.endTime, p.title], [t, e, '회의'], q);
+    }
+    as5.equal(pq('11~12일 여행', now).time, ''); // 날짜 범위는 그대로
+  });
+}
