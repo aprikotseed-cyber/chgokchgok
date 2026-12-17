@@ -1,27 +1,27 @@
-import { connect, isDemo } from './store.js?v=20261214e';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261214e';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261214e';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261214e';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261214e';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261214e';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261214e';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261214e';
-import { estimateMonths } from './estimate.js?v=20261214e';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261214e';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261214e';
-import { addFeedback, feedbackText } from './feedback.js?v=20261214e';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261214e';
-import { createGoogle, freshServerToken } from './google.js?v=20261214e';
-import { initLock, lockNow, askUnlock, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261214e';
-import { createDemoGoogle } from './google-demo.js?v=20261214e';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261214e';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261214e';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261214e';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261214e';
-import { loadKey, saveKey } from './keystore.js?v=20261214e';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261214e';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261214e';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261214e';
+import { connect, isDemo } from './store.js?v=20261217a';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261217a';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261217a';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261217a';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261217a';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261217a';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261217a';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261217a';
+import { estimateMonths } from './estimate.js?v=20261217a';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261217a';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261217a';
+import { addFeedback, feedbackText } from './feedback.js?v=20261217a';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261217a';
+import { createGoogle, freshServerToken } from './google.js?v=20261217a';
+import { initLock, lockNow, askUnlock, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261217a';
+import { createDemoGoogle } from './google-demo.js?v=20261217a';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261217a';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261217a';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261217a';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261217a';
+import { loadKey, saveKey } from './keystore.js?v=20261217a';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261217a';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261217a';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261217a';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -240,8 +240,15 @@ const FORMS = {
       { key: 'cycle', label: '나가는 주기', type: 'seg', str: true, def: 'monthly', options: [['monthly', '매달'], ['yearly', '매년']] },
       { key: 'month', label: '출금 월', type: 'select', options: Array.from({ length: 12 }, (_, i) => [String(i + 1), `${i + 1}월`]), showIf: { cycle: 'yearly' } },
       { key: 'day', label: '출금일', type: 'day', hint: '출금일 당일 아침 브리핑에 넣어 드려요. 31일은 짧은 달엔 말일로 계산해요' },
-      { key: 'account', label: '출금 계좌·카드 (선택)', type: 'text', placeholder: '주거래 통장' },
+      { key: 'account', label: '출금 계좌·카드 (선택)', type: 'payfrom' },
       { key: 'active', label: '지금 나가고 있는 지출', type: 'check', def: true, hint: '잠시 멈춘 구독 등은 끄면 합계와 알림에서 빠져요' },
+    ],
+  },
+  cards: {
+    title: '카드',
+    fields: [
+      { key: 'name', label: '카드 이름', type: 'text', required: true },
+      { key: 'kind', label: '종류', type: 'seg', str: true, def: '신용카드', options: [['신용카드', '신용카드'], ['체크카드', '체크카드']] },
     ],
   },
   saving: {
@@ -1477,6 +1484,7 @@ function viewAssets() {
   </section>
   <div class="cols"><div class="col-main">
   ${section('저축·현금', state.reorder === 'savings' ? sortList('savings', d.savings, (s) => ({ title: esc(s.name), value: won(s.balance) })) : `<div class="panel list">${sav || empty('예금, 적금, 연금, 보증금 등을 추가해 보세요.')}</div>`, { sum: won(t.savings), action: listActions('savings', (d.savings || []).length) })}
+  ${section('카드', `<div class="panel list">${(d.cards || []).map((c) => row({ kind: 'cards', id: c.id, title: esc(c.name), meta: [esc(c.kind || ''), fixedOn(d, c.name)].filter(Boolean).join(' · '), value: '' })).join('') || empty('쓰는 카드를 넣어 두면 고정지출의 출금 카드로 고를 수 있어요.')}</div>`, { sum: (d.cards || []).length ? `${d.cards.length}장` : '', action: addBtn('cards') })}
   ${depositSection(d)}
   ${savingLogSection(d)}
   </div><div class="col-side">
@@ -1484,6 +1492,12 @@ function viewAssets() {
   ${section('주식', stk, { action: `<span class="head-actions">${refreshBtn(m)}${addBtn('stocks', '새 종목')}</span>` })}
   </div></div>
   ${updateLine(m)}`;
+}
+
+/** 이 계좌·카드로 나가는 고정지출 수 ('고정지출 3건') */
+function fixedOn(d, name) {
+  const n = (d.fixed || []).filter((f) => f.active !== false && f.account === name).length;
+  return n ? `고정지출 ${n}건` : '';
 }
 
 /** 고정지출 → 구독: 구독 서비스만 따로 모아 보기 (고정지출 중 분류가 '구독'인 것) */
@@ -3253,7 +3267,7 @@ function openForm(kind, item, preset = {}) {
   $('#editor-fields').innerHTML = spec.fields.map((f) => {
     const val = v[f.key] ?? f.def ?? '';
     const id = `f-${f.key}`;
-    const hint = f.hint ? `<small>${f.hint}</small>` : '';
+    let hint = f.hint ? `<small>${f.hint}</small>` : '';
     if (f.type === 'check') return `<label class="field check"><input type="checkbox" id="${id}" ${val ? 'checked' : ''}><span>${f.label}</span>${hint}</label>`;
     let input;
     if (f.type === 'select') {
@@ -3279,6 +3293,14 @@ function openForm(kind, item, preset = {}) {
       input = `<div class="unit"><input id="${id}" name="${f.key}" type="number" step="0.01" inputmode="decimal" value="${val}"><span>%</span></div>`;
     } else if (f.type === 'day') {
       input = `<select id="${id}" name="${f.key}"><option value="">선택 안 함</option>${Array.from({ length: 31 }, (_, i) => i + 1).map((n) => `<option value="${n}" ${Number(val) === n ? 'selected' : ''}>${n}일</option>`).join('')}</select>`;
+    } else if (f.type === 'payfrom') {
+      // 자산 탭의 저축·현금 계좌와 카드 중에서 골라요 (이름으로 저장. 예전에 직접 적은 이름도 그대로 남겨요)
+      const accts = (state.data.savings || []).map((o) => o.name).filter(Boolean);
+      const cards = (state.data.cards || []).map((o) => o.name).filter(Boolean);
+      const opt = (n) => `<option value="${esc(n)}" ${n === val ? 'selected' : ''}>${esc(n)}</option>`;
+      const legacy = val && !accts.includes(val) && !cards.includes(val) ? `<option value="${esc(val)}" selected>${esc(val)}</option>` : '';
+      input = `<select id="${id}" name="${f.key}"><option value="">선택 안 함</option>${legacy}${accts.length ? `<optgroup label="저축·현금">${accts.map(opt).join('')}</optgroup>` : ''}${cards.length ? `<optgroup label="카드">${cards.map(opt).join('')}</optgroup>` : ''}</select>`;
+      if (!accts.length && !cards.length) hint = '<small>자산 탭에서 계좌나 카드를 추가하면 여기서 고를 수 있어요</small>';
     } else if (f.type === 'acct') {
       input = `<select id="${id}" name="${f.key}"><option value="">연결 안 함</option>${(state.data.savings || []).map((o) => `<option value="${esc(o.id)}" ${o.id === val ? 'selected' : ''}>${esc(o.name)}</option>`).join('')}</select>`;
     } else if (f.type === 'ref') {
