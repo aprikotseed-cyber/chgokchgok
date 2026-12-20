@@ -233,18 +233,23 @@ test('운동 시작·끝 표시 → 운동별 기록 (종류는 종류별 단축
   assert.deepEqual(bad.map((w) => [w.type, w.kcal, w.km]), [['달리기', 270, 0], ['기타', 90, 0]]);
 });
 
-test('운동 원자료: 날마다 가장 많이 담긴 것 하나, 어제까지만 남겨요', () => {
+test('운동 원자료: 같은 날 보낸 것은 합치고, 다른 것에 모두 담긴 것과 어제보다 오래된 것은 지워요', () => {
   const now = new Date(2026, 11, 1, 20, 0);
   const t = (d, hm) => `2026년 ${d} 오후 ${hm}`;
   const raws = [
     { id: 'old', kt: t('11월 29일', '1:00'), kv: '10' },                                  // 그제 → 지워요
     { id: 'y', kt: t('11월 30일', '1:00'), kv: '10' },                                    // 어제 → 남겨요
     { id: 'a', kt: [t('12월 1일', '1:00'), t('12월 1일', '1:01')].join('\n'), kv: '1\n2' },
-    { id: 'b', kt: t('12월 1일', '1:00'), kv: '1' },                                      // 같은 날 덜 담긴 것 → 지워요
+    { id: 'b', kt: t('12월 1일', '1:00'), kv: '1' },                                      // a에 모두 담김 → 지워요
+    { id: 'c', kt: [t('12월 1일', '1:01'), t('12월 1일', '7:30')].join('\n'), kv: '2\n5', dt: t('12월 1일', '7:30'), dv: '0.4' }, // 최근 몇 시간치 → 합쳐요
   ];
   const r = pickRaws(raws, now);
-  assert.deepEqual(r.keep.map((x) => x.id).sort(), ['a', 'y']);
+  assert.equal(r.keep.length, 2);
   assert.deepEqual(r.drop.sort(), ['b', 'old']);
+  const day = r.keep.find((x) => x.id !== 'y');
+  assert.deepEqual(day.kv.split('\n').sort(), ['1', '2', '5']);
+  assert.equal(day.kt.split('\n').length, 3);
+  assert.equal(day.dv, '0.4');
 });
 
 test('몸무게는 소수 둘째 자리까지 그대로', () => {
