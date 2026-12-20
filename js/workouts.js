@@ -424,23 +424,43 @@ export function workoutsFromMarks(marks, now = new Date()) {
 }
 
 /**
- * '운동 기록 보내기' 원자료 정리: 날마다 가장 많이 담긴 것(= 가장 나중에 보낸 것) 하나만 남기고,
- * 어제보다 오래된 것은 지워요. 운동 기록이 늦게 들어와도(워치 시작·끝 표시가 나중에 도착) 그날 안에는 채울 수 있게요.
+ * '운동 기록 보내기' 원자료 정리: 같은 날 여러 번 보낸 것을 합쳐요 (단축어가 최근 몇 시간치만 보내도 하루가 채워지게).
+ * 다른 것에 모두 담긴 것과 어제보다 오래된 것은 지워요. 운동 기록이 늦게 들어와도 그날 안에는 채울 수 있게요.
  */
 export function pickRaws(raws, now = new Date()) {
   const yest = key(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+  const pairsOf = (t, v) => { const tl = lines(t), vl = lines(v); return tl.length === vl.length ? tl.map((x, i) => `${x}\u0001${vl[i]}`) : null; };
   const size = (r) => lines(r.kt).length + lines(r.dt).length;
-  const best = new Map();
+  const days = new Map();
   const drop = [];
   for (const r of raws || []) {
     const first = lines(r.kt)[0] || lines(r.dt)[0] || r.date || '';
     const day = first ? parseWhen(first, now).date : '';
     if (!day || day < yest) { drop.push(r.id); continue; }
-    const cur = best.get(day);
-    if (!cur) best.set(day, r);
-    else if (size(r) > size(cur)) { drop.push(cur.id); best.set(day, r); } else drop.push(r.id);
+    if (!days.has(day)) days.set(day, []);
+    days.get(day).push(r);
   }
-  return { keep: [...best.values()], drop };
+  const keep = [];
+  for (const list of days.values()) {
+    list.sort((x, y) => size(y) - size(x));
+    const k = new Set(), d = new Set();
+    let kBad = null, dBad = null;
+    for (const r of list) {
+      const kp = pairsOf(r.kt, r.kv), dp = pairsOf(r.dt, r.dv);
+      if (!kp && !kBad) kBad = r;
+      if (!dp && !dBad) dBad = r;
+      const adds = [...(kp || []).filter((x) => !k.has(x)), ...(dp || []).filter((x) => !d.has(x))].length;
+      if (r !== list[0] && !adds) { drop.push(r.id); continue; } // 이미 다른 것에 모두 담겨 있어요
+      (kp || []).forEach((x) => k.add(x));
+      (dp || []).forEach((x) => d.add(x));
+    }
+    const join = (set, i) => [...set].map((x) => x.split('\u0001')[i]).join('\n');
+    // 어느 것도 짝이 맞지 않으면 그대로 넘겨서 앱이 '개수가 달라요'라고 알려 줘요
+    const kc = k.size ? { kt: join(k, 0), kv: join(k, 1) } : kBad ? { kt: kBad.kt, kv: kBad.kv } : { kt: '', kv: '' };
+    const ds = d.size ? { dt: join(d, 0), dv: join(d, 1) } : dBad ? { dt: dBad.dt, dv: dBad.dv } : { dt: '', dv: '' };
+    keep.push({ ...list[0], ...kc, ...ds });
+  }
+  return { keep, drop };
 }
 
 /** 하루치 원자료(칼로리·거리)로 그날 워치 운동의 칼로리·거리 채우기 → 바뀐 기록만 */
