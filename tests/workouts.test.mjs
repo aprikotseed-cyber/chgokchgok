@@ -268,6 +268,16 @@ test('운동 원자료: 같은 분에 같은 값이 여러 번 있어도 모두 
   assert.deepEqual(fillFromDay([walk], r.keep[0], now).map((w) => w.kcal), [10]);
 });
 
+test('직접 고친 워치 운동은 단축어 값으로 덮어쓰지 않아요', () => {
+  const now = new Date(2026, 11, 21, 20, 0);
+  const t = (hm) => `2026년 12월 20일 오후 ${hm}`;
+  const raw = { kt: [t('3:58'), t('4:00')].join('\n'), kv: '1\n2', dt: t('3:58'), dv: '0.1' };
+  const w = { id: 'w', date: '2026-12-20', start: '15:57', minutes: 33, type: '걷기', source: 'watch', kcal: 150, km: 0 };
+  assert.deepEqual(fillFromDay([w], raw, now).map((x) => [x.kcal, x.km]), [[3, 0.1]]);            // 그냥 워치 운동은 다시 계산
+  assert.deepEqual(fillFromDay([{ ...w, edited: true }], raw, now).map((x) => [x.kcal, x.km]), [[150, 0.1]]); // 고친 건 빈 칸(거리)만
+  assert.equal(normWorkout({ ...w, edited: true }, now).edited, true);
+});
+
 test('몸무게는 소수 둘째 자리까지 그대로', () => {
   assert.deepEqual(weightList({ '2026-12-01': { kg: 72.36 }, '2026-12-02': { kg: '72.345' } }).map((x) => x.kg), [72.36, 72.35]);
   assert.equal(weightGoal(weightList({ '2026-12-02': { kg: 72.36 } }), 70, '2026-01-01').left, 2.36);

@@ -121,7 +121,7 @@ export function fromShortcut(raw, now = new Date()) {
 export function normWorkout(w, now = new Date()) {
   if (!w || w.via === 'shortcut-day' || w.via === 'mark') return null; // 하루치 원자료는 앱이 운동별로 나눈 뒤 지워요 (그대로는 안 보여요)
   if (w.via === 'shortcut' || (typeof w.minutes === 'string' && !w.source)) return { id: w.id, ...fromShortcut(w, now), createdAt: w.createdAt || 0 };
-  return { id: w.id, date: w.date || key(now), start: w.start || '', type: normType(w.type), minutes: num(w.minutes), km: num(w.km), kcal: num(w.kcal), source: w.source || 'manual', memo: w.memo || '', createdAt: w.createdAt || 0 };
+  return { id: w.id, date: w.date || key(now), start: w.start || '', type: normType(w.type), minutes: num(w.minutes), km: num(w.km), kcal: num(w.kcal), source: w.source || 'manual', memo: w.memo || '', createdAt: w.createdAt || 0, ...(w.edited ? { edited: true } : {}) };
 }
 
 /** 기간 안의 운동 (날짜 최신순) */
@@ -484,7 +484,7 @@ export function fillFromDay(workouts, raw, now = new Date()) {
   for (const w of workouts || []) {
     // 워치 운동은 늘, 직접 넣은 운동은 칼로리·거리를 비워 두었을 때만 채워요 (시작 시각과 운동 시간이 있으면)
     // 워치 운동은 늘 새로 계산하고, 직접 넣은 운동은 비어 있는 칸(칼로리·거리 따로)만 채워요
-    const watch = w.source === 'watch';
+    const watch = w.source === 'watch' && !w.edited; // 직접 고친 워치 운동은 직접 넣은 운동처럼 (빈 칸만)
     const fillK = kc && (watch || !num(w.kcal));
     const fillD = ds && (watch || !num(w.km));
     if (!(fillK || fillD) || w.date !== day || !w.start || !num(w.minutes)) continue;
