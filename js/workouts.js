@@ -443,18 +443,23 @@ export function pickRaws(raws, now = new Date()) {
   const keep = [];
   for (const list of days.values()) {
     list.sort((x, y) => size(y) - size(x));
-    const k = new Set(), d = new Set();
+    // 시각은 분 단위라서, 워치가 같은 분에 남긴 같은 값이 여러 개 있어요 (운동 중엔 몇 초마다 기록).
+    // 그래서 한 번 보낸 것 안의 같은 줄은 모두 살리고, 여러 번 보낸 것끼리는 같은 줄이 가장 많은 개수만큼만 담아요.
+    const k = new Map(), d = new Map();
+    const count = (list) => { const m = new Map(); for (const x of list || []) m.set(x, (m.get(x) || 0) + 1); return m; };
+    const grows = (into, from) => [...from].some(([x, n]) => n > (into.get(x) || 0));
+    const absorb = (into, from) => { for (const [x, n] of from) if (n > (into.get(x) || 0)) into.set(x, n); };
     let kBad = null, dBad = null;
     for (const r of list) {
       const kp = pairsOf(r.kt, r.kv), dp = pairsOf(r.dt, r.dv);
       if (!kp && !kBad) kBad = r;
       if (!dp && !dBad) dBad = r;
-      const adds = [...(kp || []).filter((x) => !k.has(x)), ...(dp || []).filter((x) => !d.has(x))].length;
-      if (r !== list[0] && !adds) { drop.push(r.id); continue; } // 이미 다른 것에 모두 담겨 있어요
-      (kp || []).forEach((x) => k.add(x));
-      (dp || []).forEach((x) => d.add(x));
+      const kc = count(kp), dc = count(dp);
+      if (r !== list[0] && !grows(k, kc) && !grows(d, dc)) { drop.push(r.id); continue; } // 이미 다른 것에 모두 담겨 있어요
+      absorb(k, kc);
+      absorb(d, dc);
     }
-    const join = (set, i) => [...set].map((x) => x.split('\u0001')[i]).join('\n');
+    const join = (map, i) => [...map].flatMap(([x, n]) => Array(n).fill(x.split('\u0001')[i])).join('\n');
     // 어느 것도 짝이 맞지 않으면 그대로 넘겨서 앱이 '개수가 달라요'라고 알려 줘요
     const kc = k.size ? { kt: join(k, 0), kv: join(k, 1) } : kBad ? { kt: kBad.kt, kv: kBad.kv } : { kt: '', kv: '' };
     const ds = d.size ? { dt: join(d, 0), dv: join(d, 1) } : dBad ? { dt: dBad.dt, dv: dBad.dv } : { dt: '', dv: '' };
