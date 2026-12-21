@@ -252,6 +252,22 @@ test('운동 원자료: 같은 날 보낸 것은 합치고, 다른 것에 모두
   assert.equal(day.dv, '0.4');
 });
 
+test('운동 원자료: 같은 분에 같은 값이 여러 번 있어도 모두 더해요 (합칠 때 지우지 않아요)', () => {
+  const now = new Date(2026, 11, 21, 20, 0);
+  const t = (hm) => `2026년 12월 21일 오전 ${hm}`;
+  const same = [t('7:52'), t('7:52'), t('7:52'), t('7:53')].join('\n');
+  const one = { id: 'a', kt: same, kv: '1.5\n1.5\n1.5\n2' };
+  const again = { id: 'b', kt: [t('7:52'), t('7:52'), t('7:53'), t('7:54')].join('\n'), kv: '1.5\n1.5\n2\n3' }; // 나중에 보낸 것(겹침 + 새 줄)
+  const r = pickRaws([one, again], now);
+  assert.equal(r.keep.length, 1);
+  assert.deepEqual(r.drop, []);
+  const vals = r.keep[0].kv.split('\n').map(Number);
+  assert.equal(vals.length, 5);
+  assert.equal(vals.reduce((a, x) => a + x, 0), 1.5 * 3 + 2 + 3);
+  const walk = { id: 'w', date: '2026-12-21', start: '07:51', minutes: 40, type: '걷기', source: 'watch', kcal: 0, km: 0 };
+  assert.deepEqual(fillFromDay([walk], r.keep[0], now).map((w) => w.kcal), [10]);
+});
+
 test('몸무게는 소수 둘째 자리까지 그대로', () => {
   assert.deepEqual(weightList({ '2026-12-01': { kg: 72.36 }, '2026-12-02': { kg: '72.345' } }).map((x) => x.kg), [72.36, 72.35]);
   assert.equal(weightGoal(weightList({ '2026-12-02': { kg: 72.36 } }), 70, '2026-01-01').left, 2.36);
