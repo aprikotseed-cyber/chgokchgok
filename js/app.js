@@ -1,27 +1,27 @@
-import { connect, isDemo } from './store.js?v=20261221a';
-import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261221a';
-import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261221a';
-import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261221a';
-import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261221a';
-import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261221a';
-import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261221a';
-import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261221a';
-import { estimateMonths } from './estimate.js?v=20261221a';
-import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261221a';
-import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261221a';
-import { addFeedback, feedbackText } from './feedback.js?v=20261221a';
-import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261221a';
-import { createGoogle, freshServerToken } from './google.js?v=20261221a';
-import { initLock, lockNow, askUnlock, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261221a';
-import { createDemoGoogle } from './google-demo.js?v=20261221a';
-import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261221a';
-import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261221a';
-import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261221a';
-import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261221a';
-import { loadKey, saveKey } from './keystore.js?v=20261221a';
-import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261221a';
-import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261221a';
-import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261221a';
+import { connect, isDemo } from './store.js?v=20261221b';
+import { currentTotals, currentPayment, homeValue, loanThisMonth, graduatedInfo, loanBalance, stockDetail, stockMarket, normTicker, coveredMarkets } from './projection.js?v=20261221b';
+import { parseSchedule, scheduleBalanceAt, nextScheduled, paidRows, ymd } from './schedule.js?v=20261221b';
+import { upsertRecord, deleteRecord, yearlySummary, monthlySummary, byTarget, today, scheduleRecords } from './records.js?v=20261221b';
+import { upcoming, fixedSummary, subsSummary, cycleLabel, nextDue, daysBetween, ALERT_DAYS, alertsFor } from './reminders.js?v=20261221b';
+import { won, wonExact, pct, esc, ymLabel, dateTime, mdw } from './format.js?v=20261221b';
+import { trendChart, homeChart, weightChart, redrawAll } from './charts.js?v=20261221b';
+import { trend, makeEntry, sameEntry, sinceLast } from './history.js?v=20261221b';
+import { estimateMonths } from './estimate.js?v=20261221b';
+import { ask, outflowsBetween, pickChoice, josa as josaOf } from './assistant.js?v=20261221b';
+import { applyTrade, undoLastTrade, realizedKrw } from './trades.js?v=20261221b';
+import { addFeedback, feedbackText } from './feedback.js?v=20261221b';
+import { repoFromLocation, dispatchWorkflow, WORKFLOWS, autoRefreshPlan } from './github.js?v=20261221b';
+import { createGoogle, freshServerToken } from './google.js?v=20261221b';
+import { initLock, lockNow, askUnlock, lockConfig, lockSupported, enableLock, enablePin, disableLock, setLockAfter } from './lock.js?v=20261221b';
+import { createDemoGoogle } from './google-demo.js?v=20261221b';
+import { makeTask, normLocalTask, nextRepeatTask, isRoutine, routinesToday } from './tasks.js?v=20261221b';
+import { BOOK_STATUS, shelfOrder, cleanQuotes, booksReadIn } from './books.js?v=20261221b';
+import { goalProgress, GOAL_KINDS, weeklyReview, weekOf } from './goals.js?v=20261221b';
+import { createVault, openVault, rewrapVault, sealText, openText, isSealed, WrongPassword } from './vault.js?v=20261221b';
+import { loadKey, saveKey } from './keystore.js?v=20261221b';
+import { WORKOUT_TYPES, normWorkout, tidyWorkouts, workoutsFromMarks, fillFromDay, pickRaws, workoutsBetween, workoutTotals, weekCount, plannedBetween, minutesLabel, kmLabel, paceLabel, workoutLine, weightList, latestWeight, bmi, bmiLabel, weightSeries, weightGoal } from './workouts.js?v=20261221b';
+import { depositTotal, yearTable, depositYears, maturityEstimate } from './deposits.js?v=20261221b';
+import { normEvent, eventsOn, agendaDays, groupTasks, todayTasks, parseQuickTask, dueLabel, toTaskDue, fromKey, PARTNER_NAMES, calPref as calPrefOf, visibleEvents, agendaUntil, parseQuickEvent, classifyEvent, toGoogleEvent, eventLine, fetchAgenda, keepExternal, parseEventInput, nextFrom, repeatLabel, REPEAT_CHOICES, ruleFromChoice, choiceOf, lunarDay, firstOccurrence } from './agenda.js?v=20261221b';
 
 const APP_VERSION = new URL(import.meta.url).searchParams.get('v') || 'dev';
 
@@ -1277,10 +1277,9 @@ function viewWorkout() {
     </div>`;
   }).join('');
   const more = list.length > shown.length ? '<button class="link-btn wk-more" data-action="wk-more">더 보기</button>' : '';
-  // 오늘·어제 워치 운동인데 운동량(칼로리)이 아직 비어 있으면, 단축어를 바로 실행하는 버튼 (자동화가 실패했을 때 보조로)
-  const yd = new Date(now().getFullYear(), now().getMonth(), now().getDate() - 1);
-  const yk = `${yd.getFullYear()}-${String(yd.getMonth() + 1).padStart(2, '0')}-${String(yd.getDate()).padStart(2, '0')}`;
-  const noKcal = list.filter((x) => x.source === 'watch' && !Number(x.kcal) && (x.date === t || x.date === yk)).length;
+  // 오늘 워치 운동인데 운동량(칼로리)이 아직 비어 있으면, 단축어를 바로 실행하는 버튼 (자동화가 실패했을 때 보조로)
+  // 단축어는 오늘 기록만 읽어서, 지난 운동은 버튼을 눌러도 채워지지 않아요 → 오늘 운동만 세요
+  const noKcal = list.filter((x) => x.source === 'watch' && !Number(x.kcal) && x.date === t).length;
   const fetchKcal = noKcal ? `<div class="wk-fetch"><span>운동량이 아직 안 들어온 운동이 ${noKcal}개 있어요</span><a class="btn wk-fetch-btn" href="shortcuts://run-shortcut?name=${encodeURIComponent('운동 기록 보내기')}">운동량 불러오기</a></div>` : '';
   const logSec = section('운동 기록', `${fetchKcal}<div class="wk-log">${log || `<div class="panel">${empty('아직 운동 기록이 없어요.')}</div>`}</div>${more}`, { sum: list.length ? `${list.length}번` : '', action: '<button class="link-btn" data-action="wk-add">+ 운동 기록</button>' });
 
