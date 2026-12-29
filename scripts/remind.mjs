@@ -52,7 +52,15 @@ for (const main of mains) {
   const devices = push.devices || [];
   if (!devices.length) continue;
 
-  const allTasks = (await userRef.collection('tasks').get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+  // Firestore 무료 읽기(하루 5만 번)를 아끼려고, 5분마다 도는 이 작업은 필요한 것만 읽어요.
+  // 평소: 어제~모레 마감 할일, 최근 2주 운동. 일요일 저녁 주간 돌아보기를 아직 안 보냈을 때만 전부 읽어요.
+  const kst = new Date(NOW); // 워크플로가 TZ=Asia/Seoul
+  const keyOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const dk = (n) => keyOf(new Date(kst.getFullYear(), kst.getMonth(), kst.getDate() + n));
+  const data = main.data() || {};
+  const weeklyDue = kst.getDay() === 0 && kst.getHours() >= 20 && data.settings?.weekly !== false && push.lastWeekly !== weekOf(kst).start;
+  const taskSnap = await (weeklyDue ? userRef.collection('tasks') : userRef.collection('tasks').where('due', '>=', dk(-1)).where('due', '<=', dk(2))).get();
+  const allTasks = taskSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
   // 할일 (날짜·시간이 있고 안 끝낸 것)
   const tasks = allTasks.filter((t) => !t.done && t.due && t.time);
   const items = tasks.map((t) => ({ key: `t:${t.id}:${t.due}T${t.time}`, start: kstMs(t.due, t.time), title: t.title, time: t.time, kind: 'task' }));
@@ -68,7 +76,6 @@ for (const main of mains) {
       await dataRef.doc('agenda').set({ ...agenda, by: 'server' });
     } catch (e) { console.log('일정 새로 받기 실패:', e.message); }
   }
-  const data = main.data() || {};
   const coach = data.settings?.workoutCoach !== false;
   for (const e of visibleEvents(agenda, gs)) {
     if (e.partner || e.allDay || !e.time) continue;
@@ -77,9 +84,10 @@ for (const main of mains) {
   }
 
   // 일요일 저녁 8시가 지나면 주간 돌아보기를 한 번 (설정에서 끄지 않았으면)
-  const kst = new Date(NOW); // 워크플로가 TZ=Asia/Seoul
-  const workouts = (await userRef.collection('workouts').get()).docs.map((d) => normWorkout({ id: d.id, ...d.data() }, kst)).filter(Boolean);
-  if (kst.getDay() === 0 && kst.getHours() >= 20 && data.settings?.weekly !== false) {
+  const workSnap = await (weeklyDue ? userRef.collection('workouts') : userRef.collection('workouts').where('date', '>=', dk(-14))).get();
+  const workouts = workSnap.docs.map((d) => normWorkout({ id: d.id, ...d.data() }, kst)).filter(Boolean);
+  console.log(`읽은 문서: 할일 ${taskSnap.size}개, 운동 ${workSnap.size}개${weeklyDue ? ' (주간 돌아보기라 전부)' : ''}`);
+  if (weeklyDue) {
     const market = (await dataRef.doc('market').get()).data() || {};
     const books = (await userRef.collection('books').get()).docs.map((d) => d.data());
     const weights = Object.fromEntries((await userRef.collection('weights').get()).docs.map((d) => [d.id, d.data()]));

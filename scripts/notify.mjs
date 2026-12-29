@@ -50,6 +50,7 @@ for (const doc of mains) {
   const tasks = (await doc.ref.parent.parent.collection('tasks').get()).docs.map((d) => ({ id: d.id, ...d.data() }));
   // 운동 일지 (이번 주 운동 횟수)
   const workouts = (await doc.ref.parent.parent.collection('workouts').get()).docs.map((d) => ({ id: d.id, ...d.data() }));
+  console.log(`읽은 문서: 할일 ${tasks.length}개, 운동 ${workouts.length}개`); // 개수만 (읽기 사용량 확인용)
   const n = morningBriefing(doc.data(), agenda, today, tasks, workouts);
   console.log(n ? `브리핑 ${n.body.split('\n').length}줄` : '보낼 내용 없음');
   if (!n) continue;

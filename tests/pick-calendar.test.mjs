@@ -42,3 +42,13 @@ test('쉼표로 나눠 쓰기 · #캘린더 · @장소', () => {
   assert.deepEqual([c.title, c.allDay, c.calName], ['송년회', true, 'Work']);
   assert.equal(p('내일 #해시태그 모임').title, '#해시태그 모임'); // 캘린더 이름이 아니면 그대로
 });
+
+test('괄호로 덧붙인 말은 제목에 그대로, 요일 괄호만 풀어요', () => {
+  const now = new Date(2026, 11, 29, 10);
+  const cals = ['Work', 'Life', 'Study'].map((name, i) => ({ id: `c${i}`, name }));
+  const a = parseEventInput('1월 7일, 오전 9시 30분~12시 20분, AI 기반 코딩(학회), #study, @자연과학강의동 406호.', now, cals);
+  assert.deepEqual([a.title, a.date, a.time, a.endTime, a.calName, a.location], ['AI 기반 코딩(학회)', '2027-01-07', '09:30', '12:20', 'Study', '자연과학강의동 406호']);
+  const b = parseEventInput('12월 31일(목) 송년회', now, cals);
+  assert.deepEqual([b.title, b.date], ['송년회', '2026-12-31']);
+  assert.equal(parseEventInput('31일(목요일) 회의 (대면)', now, cals).title, '회의 (대면)');
+});
