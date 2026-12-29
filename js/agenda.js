@@ -525,9 +525,47 @@ export function pickLocation(text) {
   return { text: s.slice(0, m.index).replace(/[\s.,·]+$/, ''), location };
 }
 
+/**
+ * 쉼표로 나눠 쓴 일정·표시 붙인 말 정리: '12월 22일, 오후 3~5시, @야탑유스센터, 진로성과공유회, #Work'
+ * · 캘린더: '#Work' 또는 쉼표 칸에 캘린더 이름만 ('Work', '업무 캘린더')
+ * · 장소: '@야탑유스센터' 또는 '장소 야탑유스센터' 칸
+ * 나머지 칸은 띄어 쓴 한 줄로 이어 붙여요 (날짜·시간·제목은 원래대로 읽어요)
+ */
+export function pickMarked(text, calendars = []) {
+  const names = calendars.map((c) => c.name);
+  const calOf = (w) => {
+    const k = String(w || '').trim().replace(/\s*캘린더(?:에|로|으로)?$/, '').toLowerCase();
+    return names.find((n) => n.toLowerCase() === k) || names.find((n) => (CAL_SAY[n.toLowerCase()] || []).includes(k)) || '';
+  };
+  let calName = '';
+  let location = '';
+  let s = String(text || '');
+  // '#Work' (어디에 있어도)
+  s = s.replace(/(^|[\s,，])#\s?([^\s,，#@]+)/g, (all, pre, w) => { const c = calOf(w); if (!c) return all; calName = c; return pre; });
+  // '@장소' (쉼표나 끝까지)
+  s = s.replace(/(^|[\s,，])@\s?([^,，#]+)/, (all, pre, w) => { location = w.trim(); return pre; });
+  const parts = s.split(/[,，]/).map((x) => x.trim()).filter(Boolean);
+  if (parts.length > 1) {
+    const keep = [];
+    for (const x of parts) {
+      const c = !calName && calOf(x);
+      const pl = !location && x.match(/^장소\s*(?:는|은|:|：)?\s*(.+)$/);
+      if (c) calName = c;
+      else if (pl) location = pickLocation(x).location || pl[1].trim(); // '장소: 3층 회의실이야' → '3층 회의실'
+      else keep.push(x);
+    }
+    s = keep.join(' ');
+  }
+  return { text: s.replace(/\s+/g, ' ').trim(), calName, location };
+}
+
 export function parseEventInput(text, now, calendars = [], keywords = []) {
-  const { text: noPlace, location } = pickLocation(text);
-  const { text: rest, calName } = pickCalendar(noPlace, calendars, keywords);
+  const marked = pickMarked(text, calendars);
+  const { text: noPlace, location: said } = pickLocation(marked.text);
+  const location = marked.location || said;
+  const picked = pickCalendar(noPlace, calendars, keywords);
+  const rest = picked.text;
+  const calName = marked.calName || picked.calName;
   const p = parseQuickEvent(rest, now);
   p.title = p.title.replace(/[\s.,·]+$/, '');
   if (location) p.location = location;
