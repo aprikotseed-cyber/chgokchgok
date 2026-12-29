@@ -27,3 +27,18 @@ test('단축어 종류: 글자·이모지 모두', async () => {
     ['event', 'event', 'event', 'event', 'task', 'task', 'task', 'memo', 'memo', 'memo', 'memo']);
   assert.equal(inboxKind('🗓️\n☑️\n📝'), 'mixed'); // 목록 전체가 오면 알아채기
 });
+
+test('쉼표로 나눠 쓰기 · #캘린더 · @장소', () => {
+  const now = new Date(2026, 11, 21, 10);
+  const cals = ['Exercise', 'Cherish', 'Birthday', 'Work', 'Life'].map((name, i) => ({ id: `c${i}`, name }));
+  const p = (t) => parseEventInput(t, now, cals);
+  const a = p('12월 22일, 오후 3~5시, @야탑유스센터 1층 청년이봄, 진로성과공유회, #Work');
+  assert.deepEqual([a.title, a.date, a.time, a.endTime, a.allDay, a.location, a.calName], ['진로성과공유회', '2026-12-22', '15:00', '17:00', false, '야탑유스센터 1층 청년이봄', 'Work']);
+  const b = p('12월 22일, 17시~19시, 장소 야탑유스센터, 진로성과공유회, Work');
+  assert.deepEqual([b.title, b.time, b.endTime, b.location, b.calName], ['진로성과공유회', '17:00', '19:00', '야탑유스센터', 'Work']);
+  assert.equal(p('금요일 7시 헬스 #life').calName, 'Life');
+  assert.equal(p('내일 3시 상담 @본관 201호').location, '본관 201호');
+  const c = p('12/31 송년회, 업무 캘린더');
+  assert.deepEqual([c.title, c.allDay, c.calName], ['송년회', true, 'Work']);
+  assert.equal(p('내일 #해시태그 모임').title, '#해시태그 모임'); // 캘린더 이름이 아니면 그대로
+});

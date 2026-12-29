@@ -1,17 +1,17 @@
 // 앱 안 비서: 덕준님이 입력한 데이터만 보고 답해요. 인터넷이나 AI를 쓰지 않아요.
 // 질문에서 ① 무엇을 묻는지 ② 어떤 항목인지(직접 등록한 이름) ③ 언제인지 를 뽑아서 답을 만들고,
 // 애매하면 되묻고, 모르면 모른다고 말해요.
-import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261221c';
-import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261221c';
-import { scheduleRecords, yearlySummary } from './records.js?v=20261221c';
-import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261221c';
-import { won, wonExact, mdw, pct } from './format.js?v=20261221c';
-import { weeklyReview, goalProgress } from './goals.js?v=20261221c';
+import { currentTotals, currentPayment, loanBalance, stockDetail, stockMarket, homeValue } from './projection.js?v=20261229a';
+import { upcoming, fixedSummary, nextDue, fixedNext, cycleLabel, daysBetween, dateOnly, monthlyAmount, subsSummary } from './reminders.js?v=20261229a';
+import { scheduleRecords, yearlySummary } from './records.js?v=20261229a';
+import { nextScheduled, scheduleBalanceAt, paidRows, ymd } from './schedule.js?v=20261229a';
+import { won, wonExact, mdw, pct } from './format.js?v=20261229a';
+import { weeklyReview, goalProgress } from './goals.js?v=20261229a';
 const RECORD_GOALS = ['exercise', 'distance', 'kcal', 'weight', 'books'];
-import { journalAnswer } from './journal-ask.js?v=20261221c';
-import { maturityEstimate, depositTotal } from './deposits.js?v=20261221c';
-import { simulatePrepay, prepayFee } from './prepay.js?v=20261221c';
-import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261221c';
+import { journalAnswer } from './journal-ask.js?v=20261229a';
+import { maturityEstimate, depositTotal } from './deposits.js?v=20261229a';
+import { simulatePrepay, prepayFee } from './prepay.js?v=20261229a';
+import { eventsOn, groupTasks, dueLabel, fromKey, parseQuickEvent, parseQuickTask, classifyEvent, eventLine, repeatLabel, parseEventInput } from './agenda.js?v=20261229a';
 
 // ───── 글자 다루기 ─────
 export const norm = (s) => String(s || '').toLowerCase().replace(/[\s·.,!?~'"()\-_/]+/g, '');
@@ -737,6 +737,9 @@ function scheduleAnswer(ctx) {
   const ev = ctx.ents.find((e) => e.type === 'event');
   if (ev && !ctx.time && /언제|몇시|며칠|몇일/.test(ctx.q) && (!cal || ev.item.calName === cal.name) && !partner) return { via: 'eventWhen', ...eventWhen(ctx, ev.name) };
   if (ev && !ctx.time && !cal && !partner) return { via: 'eventWhen', ...eventWhen(ctx, ev.name) };
+  // '연말정산 일정 찾아줘': 제목을 다 말하지 않아도, 말한 낱말이 들어간 일정을 찾아요
+  const word = !ctx.time && !cal && !partner ? searchWord(ctx.raw) : '';
+  if (word) return { via: 'eventFind', ...eventFind(ctx, word) };
   const lines = [];
   for (let d = start; d <= end && lines.length < 40; d = addD(d, 1)) {
     const key = ymd(d);
@@ -752,6 +755,40 @@ function scheduleAnswer(ctx) {
     return { text: `${은(label)} ${what}${josa(what, '이', '가')} 없어요.${next ? `\n다음 ${what}은 ${mdw(fromKey(next.startKey))} ${next.allDay ? '' : `${next.time} `}‘${next.title}’이에요.` : ''}${moneyText}${beyond}`, chips: one && label === '오늘' ? [ask1('내일 일정 뭐야?')] : [] };
   }
   return { text: `${label} ${what}${lines.length > 1 ? `은 ${lines.length}개예요` : '이에요'}.\n${lines.join('\n')}${moneyText}${beyond}`, chips: label === '오늘' ? [ask1('오늘 할일 뭐야?')] : [] };
+}
+
+/** '연말정산 일정 찾아줘', '회의 언제야' → '연말정산' (찾는 말이 없거나 남는 낱말이 없으면 '') */
+const FIND_RE = /찾아|찾기|검색|언제/;
+export function searchWord(raw) {
+  const s = String(raw || '');
+  if (!FIND_RE.test(s)) return '';
+  const w = s
+    .replace(/(찾아\s*(줘|주세요|줄래|봐|볼래)?|찾기|검색\s*(해\s*(줘|주세요|줄래)?)?|언제\s*(야|예요|에요|지|였지|였어|있어|해)?)/g, ' ')
+    .replace(/(일정|약속|스케줄|캘린더)(이|가|은|는|을|를|에서|중에)?/g, ' ')
+    .replace(/\b(좀|내|나의|제|혹시|다음|앞으로|있는|잡힌)\b/g, ' ')
+    .replace(/[?!.~,]/g, ' ')
+    .replace(/(이|가|은|는|을|를)\s*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return norm(w).length >= 2 ? w : '';
+}
+
+/** 제목에 낱말이 들어간 일정: 앞으로의 것 먼저(가까운 순), 지난 건 최근 것 몇 개 */
+function eventFind(ctx, word) {
+  if (!linked(ctx)) return { text: NOT_LINKED };
+  const w = norm(word);
+  const today = ymd(ctx.now);
+  const hits = ctx.agenda.events.filter((e) => norm(e.title).includes(w));
+  const seen = new Set();
+  const uniq = hits.filter((e) => { const k = `${e.title}|${e.startKey}|${e.time}`; if (seen.has(k)) return false; seen.add(k); return true; });
+  const next = uniq.filter((e) => e.endKey >= today).sort((a, b) => a.startKey.localeCompare(b.startKey) || a.time.localeCompare(b.time)).slice(0, 8);
+  const past = uniq.filter((e) => e.endKey < today).sort((a, b) => b.startKey.localeCompare(a.startKey)).slice(0, 3);
+  const line = (e) => `· ${mdw(fromKey(e.startKey))}${e.endKey !== e.startKey ? `~${mdw(fromKey(e.endKey))}` : ''}${e.allDay ? '' : ` ${e.time}`} ${e.title}${e.partner ? ' (반려자)' : ''}`;
+  const tasks = (ctx.agenda.tasks || []).filter((t) => norm(t.title).includes(w)).slice(0, 3);
+  const taskText = tasks.length ? `\n할일에는 ${tasks.map((t) => `‘${t.title}’${t.done ? '(완료)' : t.due ? `(${dueLabel(t.due, today)})` : ''}`).join(', ')}${josa(tasks.at(-1).title, '이', '가')} 있어요.` : '';
+  const range = ctx.agenda.until ? `\n(앱에 받아 둔 일정은 ${shortDay(fromKey(ctx.agenda.until))}까지예요.)` : '';
+  if (!next.length && !past.length) return { text: `‘${word}’${josa(word, '이', '가')} 들어간 일정은 없어요.${taskText}${range}` };
+  return { text: `‘${word}’${josa(word, '이', '가')} 들어간 일정이에요.${next.length ? `\n${next.map(line).join('\n')}` : '\n앞으로 잡힌 건 없어요.'}${past.length ? `\n지난 일정: ${past.map((e) => `${mdw(fromKey(e.startKey))} ${e.title}`).join(', ')}` : ''}${taskText}` };
 }
 
 /** 이 제목의 일정이 언제인지 (가장 가까운 앞으로의 것) */
