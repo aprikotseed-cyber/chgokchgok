@@ -110,8 +110,8 @@ export const toTaskDue = (key) => (key ? `${key}T00:00:00.000Z` : undefined);
  */
 export function parseQuickTask(text, now = new Date()) {
   const rep = parseRepeat(text, now);
-  // 쉼표·괄호는 띄어쓰기로 ('다음 주 화요일, 보고서', '17일(화)')
-  let s = ` ${rep.rest} `.replace(/[,，、()（）]/g, ' ');
+  // 쉼표는 띄어쓰기로 ('다음 주 화요일, 보고서'). 괄호는 요일만 풀어요 ('17일(화)') — '코딩(학회)' 같은 덧붙인 말은 그대로
+  let s = ` ${rep.rest} `.replace(/[,，、]/g, ' ').replace(/[(（]\s*([월화수목금토일](?:요일)?)\s*[)）]/g, ' $1 ');
   // 반복 할일을 몇 번 만들지: '12주치', '8회', '10번', '6개월치' (반복 말이 있을 때만)
   let count = null;
   if (rep.rule) {
@@ -543,7 +543,7 @@ export function pickMarked(text, calendars = []) {
   // '#Work' (어디에 있어도)
   s = s.replace(/(^|[\s,，])#\s?([^\s,，#@]+)/g, (all, pre, w) => { const c = calOf(w); if (!c) return all; calName = c; return pre; });
   // '@장소' (쉼표나 끝까지)
-  s = s.replace(/(^|[\s,，])@\s?([^,，#]+)/, (all, pre, w) => { location = w.trim(); return pre; });
+  s = s.replace(/(^|[\s,，])@\s?([^,，#]+)/, (all, pre, w) => { location = w.trim().replace(/[.!~。]+$/, ''); return pre; });
   const parts = s.split(/[,，]/).map((x) => x.trim()).filter(Boolean);
   if (parts.length > 1) {
     const keep = [];
